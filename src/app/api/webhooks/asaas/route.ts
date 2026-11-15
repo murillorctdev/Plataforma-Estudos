@@ -1,8 +1,8 @@
 
 import { siteConfig } from '@/config/site';
 import { NextRequest, NextResponse } from 'next/server';
-import { connectDB } from '@/lib/database';
-import { UserModel, AssinaturaModel, PaymentModel } from '@/lib/models';
+import { PAYMENT_EVENTS, processPaymentEvent, processSubscriptionDeleted } from '@/lib/db/asaasWebhook';
+import { PaymentModel } from '@/lib/models';
 import { sendEmail } from '@/lib/resend';
 import { ReciboPagamentoEmail } from '@/lib/emails/ReciboPagamentoEmail';
 
@@ -21,72 +21,32 @@ export async function POST(req: NextRequest) {
     }
 
 
-    const body = await req.json();
-    const event = body.event;
-    const payment = body.payment;
-
-    if (!event || !payment) {
-      return NextResponse.json({ error: 'Payload inválido' }, { status: 400 });
+    let body;
+    try { body = await req.json(); }
+    catch { return NextResponse.json({ error: 'JSON inválido' }, { status: 400 }); }
+    if (!body || typeof body.id !== 'string' || !body.id || typeof body.event !== 'string') {
+      return NextResponse.json({ error: 'Evento inválido' }, { status: 400 });
     }
-
-    await connectDB();
-
-    // Encontrar usuário pelo customer do Asaas
-    const user = await UserModel.findOne({ asaasCustomerId: payment.customer });
-    if (!user) {
-      // Se não encontrou, talvez o customer não esteja salvo ou é pagamento avulso não mapeado
-      console.warn(`Usuário não encontrado para o customer: ${payment.customer}`);
+    if (body.event === 'SUBSCRIPTION_DELETED') {
+      if (typeof body.subscription?.id !== 'string' || !body.subscription.id) {
+        return NextResponse.json({ error: 'Assinatura inválida' }, { status: 400 });
+      }
+      await processSubscriptionDeleted(body.id, body.subscription.id);
       return NextResponse.json({ received: true });
     }
-
-    // externalReference é gravado no formato "<userId>|<plano>" na criação do pagamento/assinatura
-    const [, planoRef] = String(payment.externalReference || '').split('|');
-    const plano: 'mensal' | 'anual' = planoRef === 'anual' ? 'anual' : 'mensal';
-
-    // Salvar/Atualizar a cobrança (payment) para o dashboard financeiro
-    await PaymentModel.findOneAndUpdate(
-      { paymentId: payment.id },
-      {
-        user_id: user._id,
-        gateway: 'asaas',
-        paymentId: payment.id,
-        subscriptionId: payment.subscription,
-        amount: payment.value,
-        status: event, // PAYMENT_CONFIRMED, PAYMENT_OVERDUE, etc.
-        billingType: payment.billingType,
-        dueDate: payment.dueDate,
-        paymentDate: payment.paymentDate || new Date(),
-      },
-      { upsert: true, new: true }
-    );
-
-    // Lidar com eventos que afetam o acesso (Assinatura e Usuário)
-    // Eventos de sucesso que liberam o acesso
-    if (['PAYMENT_CONFIRMED', 'PAYMENT_RECEIVED'].includes(event)) {
-
-      const expira = new Date(
-        Date.now() + (plano === 'anual' ? 365 : 31) * 24 * 60 * 60 * 1000
-      );
-
-      // Identifica a assinatura local pelo id da subscription (mensal) ou do próprio pagamento (anual)
-      const gatewayId = payment.subscription || payment.id;
-      await AssinaturaModel.findOneAndUpdate(
-        { gatewaySubscriptionId: gatewayId },
-        {
-          status: 'ativa',
-          plano,
-          valor: payment.value,
-          expira,
-        }
-      );
-
-      // Libera acesso do usuário
-      user.assinaturaStatus = 'ativa';
-      user.planActive = true;
-      user.plan = plano;
-      user.planExpiresAt = expira;
-      user.dataCompra = user.dataCompra || new Date();
-      await user.save();
+    if (!PAYMENT_EVENTS.includes(body.event)) return NextResponse.json({ received: true, ignored: true });
+    const payment = body.payment;
+    if (!payment || typeof payment.id !== 'string' || !payment.id ||
+      typeof payment.customer !== 'string' || !payment.customer ||
+      typeof payment.value !== 'number' || !Number.isFinite(payment.value) || payment.value < 0 ||
+      ['subscription', 'billingType', 'externalReference'].some(key => payment[key] != null && typeof payment[key] !== 'string') ||
+      ['dueDate', 'paymentDate'].some(key => payment[key] != null &&
+        (typeof payment[key] !== 'string' || !Number.isFinite(Date.parse(payment[key]))))) {
+      return NextResponse.json({ error: 'Pagamento inválido' }, { status: 400 });
+    }
+    const result = await processPaymentEvent(body);
+    if (result) {
+      const { user, plano, expira, paymentDate } = result;
 
       // Recibo por e-mail: uma vez por pagamento (no cartão chegam CONFIRMED e RECEIVED). Nunca derruba o webhook.
       try {
@@ -100,7 +60,7 @@ export async function POST(req: NextRequest) {
               plano,
               valor: Number(payment.value),
               formaPagamento: FORMA[payment.billingType] || payment.billingType || '—',
-              dataPagamento: new Date().toLocaleDateString('pt-BR', { timeZone: FUSO }),
+              dataPagamento: new Date(paymentDate).toLocaleDateString('pt-BR', { timeZone: FUSO }),
               acessoAte: expira.toLocaleDateString('pt-BR', { day: 'numeric', month: 'long', year: 'numeric', timeZone: FUSO }),
               codigo: String(payment.id),
             }),
@@ -113,36 +73,6 @@ export async function POST(req: NextRequest) {
       }
 
     }
-    // Assinatura removida (o aluno cancelou): para as cobranças futuras, mas mantém o acesso
-    // até o fim do período já pago — quem encerra é a regra de vencimento (lib/acessoPremium).
-    else if (event === 'SUBSCRIPTION_DELETED') {
-      const gatewayId = payment.subscription || payment.id;
-      await AssinaturaModel.findOneAndUpdate(
-        { gatewaySubscriptionId: gatewayId },
-        { status: 'cancelada', canceladaEm: new Date() }
-      );
-      user.assinaturaStatus = 'cancelada';
-      await user.save();
-    }
-    // Eventos que bloqueiam o acesso na hora (atraso, estorno, contestação)
-    else if (['PAYMENT_OVERDUE', 'PAYMENT_REFUNDED', 'PAYMENT_CHARGEBACK_REQUESTED'].includes(event)) {
-
-      const gatewayId = payment.subscription || payment.id;
-      await AssinaturaModel.findOneAndUpdate(
-        { gatewaySubscriptionId: gatewayId },
-        {
-          status: 'expirada',
-          canceladaEm: new Date()
-        }
-      );
-
-      // Bloqueia o acesso do usuário
-      user.assinaturaStatus = 'expirada';
-      user.planActive = false;
-      user.plan = 'free';
-      await user.save();
-    }
-
     return NextResponse.json({ received: true });
   } catch (error: any) {
     console.error('Webhook error:', error);

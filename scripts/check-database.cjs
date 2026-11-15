@@ -9,9 +9,13 @@ async function main() {
   const sql = postgres(process.env.DATABASE_URL, {ssl:'require', prepare:false, max:1, connect_timeout:10});
   try {
     const rows = await sql`select tablename from pg_tables where schemaname = 'app_private'`;
-    const missing = Object.values(schema).map(s=>s.table).filter(t=>!rows.some(r=>r.tablename===t));
+    const expected = [...Object.values(schema).map(s=>s.table), 'asaas_webhook_events'];
+    const missing = expected.filter(t=>!rows.some(r=>r.tablename===t));
     if (missing.length) throw new Error('Aplique a migration no SQL Editor do Supabase. Tabelas ausentes: ' + missing.join(', '));
-    console.log('Conexão Supabase OK; todas as 18 tabelas estão disponíveis.');
+    const columns = await sql`select column_name from information_schema.columns
+      where table_schema = 'app_private' and table_name = 'payments' and column_name = 'accessExpiresAt'`;
+    if (!columns.length) throw new Error('Aplique a migration 202611150001_payment_idempotency.sql antes do deploy.');
+    console.log(`Conexão Supabase OK; todas as ${expected.length} tabelas e a atualização de pagamentos estão disponíveis.`);
   } finally { await sql.end(); }
 }
 main().catch(error => {

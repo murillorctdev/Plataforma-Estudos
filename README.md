@@ -41,3 +41,7 @@ O catálogo, as páginas de disciplinas e a área de exercícios são multidisci
 Os mapas detalhados, simulados e o motor de plano de estudos mantêm o currículo de Matemática existente e são identificados nesse contexto; expandi-los exige conteúdo e regras adicionais. Login, área do aluno e acesso às aulas foram preservados.
 
 Cada instalação usa seu próprio banco e suas credenciais. Isolamento de vários professores dentro de uma mesma instalação ainda não foi implementado. Pagamentos, e-mails e OAuth precisam de contas e credenciais próprias antes de uso.
+
+## Atualização de pagamentos
+
+Antes do deploy, aplique a migration `supabase/migrations/202611150001_payment_idempotency.sql` após a inicial. Ela adiciona a tabela privada de eventos (19 tabelas no total). Consulte [preparação para produção](docs/PRODUCAO.md) para a ordem de publicação e os limites atuais.

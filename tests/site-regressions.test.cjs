@@ -6,13 +6,13 @@ const vm = require('node:vm');
 const ts = require('typescript');
 
 // Executa os handlers reais com banco e gateway substituídos; nunca cria cobranças.
-function load(file, mocks = {}) {
+function load(file, mocks = {}, env = {}) {
   const code = ts.transpileModule(fs.readFileSync(path.join(__dirname, '..', file), 'utf8'), {
     compilerOptions: { module: ts.ModuleKind.CommonJS, target: ts.ScriptTarget.ES2022 },
   }).outputText;
   const module = { exports: {} };
   vm.runInNewContext(code, {
-    module, exports: module.exports, console, Date, URL, AbortSignal, process: { env: {} },
+    module, exports: module.exports, console, Date, URL, AbortSignal, process: { env },
     require(name) {
       if (name in mocks) return mocks[name];
       if (name === '@/config/site') return load('src/config/site.ts');
@@ -148,4 +148,36 @@ test('progresso distingue aula visitada de aula concluída e retorna última vis
   assert.equal(result.data[0].ultimaAula.id, 'a2');
   assert.equal(result.data[0].ultimaAula.concluida, false);
   assert.equal(result.data[0].proximaAula.id, 'a2');
+});
+
+function webhookFixture() {
+  let calls = 0;
+  let cancellation;
+  const {POST} = load('src/app/api/webhooks/asaas/route.ts', {
+    'next/server': {NextResponse: {json: (data, options) => ({data, status:options?.status ?? 200})}},
+    '@/lib/db/asaasWebhook': {
+      PAYMENT_EVENTS: ['PAYMENT_CONFIRMED', 'PAYMENT_RECEIVED'],
+      processPaymentEvent: async () => {calls++; return null;},
+      processSubscriptionDeleted: async (...args) => {calls++; cancellation=args;},
+    },
+    '@/lib/models': {}, '@/lib/resend': {}, '@/lib/emails/ReciboPagamentoEmail': {},
+  }, {ASAAS_WEBHOOK_TOKEN:'webhook-test-token'});
+  return {POST, calls:()=>calls, cancellation:()=>cancellation,
+    request: (body, token='webhook-test-token') => ({headers:new Headers({'asaas-access-token':token}), json:async()=>body})};
+}
+
+test('webhook rejects invalid authentication and malformed payment before database access', async () => {
+  const f=webhookFixture();
+  assert.equal((await f.POST(f.request({}, 'wrong'))).status, 401);
+  assert.equal((await f.POST(f.request(null))).status, 400);
+  assert.equal((await f.POST(f.request({id:'evt',event:'PAYMENT_CONFIRMED',payment:{id:'pay'}}))).status, 400);
+  assert.equal(f.calls(),0);
+});
+
+test('webhook accepts subscription payload and ignores unsupported events', async () => {
+  const f=webhookFixture();
+  assert.equal((await f.POST(f.request({id:'evt',event:'SUBSCRIPTION_DELETED',subscription:{id:'sub'}}))).status,200);
+  assert.deepEqual(f.cancellation(),['evt','sub']);
+  assert.equal((await f.POST(f.request({id:'evt2',event:'PAYMENT_CREATED'}))).status,200);
+  assert.equal(f.calls(),1);
 });

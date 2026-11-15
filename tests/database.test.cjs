@@ -6,7 +6,7 @@ const path = require('node:path');
 const ts = require('typescript');
 const { PGlite } = require('@electric-sql/pglite');
 
-let db, models, reports;
+let db, models, reports, webhooks;
 const cache = {};
 function load(file) {
   const absolute = path.resolve(file);
@@ -33,14 +33,16 @@ before(async()=>{
   db=new PGlite();
   await db.exec('CREATE ROLE anon; CREATE ROLE authenticated;');
   await db.exec(fs.readFileSync('supabase/migrations/202611120001_initial_schema.sql','utf8'));
+  await db.exec(fs.readFileSync('supabase/migrations/202611150001_payment_idempotency.sql','utf8'));
   models=load('src/lib/models.ts');
   reports=load('src/lib/db/reports.ts');
+  webhooks=load('src/lib/db/asaasWebhook.ts');
 });
 after(async()=>{ await db?.close(); });
 
 test('migration creates private tables and blocks browser roles', async()=>{
   const rows=(await db.query("select tablename, rowsecurity from pg_tables where schemaname='app_private'")).rows;
-  assert.equal(rows.length,18);
+  assert.equal(rows.length,19);
   assert.ok(rows.every(r=>r.rowsecurity));
   await db.exec('SET ROLE anon');
   try { await assert.rejects(db.query('select * from app_private.users'), /permission denied/); }
@@ -137,4 +139,69 @@ test('increments, bulk operations and unknown fields fail safely',async()=>{
   const op={updateOne:{filter:{userId:user._id,notificationId:notice._id},update:{$setOnInsert:{dismissedAt:new Date()}},upsert:true}};
   await models.NotificationDismissedModel.bulkWrite([op,op]);
   assert.equal(await models.NotificationDismissedModel.countDocuments(),1);
+});
+
+async function paymentFixture(suffix) {
+  const user = await models.UserModel.create({ nome: 'Aluno', email: suffix+'@example.com', asaasCustomerId: 'cus_'+suffix });
+  await models.AssinaturaModel.create({ user_id: user._id, plano: 'mensal', gateway: 'asaas',
+    gatewaySubscriptionId: 'sub_'+suffix, valor: 39.9, expira: new Date('2020-01-01') });
+  return { user, body: { id: 'evt_initial_'+suffix, event: 'PAYMENT_CONFIRMED', payment: {
+    id: 'pay_'+suffix, customer: 'cus_'+suffix, subscription: 'sub_'+suffix, value: 39.9, billingType: 'PIX'
+  } } };
+}
+
+test('webhook: duplicate and CONFIRMED/RECEIVED grant access only once', async () => {
+  const {user, body} = await paymentFixture('duplicate');
+  const first = await webhooks.processPaymentEvent(body);
+  const initial = await models.UserModel.findById(user._id).lean();
+  assert.equal(initial.planActive, true);
+  await webhooks.processPaymentEvent(body);
+  const received = await webhooks.processPaymentEvent({...body, id: 'evt_received', event: 'PAYMENT_RECEIVED'});
+  const last = await models.UserModel.findById(user._id).lean();
+  assert.equal(first.expira.getTime(), received.expira.getTime());
+  assert.equal(last.planExpiresAt.getTime(), initial.planExpiresAt.getTime());
+  assert.equal(last.updatedAt.getTime(), initial.updatedAt.getTime());
+  assert.equal(await models.PaymentModel.countDocuments({paymentId: body.payment.id}), 1);
+});
+
+test('webhook: transaction rolls back event and permits retry on database failure', async () => {
+  const {user, body} = await paymentFixture('rollback');
+  await assert.rejects(webhooks.processPaymentEvent({...body, payment: {...body.payment, value: null}}));
+  assert.equal((await db.query('SELECT id FROM app_private.asaas_webhook_events WHERE id = $1', [body.id])).rows.length, 0);
+  assert.equal((await models.UserModel.findById(user._id)).planActive, false);
+  await webhooks.processPaymentEvent(body);
+  assert.equal((await models.UserModel.findById(user._id)).planActive, true);
+});
+
+test('webhook: overdue cannot undo payment and late confirmation cannot undo refund', async () => {
+  const {user, body} = await paymentFixture('refund');
+  await webhooks.processPaymentEvent(body);
+  await webhooks.processPaymentEvent({...body, id:'evt_overdue', event:'PAYMENT_OVERDUE'});
+  assert.equal((await models.UserModel.findById(user._id)).planActive, true);
+  await webhooks.processPaymentEvent({...body, id:'evt_refund', event:'PAYMENT_REFUNDED'});
+  assert.equal((await models.UserModel.findById(user._id)).planActive, false);
+  await webhooks.processPaymentEvent({...body, id:'evt_late_received', event:'PAYMENT_RECEIVED'});
+  assert.equal((await models.UserModel.findById(user._id)).planActive, false);
+  assert.equal((await models.PaymentModel.findOne({paymentId: body.payment.id})).status, 'PAYMENT_REFUNDED');
+});
+
+test('webhook: old payment does not revoke a newer paid period', async () => {
+  const {user, body} = await paymentFixture('renewal');
+  await webhooks.processPaymentEvent(body);
+  const future = new Date(Date.now() + 90 * 86400000);
+  await models.UserModel.updateOne({_id:user._id}, {planExpiresAt:future});
+  await webhooks.processPaymentEvent({...body, id:'evt_old_refund', event:'PAYMENT_REFUNDED'});
+  const current = await models.UserModel.findById(user._id);
+  assert.equal(current.planActive, true);
+  assert.equal(current.planExpiresAt.getTime(), future.getTime());
+});
+
+test('webhook: subscription cancellation preserves paid access and deduplicates', async () => {
+  const {user, body} = await paymentFixture('cancel');
+  await webhooks.processPaymentEvent(body);
+  await webhooks.processSubscriptionDeleted('evt_cancel', body.payment.subscription);
+  await webhooks.processSubscriptionDeleted('evt_cancel', body.payment.subscription);
+  const current = await models.UserModel.findById(user._id);
+  assert.equal(current.planActive, true);
+  assert.equal(current.assinaturaStatus, 'cancelada');
 });

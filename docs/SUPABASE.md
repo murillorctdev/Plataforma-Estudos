@@ -62,3 +62,7 @@ Esta migração prepara uma instalação independente. A aplicação ainda não 
 Tokens de recuperação continuam sujeitos à validade verificada nas APIs. PostgreSQL não faz a remoção automática pelo índice TTL que existia no MongoDB; registros expirados podem ser removidos por uma rotina de retenção posterior.
 
 Referências oficiais: [conexão PostgreSQL](https://supabase.com/docs/guides/database/connecting-to-postgres), [proteção da Data API](https://supabase.com/docs/guides/api/securing-your-api).
+
+## Atualização de pagamentos
+
+Antes do deploy, aplique a migration `supabase/migrations/202611150001_payment_idempotency.sql` após a inicial. Ela adiciona a tabela privada de eventos (19 tabelas no total). Consulte [preparação para produção](PRODUCAO.md) para a ordem de publicação e os limites atuais.
