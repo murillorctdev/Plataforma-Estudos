@@ -1,0 +1,77 @@
+import type { Metadata } from 'next';
+import './globals.css';
+import './cursinho.css';
+import { siteConfig } from '@/config/site';
+import type { CSSProperties } from 'react';
+import 'katex/dist/katex.min.css';
+import { ThemeProvider } from '@/components/ThemeContext';
+import { AuthProvider } from '@/components/AuthContext';
+import { UIProvider } from '@/contexts/UIContext';
+
+export const metadata: Metadata = {
+  title: `${siteConfig.name} | Todas as disciplinas, um novo caminho`,
+  description: siteConfig.description,
+  metadataBase: new URL(process.env.NEXT_PUBLIC_URL || 'http://localhost:3001'),
+  applicationName: siteConfig.name,
+  openGraph: {
+    title: siteConfig.name,
+    description: siteConfig.description,
+    siteName: siteConfig.name,
+    locale: 'pt_BR',
+    type: 'website',
+  },
+  twitter: {
+    card: 'summary',
+    title: siteConfig.name,
+    description: siteConfig.description,
+  },
+};
+
+const themeInitScript = `
+(function() {
+  try {
+    var saved = localStorage.getItem('cursinho_theme') || localStorage.getItem('theme');
+    var theme;
+    if (saved === 'dark' || saved === 'light') {
+      theme = saved;
+    } else {
+      theme = '${siteConfig.defaultTheme}';
+    }
+    var docEl = document.documentElement;
+    docEl.setAttribute('data-theme', theme);
+    if (theme === 'dark') {
+      docEl.classList.add('dark');
+    } else {
+      docEl.classList.remove('dark');
+    }
+  } catch (e) {}
+})();
+`;
+
+export default function RootLayout({ children }: { children: React.ReactNode }) {
+  return (
+    <html lang="pt-BR" suppressHydrationWarning data-scroll-behavior="smooth" style={{
+      '--brand-primary': siteConfig.colors.primary,
+      '--brand-hover': siteConfig.colors.primaryHover,
+      '--brand-on-primary': siteConfig.colors.onPrimary,
+      '--brand-dark-primary': siteConfig.colors.darkPrimary,
+      '--brand-dark-on-primary': siteConfig.colors.darkOnPrimary,
+      '--brand-bg': siteConfig.colors.background,
+      '--brand-ink': siteConfig.colors.ink,
+    } as CSSProperties}>
+      <head>
+        <script dangerouslySetInnerHTML={{ __html: themeInitScript }} />
+      </head>
+      <body>
+        <ThemeProvider>
+          <AuthProvider>
+            <UIProvider>
+              {children}
+            </UIProvider>
+          </AuthProvider>
+        </ThemeProvider>
+      </body>
+    </html>
+  );
+}
+

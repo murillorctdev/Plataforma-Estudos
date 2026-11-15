@@ -1,0 +1,60 @@
+"use client";
+
+import { useRouter } from "next/navigation";
+import SiteShell from "@/components/SiteShell";
+import SettingsPage from "@/components/pages/SettingsPage";
+import { useAuth } from "@/components/AuthContext";
+import { useUI } from "@/contexts/UIContext";
+import type { Page } from "@/types";
+
+export default function ConfiguracoesRoute() {
+  const router = useRouter();
+  const { isLoggedIn, isInitialized } = useAuth();
+  const { openAuth, openUpgrade } = useUI();
+
+  const handleNavigate = (p: Page) => {
+    router.push(p === "home" ? "/" : `/${p}`);
+  };
+
+  if (!isInitialized) return null;
+
+  return (
+    <SiteShell>
+      {!isLoggedIn ? (
+        <div
+          className="page"
+          style={{
+            display: "flex",
+            alignItems: "center",
+            justifyContent: "center",
+            minHeight: "80vh",
+            flexDirection: "column",
+            gap: "1rem",
+          }}
+        >
+          <div style={{ fontSize: "3rem" }}>🔒</div>
+          <div
+            style={{
+              fontFamily: "'Syne',sans-serif",
+              fontSize: "1.3rem",
+              fontWeight: 700,
+            }}
+          >
+            Faça login para continuar
+          </div>
+          <button
+            className="btn btn-primary btn-md"
+            onClick={() => openAuth("login")}
+          >
+            Entrar
+          </button>
+        </div>
+      ) : (
+        <SettingsPage
+          onNavigate={handleNavigate}
+          onOpenUpgrade={openUpgrade}
+        />
+      )}
+    </SiteShell>
+  );
+}

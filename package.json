@@ -1,0 +1,51 @@
+{
+  "name": "plataforma-cursos",
+  "version": "2.0.0",
+  "private": true,
+  "scripts": {
+    "dev": "next dev --port 3001",
+    "build": "next build",
+    "test:site": "node --test tests/site-regressions.test.cjs",
+    "test:database": "node --test tests/database.test.cjs",
+    "db:check": "node scripts/check-database.cjs",
+    "start": "next start --port 3001",
+    "lint": "next lint",
+    "verify:exercicios": "npx tsx scripts/verificar-exercicios.ts",
+    "migrate:module-access": "npx tsx scripts/migrate-module-access.ts",
+    "seed:curriculo": "npx tsx scripts/seed-curriculo.ts",
+    "sync:duracoes": "npx tsx scripts/sync-duracoes-youtube.ts"
+  },
+  "dependencies": {
+    "@react-email/render": "^2.1.0",
+    "@sentry/nextjs": "^11.4.0",
+    "@tabler/icons-react": "^3.44.0",
+    "@types/qrcode": "^1.5.6",
+    "bcryptjs": "^2.4.3",
+    "cookies-next": "^4.2.1",
+    "jsonwebtoken": "^9.0.2",
+    "katex": "^0.18.4",
+    "next": "^16.2.6",
+    "next-auth": "^4.24.14",
+    "postgres": "^4.1.1",
+    "qrcode": "^1.5.4",
+    "react": "^18",
+    "react-dom": "^18",
+    "react-katex": "^3.1.0",
+    "recharts": "^3.9.2",
+    "resend": "^6.17.2",
+    "uuid": "^11.1.1"
+  },
+  "devDependencies": {
+    "@electric-sql/pglite": "^0.5.16",
+    "@types/bcryptjs": "^2.4.6",
+    "@types/jsonwebtoken": "^9.0.6",
+    "@types/node": "^20",
+    "@types/react": "^18",
+    "@types/react-dom": "^18",
+    "typescript": "^5"
+  },
+  "optionalDependencies": {
+    "google-auth-library": "^9.11.0",
+    "stripe": "^14.21.0"
+  }
+}

@@ -1,0 +1,12 @@
+/** Amostras locais: não são avaliações oficiais nem geram progresso de aluno. */
+export const demoExercises: Record<string, { question: string; options: string[]; answer: number; explanation: string }> = {
+  matematica: { question: 'Quanto é 20% de 150?', options: ['20', '30', '50'], answer: 1, explanation: '20% corresponde a 0,20. Multiplicando 150 por 0,20, encontramos 30.' },
+  portugues: { question: 'Em “Ela estudou, mas estava cansada”, a palavra “mas” expressa:', options: ['Adição', 'Oposição', 'Conclusão'], answer: 1, explanation: 'A conjunção “mas” introduz uma ideia de oposição em relação à oração anterior.' },
+  redacao: { question: 'Em um texto argumentativo, a tese apresenta:', options: ['O ponto de vista defendido', 'Apenas uma lista de exemplos', 'Obrigatoriamente uma pergunta'], answer: 0, explanation: 'A tese é a posição que será defendida e sustentada pelos argumentos ao longo do texto.' },
+  historia: { question: 'A Proclamação da República no Brasil ocorreu em:', options: ['1822', '1889', '1930'], answer: 1, explanation: 'A República foi proclamada no Brasil em 15 de novembro de 1889.' },
+  geografia: { question: 'Qual linha imaginária divide a Terra em hemisférios Norte e Sul?', options: ['Trópico de Capricórnio', 'Meridiano de Greenwich', 'Linha do Equador'], answer: 2, explanation: 'A Linha do Equador corresponde à latitude de 0° e divide a Terra em hemisférios Norte e Sul.' },
+  biologia: { question: 'Qual estrutura celular está associada à fotossíntese em plantas?', options: ['Cloroplasto', 'Ribossomo', 'Lisossomo'], answer: 0, explanation: 'Nos cloroplastos, pigmentos como a clorofila participam da captação da energia luminosa utilizada na fotossíntese.' },
+  fisica: { question: 'Um corpo percorre 100 metros em 20 segundos. Qual é sua rapidez média?', options: ['2 m/s', '5 m/s', '20 m/s'], answer: 1, explanation: 'A rapidez média é a distância percorrida dividida pelo tempo: 100 ÷ 20 = 5 m/s.' },
+  quimica: { question: 'A fórmula H₂O representa uma molécula formada por:', options: ['Dois átomos de oxigênio e um de hidrogênio', 'Dois átomos de hidrogênio e um de oxigênio', 'Um átomo de cada elemento'], answer: 1, explanation: 'O índice 2 indica dois átomos de hidrogênio. Sem índice explícito, o oxigênio aparece uma vez.' },
+  'outras-materias': { question: 'Qual palavra em inglês significa “livro”?', options: ['Book', 'Chair', 'Window'], answer: 0, explanation: 'Book significa livro. Chair significa cadeira e window, janela.' },
+};

@@ -1,0 +1,20 @@
+{
+  "crons": [
+    {
+      "path": "/api/cron/check-inactive-students",
+      "schedule": "0 11 * * *"
+    },
+    {
+      "path": "/api/cron/expirar-assinaturas",
+      "schedule": "0 9 * * *"
+    },
+    {
+      "path": "/api/cron/lembrete-plano",
+      "schedule": "0 10 * * *"
+    },
+    {
+      "path": "/api/cron/aviso-vencimento",
+      "schedule": "0 12 * * *"
+    }
+  ]
+}

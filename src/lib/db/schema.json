@@ -1,0 +1,1193 @@
+{
+  "User": {
+    "table": "users",
+    "fields": {
+      "nome": {
+        "type": "text",
+        "required": true,
+        "trim": true
+      },
+      "email": {
+        "type": "text",
+        "required": true,
+        "lowercase": true
+      },
+      "senha": {
+        "type": "text",
+        "default": null
+      },
+      "plano": {
+        "type": "text",
+        "enum": [
+          "free",
+          "premium"
+        ],
+        "default": "free"
+      },
+      "plan": {
+        "type": "text",
+        "enum": [
+          "free",
+          "mensal",
+          "anual"
+        ],
+        "default": "free"
+      },
+      "planActive": {
+        "type": "boolean",
+        "default": false
+      },
+      "planExpiresAt": {
+        "type": "timestamptz",
+        "default": null
+      },
+      "progresso_total": {
+        "type": "double precision",
+        "default": 0
+      },
+      "provider": {
+        "type": "text",
+        "enum": [
+          "local",
+          "google",
+          "apple"
+        ],
+        "default": "local"
+      },
+      "providerId": {
+        "type": "text",
+        "default": null
+      },
+      "avatar": {
+        "type": "text",
+        "default": null
+      },
+      "asaasCustomerId": {
+        "type": "text",
+        "default": null
+      },
+      "cpf": {
+        "type": "text",
+        "default": null
+      },
+      "assinaturaStatus": {
+        "type": "text",
+        "enum": [
+          "ativa",
+          "cancelada",
+          "expirada",
+          null
+        ],
+        "default": null
+      },
+      "assinaturaExpira": {
+        "type": "timestamptz",
+        "default": null
+      },
+      "dataCompra": {
+        "type": "timestamptz",
+        "default": null
+      },
+      "streakAtual": {
+        "type": "double precision",
+        "default": 0
+      },
+      "streakMaximo": {
+        "type": "double precision",
+        "default": 0
+      },
+      "ultimaAtividade": {
+        "type": "timestamptz",
+        "default": null
+      },
+      "ultimoAcesso": {
+        "type": "timestamptz",
+        "default": null
+      },
+      "emailBoasVindasEnviado": {
+        "type": "boolean",
+        "default": false
+      },
+      "emailInatividadeEnviado": {
+        "type": "boolean",
+        "default": false
+      },
+      "avisoVencimentoPara": {
+        "type": "timestamptz",
+        "default": null
+      },
+      "emailNotifications": {
+        "type": "boolean",
+        "default": true
+      },
+      "_id": {
+        "type": "text"
+      },
+      "createdAt": {
+        "type": "timestamptz"
+      },
+      "updatedAt": {
+        "type": "timestamptz"
+      }
+    },
+    "unique": [
+      [
+        "email"
+      ]
+    ]
+  },
+  "Conteudo": {
+    "table": "conteudos",
+    "fields": {
+      "nome": {
+        "type": "text",
+        "required": true
+      },
+      "categoria": {
+        "type": "text",
+        "required": true
+      },
+      "tipoAcesso": {
+        "type": "text",
+        "enum": [
+          "free",
+          "premium"
+        ],
+        "default": "premium"
+      },
+      "moduloVolume": {
+        "type": "double precision",
+        "default": null
+      },
+      "moduloPaiId": {
+        "type": "text",
+        "ref": "Conteudo",
+        "default": null
+      },
+      "ordem": {
+        "type": "double precision",
+        "default": null
+      },
+      "descricao": {
+        "type": "text",
+        "default": ""
+      },
+      "icone": {
+        "type": "text",
+        "default": "📚"
+      },
+      "totalAulas": {
+        "type": "double precision",
+        "default": 0
+      },
+      "aulasGratuitas": {
+        "type": "double precision",
+        "default": 2
+      },
+      "_id": {
+        "type": "text"
+      },
+      "createdAt": {
+        "type": "timestamptz"
+      },
+      "updatedAt": {
+        "type": "timestamptz"
+      }
+    },
+    "unique": []
+  },
+  "Aula": {
+    "table": "aulas",
+    "fields": {
+      "titulo": {
+        "type": "text",
+        "required": true
+      },
+      "descricao": {
+        "type": "text",
+        "default": ""
+      },
+      "video_url": {
+        "type": "text",
+        "default": ""
+      },
+      "duracao": {
+        "type": "text",
+        "default": "0:00"
+      },
+      "conteudo_id": {
+        "type": "text",
+        "required": true,
+        "ref": "Conteudo"
+      },
+      "ordem": {
+        "type": "double precision",
+        "required": true
+      },
+      "ordemGlobal": {
+        "type": "double precision",
+        "default": null
+      },
+      "tipo": {
+        "type": "text",
+        "enum": [
+          "free",
+          "premium"
+        ],
+        "default": "premium"
+      },
+      "materialPdf": {
+        "type": "text",
+        "default": ""
+      },
+      "_id": {
+        "type": "text"
+      },
+      "createdAt": {
+        "type": "timestamptz"
+      },
+      "updatedAt": {
+        "type": "timestamptz"
+      }
+    },
+    "unique": []
+  },
+  "Progresso": {
+    "table": "progressos",
+    "fields": {
+      "user_id": {
+        "type": "text",
+        "required": true,
+        "ref": "User"
+      },
+      "aula_id": {
+        "type": "text",
+        "required": true
+      },
+      "concluido": {
+        "type": "boolean",
+        "default": false
+      },
+      "data_conclusao": {
+        "type": "timestamptz"
+      },
+      "ultimo_acesso": {
+        "type": "timestamptz"
+      },
+      "_id": {
+        "type": "text"
+      },
+      "createdAt": {
+        "type": "timestamptz"
+      },
+      "updatedAt": {
+        "type": "timestamptz"
+      }
+    },
+    "unique": [
+      [
+        "user_id",
+        "aula_id"
+      ]
+    ]
+  },
+  "Assinatura": {
+    "table": "assinaturas",
+    "fields": {
+      "user_id": {
+        "type": "text",
+        "required": true,
+        "ref": "User"
+      },
+      "plano": {
+        "type": "text",
+        "required": true,
+        "enum": [
+          "mensal",
+          "anual"
+        ]
+      },
+      "status": {
+        "type": "text",
+        "enum": [
+          "ativa",
+          "cancelada",
+          "expirada"
+        ],
+        "default": "ativa"
+      },
+      "gateway": {
+        "type": "text",
+        "required": true,
+        "enum": [
+          "asaas"
+        ]
+      },
+      "gatewaySubscriptionId": {
+        "type": "text"
+      },
+      "valor": {
+        "type": "double precision",
+        "required": true
+      },
+      "inicio": {
+        "type": "timestamptz",
+        "default": "$now"
+      },
+      "expira": {
+        "type": "timestamptz",
+        "required": true
+      },
+      "canceladaEm": {
+        "type": "timestamptz",
+        "default": null
+      },
+      "_id": {
+        "type": "text"
+      },
+      "createdAt": {
+        "type": "timestamptz"
+      },
+      "updatedAt": {
+        "type": "timestamptz"
+      }
+    },
+    "unique": [
+      [
+        "gatewaySubscriptionId"
+      ]
+    ]
+  },
+  "Payment": {
+    "table": "payments",
+    "fields": {
+      "user_id": {
+        "type": "text",
+        "required": true,
+        "ref": "User"
+      },
+      "gateway": {
+        "type": "text",
+        "enum": [
+          "asaas"
+        ],
+        "default": "asaas"
+      },
+      "paymentId": {
+        "type": "text",
+        "required": true
+      },
+      "subscriptionId": {
+        "type": "text"
+      },
+      "amount": {
+        "type": "double precision",
+        "required": true
+      },
+      "status": {
+        "type": "text",
+        "required": true
+      },
+      "billingType": {
+        "type": "text"
+      },
+      "dueDate": {
+        "type": "timestamptz"
+      },
+      "paymentDate": {
+        "type": "timestamptz"
+      },
+      "reciboEnviadoEm": {
+        "type": "timestamptz",
+        "default": null
+      },
+      "_id": {
+        "type": "text"
+      },
+      "createdAt": {
+        "type": "timestamptz"
+      },
+      "updatedAt": {
+        "type": "timestamptz"
+      }
+    },
+    "unique": [
+      [
+        "paymentId"
+      ]
+    ]
+  },
+  "Feedback": {
+    "table": "feedbacks",
+    "fields": {
+      "user_id": {
+        "type": "text",
+        "required": true,
+        "ref": "User"
+      },
+      "rating": {
+        "type": "double precision",
+        "required": true,
+        "min": 1,
+        "max": 5
+      },
+      "likes_platform": {
+        "type": "text",
+        "required": true,
+        "enum": [
+          "Sim",
+          "Mais ou menos",
+          "Não"
+        ]
+      },
+      "progress_feeling": {
+        "type": "text",
+        "required": true,
+        "enum": [
+          "Estou evoluindo bem",
+          "Estou evoluindo aos poucos",
+          "Estou com dificuldade",
+          "Ainda não comecei"
+        ]
+      },
+      "comment": {
+        "type": "text",
+        "default": ""
+      },
+      "suggestion": {
+        "type": "text",
+        "default": ""
+      },
+      "requested_content": {
+        "type": "text",
+        "default": ""
+      },
+      "_id": {
+        "type": "text"
+      },
+      "createdAt": {
+        "type": "timestamptz"
+      },
+      "updatedAt": {
+        "type": "timestamptz"
+      }
+    },
+    "unique": [
+      [
+        "user_id"
+      ]
+    ]
+  },
+  "Exercicio": {
+    "table": "exercicios",
+    "fields": {
+      "titulo": {
+        "type": "text",
+        "required": true
+      },
+      "conteudo_id": {
+        "type": "text",
+        "required": true,
+        "ref": "Conteudo"
+      },
+      "dificuldade": {
+        "type": "text",
+        "enum": [
+          "Fácil",
+          "Médio",
+          "Difícil"
+        ],
+        "default": null
+      },
+      "tipoAcesso": {
+        "type": "text",
+        "enum": [
+          "free",
+          "premium"
+        ],
+        "default": "premium"
+      },
+      "questoes": {
+        "type": "jsonb",
+        "children": {
+          "slugId": {
+            "type": "text",
+            "default": ""
+          },
+          "enunciado": {
+            "type": "text",
+            "default": ""
+          },
+          "alternativas.A": {
+            "type": "text",
+            "required": true
+          },
+          "alternativas.B": {
+            "type": "text",
+            "required": true
+          },
+          "alternativas.C": {
+            "type": "text",
+            "required": true
+          },
+          "alternativas.D": {
+            "type": "text",
+            "required": true
+          },
+          "alternativas.E": {
+            "type": "text",
+            "default": ""
+          },
+          "respostaCorreta": {
+            "type": "text",
+            "required": true,
+            "enum": [
+              "A",
+              "B",
+              "C",
+              "D",
+              "E"
+            ]
+          },
+          "dificuldade": {
+            "type": "text",
+            "enum": [
+              "Fácil",
+              "Médio",
+              "Difícil"
+            ],
+            "default": "Fácil"
+          },
+          "explicacao": {
+            "type": "text",
+            "default": ""
+          },
+          "imagem": {
+            "type": "text",
+            "default": ""
+          },
+          "imagemEnunciado": {
+            "type": "text",
+            "default": ""
+          },
+          "imagemExplicacao": {
+            "type": "text",
+            "default": ""
+          },
+          "_id": {
+            "type": "text"
+          }
+        },
+        "default": []
+      },
+      "_id": {
+        "type": "text"
+      },
+      "createdAt": {
+        "type": "timestamptz"
+      },
+      "updatedAt": {
+        "type": "timestamptz"
+      }
+    },
+    "unique": []
+  },
+  "ExercicioResposta": {
+    "table": "exerciciorespostas",
+    "fields": {
+      "user_id": {
+        "type": "text",
+        "required": true,
+        "ref": "User"
+      },
+      "exercicio_id": {
+        "type": "text",
+        "required": true,
+        "ref": "Exercicio"
+      },
+      "questaoIndex": {
+        "type": "double precision",
+        "required": true
+      },
+      "alternativaMarcada": {
+        "type": "text",
+        "required": true
+      },
+      "correta": {
+        "type": "boolean",
+        "required": true
+      },
+      "erros": {
+        "type": "double precision",
+        "default": 0
+      },
+      "acertosSeguidos": {
+        "type": "double precision",
+        "default": 0
+      },
+      "_id": {
+        "type": "text"
+      },
+      "createdAt": {
+        "type": "timestamptz"
+      },
+      "updatedAt": {
+        "type": "timestamptz"
+      }
+    },
+    "unique": [
+      [
+        "user_id",
+        "exercicio_id",
+        "questaoIndex"
+      ]
+    ]
+  },
+  "PlanoEstudo": {
+    "table": "planoestudos",
+    "fields": {
+      "user_id": {
+        "type": "text",
+        "required": true,
+        "ref": "User"
+      },
+      "vestibulares": {
+        "type": "jsonb",
+        "default": []
+      },
+      "perfis": {
+        "type": "jsonb",
+        "default": []
+      },
+      "dataProva": {
+        "type": "timestamptz",
+        "required": true
+      },
+      "horasSemana": {
+        "type": "double precision",
+        "required": true
+      },
+      "diasSemana": {
+        "type": "jsonb",
+        "default": []
+      },
+      "inicio": {
+        "type": "timestamptz",
+        "required": true
+      },
+      "semanas": {
+        "type": "jsonb",
+        "default": []
+      },
+      "foraDoPlano": {
+        "type": "jsonb",
+        "default": []
+      },
+      "aulasNoPlano": {
+        "type": "double precision",
+        "default": 0
+      },
+      "aulasTotal": {
+        "type": "double precision",
+        "default": 0
+      },
+      "lembreteEnviadoEm": {
+        "type": "text",
+        "default": null
+      },
+      "_id": {
+        "type": "text"
+      },
+      "createdAt": {
+        "type": "timestamptz"
+      },
+      "updatedAt": {
+        "type": "timestamptz"
+      }
+    },
+    "unique": [
+      [
+        "user_id"
+      ]
+    ]
+  },
+  "AdminStaff": {
+    "table": "adminstaffs",
+    "fields": {
+      "nome": {
+        "type": "text",
+        "required": true,
+        "trim": true
+      },
+      "email": {
+        "type": "text",
+        "required": true,
+        "trim": true,
+        "lowercase": true
+      },
+      "cargo": {
+        "type": "text",
+        "required": true,
+        "enum": [
+          "dono",
+          "financeiro",
+          "conteudo",
+          "suporte",
+          "leitura"
+        ]
+      },
+      "senhaHash": {
+        "type": "text",
+        "default": null
+      },
+      "ativo": {
+        "type": "boolean",
+        "default": true
+      },
+      "sv": {
+        "type": "double precision",
+        "default": 0
+      },
+      "totpSecret": {
+        "type": "text",
+        "default": null
+      },
+      "totpPendente": {
+        "type": "text",
+        "default": null
+      },
+      "totpAtivo": {
+        "type": "boolean",
+        "default": false
+      },
+      "totpUltimoPasso": {
+        "type": "double precision",
+        "default": 0
+      },
+      "tentativas": {
+        "type": "double precision",
+        "default": 0
+      },
+      "bloqueadoAte": {
+        "type": "timestamptz",
+        "default": null
+      },
+      "conviteHash": {
+        "type": "text",
+        "default": null
+      },
+      "conviteExpira": {
+        "type": "timestamptz",
+        "default": null
+      },
+      "ultimoLogin": {
+        "type": "timestamptz",
+        "default": null
+      },
+      "_id": {
+        "type": "text"
+      },
+      "createdAt": {
+        "type": "timestamptz"
+      },
+      "updatedAt": {
+        "type": "timestamptz"
+      }
+    },
+    "unique": [
+      [
+        "email"
+      ]
+    ]
+  },
+  "AdminAtividade": {
+    "table": "adminatividades",
+    "fields": {
+      "staffId": {
+        "type": "text",
+        "ref": "AdminStaff",
+        "default": null
+      },
+      "nome": {
+        "type": "text",
+        "default": ""
+      },
+      "cargo": {
+        "type": "text",
+        "default": ""
+      },
+      "acao": {
+        "type": "text",
+        "required": true
+      },
+      "detalhe": {
+        "type": "text",
+        "default": ""
+      },
+      "ip": {
+        "type": "text",
+        "default": ""
+      },
+      "_id": {
+        "type": "text"
+      },
+      "createdAt": {
+        "type": "timestamptz"
+      }
+    },
+    "unique": []
+  },
+  "PasswordResetToken": {
+    "table": "passwordresettokens",
+    "fields": {
+      "userId": {
+        "type": "text",
+        "required": true,
+        "ref": "User"
+      },
+      "tokenHash": {
+        "type": "text",
+        "required": true
+      },
+      "type": {
+        "type": "text",
+        "enum": [
+          "forgot_password",
+          "change_password"
+        ],
+        "default": "forgot_password"
+      },
+      "used": {
+        "type": "boolean",
+        "default": false
+      },
+      "expiresAt": {
+        "type": "timestamptz",
+        "required": true
+      },
+      "_id": {
+        "type": "text"
+      },
+      "createdAt": {
+        "type": "timestamptz"
+      },
+      "updatedAt": {
+        "type": "timestamptz"
+      }
+    },
+    "unique": []
+  },
+  "AppNotification": {
+    "table": "appnotifications",
+    "fields": {
+      "titulo": {
+        "type": "text",
+        "required": true
+      },
+      "mensagem": {
+        "type": "text",
+        "required": true
+      },
+      "tipo": {
+        "type": "text",
+        "enum": [
+          "sistema",
+          "conteudo",
+          "boas_vindas",
+          "manutencao"
+        ],
+        "default": "sistema"
+      },
+      "link": {
+        "type": "text",
+        "default": null
+      },
+      "targetUserId": {
+        "type": "text",
+        "ref": "User",
+        "default": null
+      },
+      "criadoPor": {
+        "type": "text",
+        "default": "Sistema"
+      },
+      "totalDestinatarios": {
+        "type": "double precision",
+        "default": 0
+      },
+      "_id": {
+        "type": "text"
+      },
+      "createdAt": {
+        "type": "timestamptz"
+      },
+      "updatedAt": {
+        "type": "timestamptz"
+      }
+    },
+    "unique": []
+  },
+  "NotificationRead": {
+    "table": "notificationreads",
+    "fields": {
+      "userId": {
+        "type": "text",
+        "required": true,
+        "ref": "User"
+      },
+      "notificationId": {
+        "type": "text",
+        "required": true,
+        "ref": "AppNotification"
+      },
+      "readAt": {
+        "type": "timestamptz",
+        "default": "$now"
+      },
+      "_id": {
+        "type": "text"
+      },
+      "createdAt": {
+        "type": "timestamptz"
+      },
+      "updatedAt": {
+        "type": "timestamptz"
+      }
+    },
+    "unique": [
+      [
+        "userId",
+        "notificationId"
+      ]
+    ]
+  },
+  "NotificationDismissed": {
+    "table": "notificationdismisseds",
+    "fields": {
+      "userId": {
+        "type": "text",
+        "required": true,
+        "ref": "User"
+      },
+      "notificationId": {
+        "type": "text",
+        "required": true,
+        "ref": "AppNotification"
+      },
+      "dismissedAt": {
+        "type": "timestamptz",
+        "default": "$now"
+      },
+      "_id": {
+        "type": "text"
+      },
+      "createdAt": {
+        "type": "timestamptz"
+      },
+      "updatedAt": {
+        "type": "timestamptz"
+      }
+    },
+    "unique": [
+      [
+        "userId",
+        "notificationId"
+      ]
+    ]
+  },
+  "Simulado": {
+    "table": "simulados",
+    "fields": {
+      "seedId": {
+        "type": "text",
+        "default": null
+      },
+      "titulo": {
+        "type": "text",
+        "required": true
+      },
+      "descricao": {
+        "type": "text",
+        "default": ""
+      },
+      "tempoLimiteMinutos": {
+        "type": "double precision",
+        "required": true,
+        "default": 50
+      },
+      "tipoAcesso": {
+        "type": "text",
+        "enum": [
+          "free",
+          "premium"
+        ],
+        "default": "premium"
+      },
+      "dificuldade": {
+        "type": "text",
+        "enum": [
+          "Fácil",
+          "Médio",
+          "Difícil"
+        ],
+        "default": "Médio"
+      },
+      "tags": {
+        "type": "jsonb",
+        "default": []
+      },
+      "questoes": {
+        "type": "jsonb",
+        "children": {
+          "slugId": {
+            "type": "text",
+            "default": ""
+          },
+          "enunciado": {
+            "type": "text",
+            "default": ""
+          },
+          "alternativas.A": {
+            "type": "text",
+            "required": true
+          },
+          "alternativas.B": {
+            "type": "text",
+            "required": true
+          },
+          "alternativas.C": {
+            "type": "text",
+            "required": true
+          },
+          "alternativas.D": {
+            "type": "text",
+            "required": true
+          },
+          "alternativas.E": {
+            "type": "text",
+            "default": ""
+          },
+          "respostaCorreta": {
+            "type": "text",
+            "required": true,
+            "enum": [
+              "A",
+              "B",
+              "C",
+              "D",
+              "E"
+            ]
+          },
+          "dificuldade": {
+            "type": "text",
+            "enum": [
+              "Fácil",
+              "Médio",
+              "Difícil"
+            ],
+            "default": "Fácil"
+          },
+          "explicacao": {
+            "type": "text",
+            "default": ""
+          },
+          "imagem": {
+            "type": "text",
+            "default": ""
+          },
+          "imagemEnunciado": {
+            "type": "text",
+            "default": ""
+          },
+          "imagemExplicacao": {
+            "type": "text",
+            "default": ""
+          },
+          "_id": {
+            "type": "text"
+          }
+        },
+        "default": []
+      },
+      "_id": {
+        "type": "text"
+      },
+      "createdAt": {
+        "type": "timestamptz"
+      },
+      "updatedAt": {
+        "type": "timestamptz"
+      }
+    },
+    "unique": []
+  },
+  "SimuladoTentativa": {
+    "table": "simuladotentativas",
+    "fields": {
+      "simulado_id": {
+        "type": "text",
+        "required": true,
+        "ref": "Simulado"
+      },
+      "user_id": {
+        "type": "text",
+        "required": true,
+        "ref": "User"
+      },
+      "acertos": {
+        "type": "double precision",
+        "required": true,
+        "default": 0
+      },
+      "totalQuestoes": {
+        "type": "double precision",
+        "required": true
+      },
+      "percentual": {
+        "type": "double precision",
+        "required": true,
+        "default": 0
+      },
+      "tempoGastoSegundos": {
+        "type": "double precision",
+        "required": true,
+        "default": 0
+      },
+      "respostas": {
+        "type": "jsonb",
+        "children": {
+          "questaoIndex": {
+            "type": "double precision",
+            "required": true
+          },
+          "alternativaMarcada": {
+            "type": "text",
+            "default": ""
+          },
+          "correta": {
+            "type": "boolean",
+            "required": true
+          },
+          "_id": {
+            "type": "text"
+          }
+        },
+        "default": []
+      },
+      "concluidoEm": {
+        "type": "timestamptz",
+        "default": "$now"
+      },
+      "_id": {
+        "type": "text"
+      },
+      "createdAt": {
+        "type": "timestamptz"
+      },
+      "updatedAt": {
+        "type": "timestamptz"
+      }
+    },
+    "unique": []
+  }
+}
