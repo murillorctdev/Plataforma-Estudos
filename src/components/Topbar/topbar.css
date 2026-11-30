@@ -124,7 +124,7 @@
   height: 2px;
   background-color: var(--text);
   border-radius: 2px;
-  transition: all 0.25s ease;
+  transition: color 0.25s ease, background-color 0.25s ease, border-color 0.25s ease, box-shadow 0.25s ease, opacity 0.25s ease, transform 0.25s ease;
 }
 
 .navbar-hamburger-btn.open span:nth-child(1) {
@@ -298,7 +298,7 @@
   cursor: pointer;
   padding: 0;
   flex-shrink: 0;
-  transition: all 0.2s;
+  transition: color 0.2s, background-color 0.2s, border-color 0.2s, box-shadow 0.2s, opacity 0.2s, transform 0.2s;
   box-shadow: none;
 }
 
@@ -378,7 +378,7 @@
   align-items: center;
   justify-content: center;
   cursor: pointer;
-  transition: all 0.2s;
+  transition: color 0.2s, background-color 0.2s, border-color 0.2s, box-shadow 0.2s, opacity 0.2s, transform 0.2s;
   box-shadow: none;
   padding: 0;
   flex-shrink: 0;
@@ -422,7 +422,7 @@
   color: var(--text);
   font-size: 0.86rem;
   width: 220px;
-  transition: all 0.2s ease;
+  transition: color 0.2s ease, background-color 0.2s ease, border-color 0.2s ease, box-shadow 0.2s ease, opacity 0.2s ease, transform 0.2s ease;
   box-shadow: 0 0 0 2px rgba(168, 121, 26, 0.15);
   height: 38px;
   box-sizing: border-box;
@@ -445,7 +445,7 @@
   justify-content: center;
   padding: 4px;
   border-radius: 4px;
-  transition: all 0.15s;
+  transition: color 0.15s, background-color 0.15s, border-color 0.15s, box-shadow 0.15s, opacity 0.15s, transform 0.15s;
 }
 
 .search-close-btn:hover {
@@ -501,7 +501,7 @@
 }
 
 .search-item-type {
-  font-size: 0.68rem;
+  font-size: .75rem;
   color: var(--accent);
   font-weight: 600;
   letter-spacing: 0.04em;
@@ -531,7 +531,7 @@
   border: 1px solid var(--border);
   color: var(--text-dim);
   font-weight: 600;
-  transition: all 0.2s;
+  transition: color 0.2s, background-color 0.2s, border-color 0.2s, box-shadow 0.2s, opacity 0.2s, transform 0.2s;
   box-shadow: none;
   box-sizing: border-box;
   flex-shrink: 0;
@@ -578,7 +578,7 @@
   align-items: center;
   justify-content: center;
   position: relative;
-  transition: all 0.2s;
+  transition: color 0.2s, background-color 0.2s, border-color 0.2s, box-shadow 0.2s, opacity 0.2s, transform 0.2s;
   padding: 0;
   box-shadow: none;
   flex-shrink: 0;
@@ -603,7 +603,7 @@
   border-radius: 9px;
   background-color: var(--accent);
   color: #ffffff;
-  font-size: 0.68rem;
+  font-size: .75rem;
   font-weight: 700;
   display: flex;
   align-items: center;
@@ -653,7 +653,7 @@
 }
 
 .notifications-header-badge {
-  font-size: 0.7rem;
+  font-size: .75rem;
   padding: 2px 7px;
   border-radius: 10px;
   background: rgba(168, 121, 26, 0.15);
@@ -679,7 +679,7 @@
   font-weight: 500;
   color: var(--text-dim);
   cursor: pointer;
-  transition: all 0.15s;
+  transition: color 0.15s, background-color 0.15s, border-color 0.15s, box-shadow 0.15s, opacity 0.15s, transform 0.15s;
 }
 
 .notifications-header-btn:hover:not(:disabled) {
@@ -778,7 +778,7 @@
   font-size: 0.72rem;
   font-weight: 600;
   cursor: pointer;
-  transition: all 0.15s;
+  transition: color 0.15s, background-color 0.15s, border-color 0.15s, box-shadow 0.15s, opacity 0.15s, transform 0.15s;
 }
 
 .notifications-confirm-btn.cancel {
@@ -916,7 +916,7 @@
 }
 
 .notification-time {
-  font-size: 0.7rem;
+  font-size: .75rem;
   color: var(--text-dim);
   white-space: nowrap;
 }
@@ -932,7 +932,7 @@
   align-items: center;
   justify-content: center;
   opacity: 0.5;
-  transition: all 0.15s ease;
+  transition: color 0.15s ease, background-color 0.15s ease, border-color 0.15s ease, box-shadow 0.15s ease, opacity 0.15s ease, transform 0.15s ease;
 }
 
 .notification-item:hover .notification-dismiss-btn {
@@ -1035,7 +1035,7 @@
   justify-content: center;
   padding: 6px;
   border-radius: 6px;
-  transition: all 0.15s;
+  transition: color 0.15s, background-color 0.15s, border-color 0.15s, box-shadow 0.15s, opacity 0.15s, transform 0.15s;
 }
 
 .navbar-drawer-close-btn:hover {
@@ -1064,7 +1064,7 @@
   font-size: 0.94rem;
   font-weight: 500;
   color: var(--text-dim);
-  transition: all 0.2s ease;
+  transition: color 0.2s ease, background-color 0.2s ease, border-color 0.2s ease, box-shadow 0.2s ease, opacity 0.2s ease, transform 0.2s ease;
 }
 
 .navbar-drawer-link:hover {

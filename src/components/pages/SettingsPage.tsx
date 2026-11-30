@@ -9,6 +9,7 @@ import { DeleteAccountModal } from "../DeleteAccountModal";
 import { useConfirmacao } from "../ConfirmDialog";
 import { formatBRL } from "@/lib/precos";
 import type { Page } from "@/types";
+import { IconCamera } from "@tabler/icons-react";
 
 interface Props {
   onNavigate: (p: Page) => void;
@@ -194,7 +195,7 @@ export default function SettingsPage({ onNavigate, onOpenUpgrade }: Props) {
         const data = await res.json();
         if (!res.ok) throw new Error(data.error || 'Erro ao salvar foto.');
         await refreshUser();
-        setAvatarMsg({ type: 'success', text: 'Foto de perfil atualizada!' });
+        setAvatarMsg({ type: 'success', text: 'Foto de perfil atualizada' });
         setTimeout(() => setAvatarMsg(null), 3000);
       } catch (err: any) {
         setAvatarMsg({ type: 'error', text: err.message });
@@ -236,7 +237,7 @@ export default function SettingsPage({ onNavigate, onOpenUpgrade }: Props) {
         throw new Error(data.error || "Erro ao salvar nome.");
       }
       await refreshUser();
-      setNomeMsg({ type: "success", text: "Nome atualizado com sucesso!" });
+      setNomeMsg({ type: "success", text: "Nome atualizado" });
     } catch (err: any) {
       setNomeMsg({ type: "error", text: err.message });
     } finally {
@@ -421,7 +422,7 @@ export default function SettingsPage({ onNavigate, onOpenUpgrade }: Props) {
                   transition: 'opacity 0.2s',
                   borderRadius: '50%',
                 }} className="avatar-overlay">
-                  <span style={{ color: '#fff', fontSize: '0.65rem', fontWeight: 700, textAlign: 'center', lineHeight: 1.3 }}>📷<br />Alterar</span>
+                  <span style={{ color: '#fff', fontSize: '.75rem', fontWeight: 700, textAlign: 'center', lineHeight: 1.3 }}><IconCamera size={16} stroke={1.5} aria-hidden="true" /><br />Alterar</span>
                 </div>
               )}
             </div>

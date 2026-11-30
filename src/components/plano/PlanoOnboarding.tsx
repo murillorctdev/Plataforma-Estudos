@@ -120,15 +120,19 @@ export default function PlanoOnboarding() {
 
         <div className="pl-q">
           <div className="pl-q-head"><span className="pl-q-num">1/3</span><h3>Qual vestibular você vai prestar?</h3><span className="pl-q-hint">Pode marcar mais de um</span></div>
-          <div className="pl-exams">
+          <fieldset className="pl-exams">
+            <legend className="sr-only">Vestibulares</legend>
             {VESTIBULARES.map((v) => (
-              <button key={v.id} id={`vest-${v.id}`} className="pl-exam" aria-pressed={vestibulares.includes(v.id)} onClick={() => alternarVestibular(v.id)}>
-                <b>{v.nome}</b>
-                <span className="sub">{v.descricao}</span>
-                <span className="when">prova prevista {fmtDia(v.dataPrevista)}</span>
-              </button>
+              <label key={v.id} className="pl-exam" htmlFor={`vest-${v.id}`}>
+                <input type="checkbox" id={`vest-${v.id}`} checked={vestibulares.includes(v.id)} onChange={() => alternarVestibular(v.id)} />
+                <span className="pl-exam-text">
+                  <b>{v.nome}</b>
+                  <span className="sub">{v.descricao}</span>
+                  <span className="when">prova prevista {fmtDia(v.dataPrevista)}</span>
+                </span>
+              </label>
             ))}
-          </div>
+          </fieldset>
           {escolhidos.length > 1 && <span className="pl-help">Com mais de um vestibular, entram os temas de todos; o que é obrigatório em algum deles fica obrigatório.</span>}
         </div>
 

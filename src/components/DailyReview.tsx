@@ -6,6 +6,7 @@ import { disciplines, siteConfig } from '@/config/site';
 import { demoExercises } from '@/config/demo-exercises';
 import { useAuth } from './AuthContext';
 import MathText from './MathText';
+import { Skeleton } from "@/components/Loading";
 
 interface Course { _id: string; nome: string; categoria: string; percentual: number }
 interface Exercise {
@@ -98,7 +99,7 @@ export default function DailyReview() {
 
   return <section className="daily-review" aria-labelledby="daily-title">
     <header className="daily-heading"><div><h1 id="daily-title">Revisão de hoje</h1><p>Retome um conceito e avance na sua preparação.</p></div><Link href="/dashboard">Meu progresso ↗</Link></header>
-    {status === 'loading' && <div className="daily-question" role="status">Carregando sua revisão…</div>}
+    {status === 'loading' && <Skeleton variant="question" label="Carregando sua revisão" />}
     {status === 'error' && <div className="daily-question" role="alert"><p>Não foi possível carregar os conteúdos.</p><button className="sc-button" onClick={() => setAttempt(n => n + 1)}>Tentar novamente</button></div>}
     {status === 'ready' && <div className="daily-question">
       <div className="daily-question-heading"><span>{isDemo ? `${demoDiscipline?.name} · questão demonstrativa` : subject?.name || exercise?.conteudo_id?.categoria || 'Sua revisão'}</span><span>{isDemo ? `${resolution ? 1 : 0} de 1 questão revisada nesta amostra` : total ? `${completed} de ${total} questões respondidas neste bloco` : 'Explore uma revisão'}</span></div>

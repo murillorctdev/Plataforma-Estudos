@@ -7,6 +7,8 @@ import type { Categoria, ConteudoComProgresso, Page } from "@/types";
 import { CONTEUDOS_SEED } from "@/data/conteudos";
 import { getBroadModuleCategoria, getModuleSlugByCategory, MODULES, type ModuleMetadata } from "@/data/modules";
 import type { ConteudoCard } from "../CourseCard";
+import { Skeleton } from "@/components/Loading";
+import { IconLock, IconFolders, IconBooks, IconPlayerPlay, IconBulb } from "@tabler/icons-react";
 
 interface Props {
   onNavigate: (p: Page) => void;
@@ -140,7 +142,7 @@ function ModuleCardItem({ module, conteudos, isPremium, contentId, volumeModule 
                     letterSpacing: "0.02em",
                   }}
                 >
-                  🔒 Premium
+                  <IconLock size={12} stroke={1.5} aria-hidden="true" /> Premium
                 </span>
               )}
               <span
@@ -242,7 +244,7 @@ function ModuleCardItem({ module, conteudos, isPremium, contentId, volumeModule 
                 color: hovered ? "var(--accent)" : "var(--text)",
                 fontSize: "13px",
                 fontWeight: 500,
-                transition: "all 0.2s ease",
+                transition: "color 0.2s ease, background-color 0.2s ease, border-color 0.2s ease, box-shadow 0.2s ease, opacity 0.2s ease, transform 0.2s ease",
                 background: "transparent",
               }}
             >
@@ -320,40 +322,7 @@ export default function CoursesPage({ onNavigate, onOpenAuth, onOpenUpgrade }: P
       : MODULES.map((module) => ({ module, content: undefined, volumeModule: undefined, contentId: undefined }));
 
   if (loading) {
-    return (
-      <div
-        className="page"
-        style={{
-          display: "flex",
-          alignItems: "center",
-          justifyContent: "center",
-          minHeight: "80vh",
-          flexDirection: "column",
-          gap: "1rem",
-        }}
-      >
-        <div
-          style={{
-            width: 40,
-            height: 40,
-            borderRadius: "50%",
-            border: "2px solid var(--border)",
-            borderTopColor: "var(--accent)",
-            animation: "spin 0.8s linear infinite",
-          }}
-        />
-        <div
-          style={{
-            color: "var(--text-dim)",
-            fontFamily: "'Space Grotesk', sans-serif",
-            fontSize: "0.9rem",
-          }}
-        >
-          Carregando módulos...
-        </div>
-        <style>{`@keyframes spin { to { transform: rotate(360deg); } }`}</style>
-      </div>
-    );
+    return <div className="page"><Skeleton variant="cards" label="Carregando módulos" /></div>;
   }
 
   return (
@@ -395,7 +364,7 @@ export default function CoursesPage({ onNavigate, onOpenAuth, onOpenUpgrade }: P
                   fontSize: "0.95rem",
                 }}
               >
-                🗂️
+                <IconFolders size={18} stroke={1.5} aria-hidden="true" />
               </div>
               <div>
                 <div
@@ -439,7 +408,7 @@ export default function CoursesPage({ onNavigate, onOpenAuth, onOpenUpgrade }: P
                   fontSize: "0.95rem",
                 }}
               >
-                📚
+                <IconBooks size={18} stroke={1.5} aria-hidden="true" />
               </div>
               <div>
                 <div
@@ -483,7 +452,7 @@ export default function CoursesPage({ onNavigate, onOpenAuth, onOpenUpgrade }: P
                   fontSize: "0.95rem",
                 }}
               >
-                🎬
+                <IconPlayerPlay size={18} stroke={1.5} aria-hidden="true" />
               </div>
               <div>
                 <div
@@ -519,7 +488,7 @@ export default function CoursesPage({ onNavigate, onOpenAuth, onOpenUpgrade }: P
               border: "1px solid var(--border)",
             }}
           >
-            <span style={{ fontSize: "1.2rem" }}>💡</span>
+            <span style={{ color: "var(--accent)", display: "inline-flex" }}><IconBulb size={20} stroke={1.5} aria-hidden="true" /></span>
             <div>
               <span style={{ color: "var(--accent)", fontWeight: 600, fontSize: "0.88rem" }}>
                 Você está no plano gratuito.{" "}

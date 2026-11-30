@@ -2,6 +2,7 @@
 
 import React, { useState } from "react";
 import type { ConteudoComProgresso, Page } from "@/types";
+import { IconLock } from "@tabler/icons-react";
 
 export interface ConteudoCard extends ConteudoComProgresso {
   totalmenteGratuito?: boolean;
@@ -95,7 +96,7 @@ export default function CourseCard({
         flexDirection: "column",
         justifyContent: "space-between",
         minHeight: 0,
-        transition: "all 0.2s ease",
+        transition: "color 0.2s ease, background-color 0.2s ease, border-color 0.2s ease, box-shadow 0.2s ease, opacity 0.2s ease, transform 0.2s ease",
         transform: hovered ? "translateY(-2px)" : "translateY(0)",
         boxShadow: "none",
       }}
@@ -163,7 +164,7 @@ export default function CourseCard({
               style={{ fontSize: "12px", opacity: 0.7, flexShrink: 0, marginTop: "2px" }}
               title="Conteúdo exclusivo para assinantes"
             >
-              🔒
+              <IconLock size={14} stroke={1.5} aria-hidden="true" />
             </span>
           ) : (
             <i

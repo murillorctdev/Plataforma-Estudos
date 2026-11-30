@@ -9,6 +9,7 @@ import PlanoCard from "../plano/PlanoCard";
 import type { AreaIconKey } from "@/data/areas";
 import type { EstadoDominio } from "@/lib/dominio";
 import { ESTADO_LABEL } from "@/lib/dominio";
+import { Skeleton } from "@/components/Loading";
 
 interface AreaResumo {
   id: string;
@@ -86,7 +87,7 @@ export default function MapaDeMateriasPage() {
         <PlanoCard onAreasDaSemana={setAreasDaSemana} />
 
         {loading ? (
-          <div className="mm-loading">Carregando mapa de matérias...</div>
+          <Skeleton variant="cards" label="Carregando mapa de matérias" />
         ) : !dados || dados.areas.length === 0 ? (
           <div className="mm-loading">Não foi possível carregar as áreas no momento.</div>
         ) : (
@@ -195,7 +196,7 @@ export default function MapaDeMateriasPage() {
           color: var(--text);
         }
         .mm-area-nota {
-          font-size: .68rem;
+          font-size: .75rem;
           font-weight: 700;
           color: var(--blue);
           background: color-mix(in srgb, var(--blue) 14%, transparent);
@@ -207,7 +208,7 @@ export default function MapaDeMateriasPage() {
           white-space: nowrap;
         }
         .mm-area-plano {
-          font-size: .62rem;
+          font-size: .75rem;
           font-weight: 600;
           color: var(--accent);
           background: color-mix(in srgb, var(--accent) 12%, transparent);

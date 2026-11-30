@@ -10,6 +10,8 @@ import { exerciseBelongsToModule } from "@/data/modules";
 import { CONTEUDOS_SEED } from "@/data/conteudos";
 import { EXERCICIOS_SEED } from "@/data/exercicios";
 import ExerciseCard from "../ExerciseCard";
+import { Skeleton } from "@/components/Loading";
+import { IconPencil } from "@tabler/icons-react";
 
 interface Props {
   module: ModuleMetadata;
@@ -211,40 +213,7 @@ export default function ExerciseModuleDetailPage({
   };
 
   if (loading) {
-    return (
-      <div
-        className="page"
-        style={{
-          display: "flex",
-          alignItems: "center",
-          justifyContent: "center",
-          minHeight: "80vh",
-          flexDirection: "column",
-          gap: "1rem",
-        }}
-      >
-        <div
-          style={{
-            width: 40,
-            height: 40,
-            borderRadius: "50%",
-            border: "2px solid var(--border)",
-            borderTopColor: "var(--accent)",
-            animation: "spin 0.8s linear infinite",
-          }}
-        />
-        <div
-          style={{
-            color: "var(--text-dim)",
-            fontFamily: "'Space Grotesk', sans-serif",
-            fontSize: "0.9rem",
-          }}
-        >
-          Carregando exercícios do módulo...
-        </div>
-        <style>{`@keyframes spin { to { transform: rotate(360deg); } }`}</style>
-      </div>
-    );
+    return <div className="page"><Skeleton variant="rows" count={6} label="Carregando exercícios do módulo" /></div>;
   }
 
   const pendingExercises = moduleExercises.filter((ex) => ex.status !== "Concluído");
@@ -421,7 +390,7 @@ export default function ExerciseModuleDetailPage({
               color: "var(--text-dim)",
             }}
           >
-            <div style={{ fontSize: "2rem", marginBottom: "0.5rem" }}>📝</div>
+            <div style={{ color: "var(--text-dim)", marginBottom: ".5rem" }}><IconPencil size={32} stroke={1.5} aria-hidden="true" /></div>
             <h3 style={{ fontSize: "1.1rem", color: "var(--text)", marginBottom: "0.3rem" }}>
               Nenhum exercício disponível neste módulo no momento
             </h3>
@@ -505,7 +474,7 @@ export default function ExerciseModuleDetailPage({
                     id={`card-completed-${ex._id}`}
                     key={ex._id}
                     className={isHighlighted ? "completed-highlight" : ""}
-                    style={{ borderRadius: "12px", transition: "all 0.3s ease" }}
+                    style={{ borderRadius: "12px", transition: "color 0.3s ease, background-color 0.3s ease, border-color 0.3s ease, box-shadow 0.3s ease, opacity 0.3s ease, transform 0.3s ease" }}
                   >
                     <ExerciseCard
                       ex={ex}

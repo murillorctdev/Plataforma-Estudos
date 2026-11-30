@@ -4,6 +4,7 @@ import { useEffect, useState } from "react";
 import { useRouter } from "next/navigation";
 import { useAuth } from "../AuthContext";
 import { IconSparkles, IconLock } from "@tabler/icons-react";
+import { Skeleton } from "@/components/Loading";
 
 interface UltimaTentativa {
   acertos: number;
@@ -106,7 +107,7 @@ export default function SimuladosPage() {
         </div>
 
         {loading ? (
-          <div className="sp-loading">Carregando simulados...</div>
+          <Skeleton variant="rows" label="Carregando simulados" />
         ) : simulados.length === 0 ? (
           <div className="sp-loading">Nenhum simulado disponível no momento.</div>
         ) : (

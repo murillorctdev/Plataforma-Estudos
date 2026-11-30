@@ -7,6 +7,7 @@ import AreaIcon from "../AreaIcon";
 import ProgressRing from "../ProgressRing";
 import type { AreaIconKey } from "@/data/areas";
 import type { EstadoDominio } from "@/lib/dominio";
+import { Skeleton } from "@/components/Loading";
 
 interface ModuloResumo {
   slug: string;
@@ -95,7 +96,7 @@ export default function ModulosDaAreaPage({ areaId }: Props) {
         )}
 
         {loading ? (
-          <div className="ma-loading">Carregando módulos...</div>
+          <Skeleton variant="cards" label="Carregando módulos" />
         ) : erro || !dados ? (
           <div className="ma-loading">Área não encontrada.</div>
         ) : (

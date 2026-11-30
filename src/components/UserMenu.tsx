@@ -126,8 +126,8 @@ export default function UserMenu({ className = "" }: UserMenuProps) {
           </div>
           <div className="ud-stat-divider" />
           <div className="ud-stat">
-            <span className="ud-stat-value">{streak}🔥</span>
-            <span className="ud-stat-label">Sequência</span>
+            <span className="ud-stat-value">{streak}</span>
+            <span className="ud-stat-label">{streak === 1 ? "Dia seguido" : "Dias seguidos"}</span>
           </div>
         </div>
 

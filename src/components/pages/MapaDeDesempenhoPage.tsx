@@ -9,6 +9,7 @@ import type { AreaIconKey } from "@/data/areas";
 import type { FaixaDesempenho } from "@/lib/desempenho";
 import { FAIXA_COR_VAR } from "@/lib/desempenho";
 import { IconAlertTriangle, IconClipboardList } from "@tabler/icons-react";
+import { Skeleton } from "@/components/Loading";
 
 interface AreaDesempenhoResumo {
   id: string;
@@ -79,7 +80,7 @@ export default function MapaDeDesempenhoPage() {
         </div>
 
         {loading ? (
-          <div className="md-loading">Carregando mapa de desempenho...</div>
+          <Skeleton variant="stats" label="Carregando mapa de desempenho" />
         ) : !dados || dados.areas.length === 0 ? (
           <div className="md-loading">Não foi possível carregar o desempenho no momento.</div>
         ) : (

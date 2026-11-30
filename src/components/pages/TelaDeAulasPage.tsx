@@ -5,6 +5,8 @@ import { useRouter } from "next/navigation";
 import { useAuth } from "../AuthContext";
 import type { ModuleMetadata } from "@/data/modules";
 import type { Page } from "@/types";
+import { Skeleton } from "@/components/Loading";
+import { IconBooks, IconSearch } from "@tabler/icons-react";
 
 interface AulaItem {
   id: string;
@@ -268,10 +270,10 @@ export default function TelaDeAulasPage({ module, onNavigate, onOpenAuth, onOpen
 
         {/* Lista de aulas por seção */}
         {loading ? (
-          <div className="tda-loading">Carregando aulas...</div>
+          <Skeleton variant="rows" count={6} label="Carregando aulas" />
         ) : !dados || dados.secoes.length === 0 ? (
           <div className="tda-vazio">
-            <div style={{ fontSize: "2rem", marginBottom: ".5rem" }}>📚</div>
+            <div style={{ color: "var(--text-dim)", marginBottom: ".5rem" }}><IconBooks size={32} stroke={1.5} aria-hidden="true" /></div>
             <h3 style={{ fontSize: "1.1rem", color: "var(--text)", marginBottom: ".3rem" }}>
               Nenhum conteúdo disponível neste módulo no momento
             </h3>
@@ -281,7 +283,7 @@ export default function TelaDeAulasPage({ module, onNavigate, onOpenAuth, onOpen
           </div>
         ) : dados.secoes.every((secao) => secao.aulas.filter(passaNoFiltro).length === 0) ? (
           <div className="tda-vazio">
-            <div style={{ fontSize: "2rem", marginBottom: ".5rem" }}>🔍</div>
+            <div style={{ color: "var(--text-dim)", marginBottom: ".5rem" }}><IconSearch size={32} stroke={1.5} aria-hidden="true" /></div>
             <h3 style={{ fontSize: "1.1rem", color: "var(--text)", marginBottom: ".3rem" }}>
               Nenhuma aula encontrada com esses filtros
             </h3>
@@ -426,8 +428,6 @@ export default function TelaDeAulasPage({ module, onNavigate, onOpenAuth, onOpen
         .tda-filtro-label {
           font-size: .72rem;
           font-weight: 700;
-          text-transform: uppercase;
-          letter-spacing: .05em;
           color: var(--text-dim);
           margin-right: .2rem;
         }
@@ -478,9 +478,7 @@ export default function TelaDeAulasPage({ module, onNavigate, onOpenAuth, onOpen
           justify-content: space-between;
           gap: .5rem;
           font-size: .72rem;
-          font-weight: 800;
-          text-transform: uppercase;
-          letter-spacing: .06em;
+          font-weight: 600;
           color: var(--text-dim);
           margin-bottom: .6rem;
           padding: .25rem;
@@ -551,7 +549,7 @@ export default function TelaDeAulasPage({ module, onNavigate, onOpenAuth, onOpen
         }
         .tda-tag-relevancia {
           flex-shrink: 0;
-          font-size: .64rem;
+          font-size: .75rem;
           font-weight: 700;
           padding: 2px 7px;
           border-radius: 99px;
@@ -574,8 +572,8 @@ export default function TelaDeAulasPage({ module, onNavigate, onOpenAuth, onOpen
           display: flex;
           align-items: center;
           justify-content: center;
-          font-size: .68rem;
-          font-weight: 800;
+          font-size: .75rem;
+          font-weight: 600;
           color: transparent;
         }
         .tda-checkbox-check {

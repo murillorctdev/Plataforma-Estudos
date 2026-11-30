@@ -4,6 +4,7 @@ import React, { useCallback, useEffect, useState } from "react";
 import { AdminPageShell, S } from "@/components/AdminShell";
 import { ROTULO_CARGO, type Cargo } from "@/lib/adminPermissoes";
 import { makeAdminApi } from "@/lib/adminApi";
+import { Skeleton } from "@/components/Loading";
 
 interface Item { id: string; nome: string; cargo: string; acao: string; detalhe: string; ip: string; quando: string }
 
@@ -27,7 +28,7 @@ function Conteudo() {
       </p>
       <div style={{ ...S.card, padding: "0.5rem 1.25rem" }}>
         {!itens ? (
-          <div style={{ padding: "1.5rem", color: "var(--text-dim)" }}>Carregando...</div>
+          <Skeleton variant="rows" count={6} label="Carregando atividade" />
         ) : itens.length === 0 ? (
           <div style={{ padding: "1.5rem", color: "var(--text-dim)" }}>Ainda sem atividade registrada.</div>
         ) : itens.map((a, i) => (
@@ -35,10 +36,10 @@ function Conteudo() {
             <span style={{ width: 30, height: 30, borderRadius: "50%", background: "var(--bg3)", display: "grid", placeItems: "center", fontSize: ".74rem", fontWeight: 700, flexShrink: 0, color: "var(--text)" }}>{(a.nome || "?").slice(0, 1).toUpperCase()}</span>
             <span style={{ flex: "1 1 260px", minWidth: 0, color: "var(--text-dim)" }}>
               <b style={{ color: "var(--text)", fontWeight: 600 }}>{a.nome}</b>
-              {a.cargo && <span style={{ fontFamily: "'IBM Plex Mono', monospace", fontSize: ".6rem", letterSpacing: ".08em", textTransform: "uppercase", color: "var(--accent)", marginLeft: 8 }}>{ROTULO_CARGO[a.cargo as Cargo] || a.cargo}</span>}
+              {a.cargo && <span style={{ fontFamily: "'IBM Plex Mono', monospace", fontSize: ".75rem", color: "var(--accent)", marginLeft: 8 }}>{ROTULO_CARGO[a.cargo as Cargo] || a.cargo}</span>}
               <br />{a.acao}{a.detalhe ? ` · ${a.detalhe}` : ""}
             </span>
-            <span style={{ fontFamily: "'IBM Plex Mono', monospace", fontSize: ".66rem", color: "var(--text-dim)", textAlign: "right", whiteSpace: "nowrap" }}>
+            <span style={{ fontFamily: "'IBM Plex Mono', monospace", fontSize: ".75rem", color: "var(--text-dim)", textAlign: "right", whiteSpace: "nowrap" }}>
               {new Date(a.quando).toLocaleString("pt-BR", { day: "2-digit", month: "2-digit", year: "2-digit", hour: "2-digit", minute: "2-digit" })}
               <br />IP {a.ip}
             </span>

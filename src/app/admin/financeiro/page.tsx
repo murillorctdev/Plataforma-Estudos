@@ -4,6 +4,7 @@ import React, { useState, useEffect, useCallback } from "react";
 import { AdminPageShell, S } from "@/components/AdminShell";
 import { getAdminToken } from "@/lib/adminToken";
 import { makeAdminApi } from "@/lib/adminApi";
+import { Skeleton } from "@/components/Loading";
 
 interface Payment {
   customer: string;
@@ -68,7 +69,7 @@ export default function FinanceiroPage() {
       </div>
 
       {loading ? (
-        <div style={{ color: "var(--text-dim)", padding: "2rem", textAlign: "center" }}>Carregando dados financeiros...</div>
+        <Skeleton variant="stats" label="Carregando dados financeiros" />
       ) : !data ? (
         <div style={{ color: "var(--red)", padding: "2rem", textAlign: "center" }}>Erro ao carregar dados do Asaas.</div>
       ) : (
@@ -76,12 +77,12 @@ export default function FinanceiroPage() {
           
           {data.warning && (
             <div style={{ background: "color-mix(in srgb, var(--accent) 15%, transparent)", border: "1px solid color-mix(in srgb, var(--accent) 30%, transparent)", padding: "1rem", borderRadius: 8, color: "var(--accent)", fontSize: "0.85rem" }}>
-              ⚠️ {data.warning}
+              {data.warning}
             </div>
           )}
 
           {/* MRR Card */}
-          <div style={{ ...S.card, display: "flex", alignItems: "center", justifyContent: "space-between", padding: "1.5rem 2rem", background: "linear-gradient(135deg, color-mix(in srgb, var(--accent) 10%, transparent), color-mix(in srgb, var(--accent) 5%, transparent))" }}>
+          <div style={{ ...S.card, display: "flex", alignItems: "center", justifyContent: "space-between", padding: "1.5rem 2rem", background: "color-mix(in srgb, var(--accent) 8%, var(--surface))" }}>
             <div>
               <div style={{ fontSize: "0.85rem", color: "var(--text-dim)", marginBottom: "0.25rem", fontWeight: 600 }}>Receita mensal recorrente</div>
               <div style={{ fontSize: "2.5rem", fontWeight: 700, color: "var(--green)", fontFamily: "'Space Grotesk', sans-serif" }}>

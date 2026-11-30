@@ -6,6 +6,7 @@ import { useRouter } from "next/navigation";
 import SiteShell from "@/components/SiteShell";
 import { useAuth } from "../AuthContext";
 import MathText from "../MathText";
+import { Skeleton } from "@/components/Loading";
 
 interface ItemCaderno {
   exercicioId: string;
@@ -104,7 +105,7 @@ function CadernoDeErros() {
       <section style={{ maxWidth: 1080, margin: "0 auto", display: "flex", flexDirection: "column", gap: "1.4rem" }}>
         <div style={{ display: "flex", gap: 16, alignItems: "flex-end", flexWrap: "wrap" }}>
           <div style={{ flex: "1 1 380px" }}>
-            <div style={{ ...mono, fontSize: ".62rem", letterSpacing: ".12em", textTransform: "uppercase", color: "var(--accent)" }}>Exercícios · Caderno de erros</div>
+            <div style={{ ...mono, fontSize: ".75rem", color: "var(--accent)" }}>Exercícios · Caderno de erros</div>
             <h1 style={{ margin: "4px 0 6px", fontFamily: "'Space Grotesk', sans-serif", fontSize: "2rem", fontWeight: 700, letterSpacing: "-.02em", color: "var(--text)" }}>Questões que você errou</h1>
             <p style={{ margin: 0, fontSize: ".92rem", color: "var(--text-dim)", maxWidth: "58ch", lineHeight: 1.6 }}>
               Refazer o que errou é o jeito mais rápido de subir a nota. Acertou duas vezes seguidas, a questão sai do caderno sozinha.
@@ -121,7 +122,7 @@ function CadernoDeErros() {
         </div>
 
         {erro && <div role="alert" style={{ color: "var(--red)", fontSize: ".9rem" }}>{erro}</div>}
-        {!dados && !erro && <div style={{ color: "var(--text-dim)", padding: "2rem 0" }}>Carregando seu caderno...</div>}
+        {!dados && !erro && <Skeleton variant="rows" label="Carregando seu caderno" />}
 
         {dados && (
           <>
@@ -132,7 +133,7 @@ function CadernoDeErros() {
                 { r: "Área que mais erra", v: dados.resumo.areaMaisErra?.titulo ?? "—", n: dados.resumo.areaMaisErra ? `${dados.resumo.areaMaisErra.qtd} das ${dados.resumo.noCaderno} questões` : "Nenhum erro pendente" },
               ].map((c) => (
                 <div key={c.r} style={{ background: "var(--surface)", border: "1px solid var(--border)", borderRadius: 14, padding: "16px 18px", display: "flex", flexDirection: "column", gap: 6 }}>
-                  <span style={{ ...mono, fontSize: ".6rem", letterSpacing: ".1em", textTransform: "uppercase", color: "var(--text-dim)" }}>{c.r}</span>
+                  <span style={{ ...mono, fontSize: ".75rem", color: "var(--text-dim)" }}>{c.r}</span>
                   <span style={{ fontFamily: "'Space Grotesk', sans-serif", fontSize: c.v.length > 8 ? "1.3rem" : "1.8rem", fontWeight: 700, letterSpacing: "-.02em", color: "var(--text)" }}>{c.v}</span>
                   <span style={{ fontSize: ".76rem", color: "var(--text-dim)" }}>{c.n}</span>
                 </div>
@@ -143,7 +144,7 @@ function CadernoDeErros() {
               <div style={{ background: "var(--surface)", border: "1px solid var(--border)", borderRadius: 14, padding: "2.5rem 1.5rem", textAlign: "center" }}>
                 <h2 style={{ margin: 0, fontFamily: "'Space Grotesk', sans-serif", color: "var(--text)" }}>Seu caderno está vazio</h2>
                 <p style={{ color: "var(--text-dim)", margin: "8px 0 18px" }}>
-                  {dados.resumo.recuperadas > 0 ? "Você recuperou todas as questões que errou. Continue praticando!" : "Quando você errar uma questão, ela aparece aqui para refazer depois."}
+                  {dados.resumo.recuperadas > 0 ? "Você recuperou todas as questões que errou. Continue praticando." : "Quando você errar uma questão, ela aparece aqui para refazer depois."}
                 </p>
                 <Link className="btn btn-primary" href="/exercicios">Praticar exercícios</Link>
               </div>
@@ -159,7 +160,7 @@ function CadernoDeErros() {
                         aria-pressed={ativo}
                         style={{ fontSize: ".8rem", fontWeight: 600, padding: "7px 14px", borderRadius: 20, cursor: "pointer", border: `1px solid ${ativo ? "var(--accent)" : "var(--border)"}`, background: ativo ? "color-mix(in srgb, var(--accent) 14%, transparent)" : "transparent", color: ativo ? "var(--text)" : "var(--text-dim)" }}
                       >
-                        {a.titulo} <span style={{ ...mono, fontSize: ".7rem", opacity: 0.8 }}>{a.qtd}</span>
+                        {a.titulo} <span style={{ ...mono, fontSize: ".75rem", opacity: 0.8 }}>{a.qtd}</span>
                       </button>
                     );
                   })}
@@ -174,7 +175,7 @@ function CadernoDeErros() {
                         <div style={{ display: "flex", gap: 18, alignItems: "center", flexWrap: "wrap" }}>
                           <div style={{ flex: "1 1 420px", minWidth: 0, display: "flex", flexDirection: "column", gap: 8 }}>
                             <div style={{ display: "flex", gap: 8, alignItems: "center", flexWrap: "wrap" }}>
-                              <span style={{ ...mono, fontSize: ".6rem", letterSpacing: ".08em", textTransform: "uppercase", color: "var(--accent)", background: "color-mix(in srgb, var(--accent) 14%, transparent)", padding: "3px 8px", borderRadius: 6 }}>{q.banca || "Sem banca"}</span>
+                              <span style={{ ...mono, fontSize: ".75rem", color: "var(--accent)", background: "color-mix(in srgb, var(--accent) 14%, transparent)", padding: "3px 8px", borderRadius: 6 }}>{q.banca || "Sem banca"}</span>
                               <span style={{ fontSize: ".76rem", color: "var(--text-dim)" }}>{q.area} · {q.conteudo}</span>
                               <span style={{ fontSize: ".72rem", fontWeight: 600, color: "var(--fraco)" }}>{q.erros === 1 ? "Errou 1 vez" : `Errou ${q.erros} vezes`}</span>
                             </div>
@@ -186,7 +187,7 @@ function CadernoDeErros() {
                             <button className="btn btn-primary" onClick={() => router.push(`/exercicios/caderno/sessao?exercicioId=${q.exercicioId}&q=${q.questaoIndex}`)}>Refazer</button>
                           </div>
                         </div>
-                        {det === "carregando" && <div style={{ fontSize: ".84rem", color: "var(--text-dim)" }}>Carregando...</div>}
+                        {det === "carregando" && <Skeleton variant="panel" count={2} label="Carregando detalhes" />}
                         {det === "erro" && <div style={{ fontSize: ".84rem", color: "var(--red)" }}>Não foi possível carregar a explicação.</div>}
                         {det && typeof det === "object" && (
                           <div style={{ borderTop: "1px solid var(--border)", paddingTop: 14, display: "flex", flexDirection: "column", gap: 10, fontSize: ".88rem" }}>

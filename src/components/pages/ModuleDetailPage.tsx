@@ -8,6 +8,8 @@ import type { Page } from "@/types";
 import { CONTEUDOS_SEED } from "@/data/conteudos";
 import { getBroadModuleCategoria, type ModuleMetadata } from "@/data/modules";
 import CourseCard, { type ConteudoCard } from "../CourseCard";
+import { Skeleton } from "@/components/Loading";
+import { IconBooks } from "@tabler/icons-react";
 
 interface Props {
   module: ModuleMetadata;
@@ -75,40 +77,7 @@ export default function ModuleDetailPage({
   };
 
   if (loading) {
-    return (
-      <div
-        className="page"
-        style={{
-          display: "flex",
-          alignItems: "center",
-          justifyContent: "center",
-          minHeight: "80vh",
-          flexDirection: "column",
-          gap: "1rem",
-        }}
-      >
-        <div
-          style={{
-            width: 40,
-            height: 40,
-            borderRadius: "50%",
-            border: "2px solid var(--border)",
-            borderTopColor: "var(--accent)",
-            animation: "spin 0.8s linear infinite",
-          }}
-        />
-        <div
-          style={{
-            color: "var(--text-dim)",
-            fontFamily: "'Space Grotesk', sans-serif",
-            fontSize: "0.9rem",
-          }}
-        >
-          Carregando conteúdos do módulo...
-        </div>
-        <style>{`@keyframes spin { to { transform: rotate(360deg); } }`}</style>
-      </div>
-    );
+    return <div className="page"><Skeleton variant="rows" count={6} label="Carregando conteúdos do módulo" /></div>;
   }
 
   return (
@@ -179,7 +148,7 @@ export default function ModuleDetailPage({
               color: "var(--text-dim)",
             }}
           >
-            <div style={{ fontSize: "2rem", marginBottom: "0.5rem" }}>📚</div>
+            <div style={{ color: "var(--text-dim)", marginBottom: ".5rem" }}><IconBooks size={32} stroke={1.5} aria-hidden="true" /></div>
             <h3 style={{ fontSize: "1.1rem", color: "var(--text)", marginBottom: "0.3rem" }}>
               Nenhum conteúdo disponível neste módulo no momento
             </h3>

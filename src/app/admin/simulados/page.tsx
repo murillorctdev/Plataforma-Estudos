@@ -82,7 +82,7 @@ export default function AdminSimuladosPage() {
         setMessage({ text: res.error, type: "error" });
       } else {
         setMessage({
-          text: `Simulado "${selectedForSync.titulo}" sincronizado e notificação enviada com sucesso!`,
+          text: `Simulado "${selectedForSync.titulo}" sincronizado e notificação enviada`,
           type: "success",
         });
         setModalOpen(false);
@@ -111,7 +111,7 @@ export default function AdminSimuladosPage() {
         setMessage({ text: res.error, type: "error" });
       } else {
         setMessage({
-          text: `${res.syncedCount || items.length} simulados sincronizados e notificações disparadas com sucesso!`,
+          text: `${res.syncedCount || items.length} simulados sincronizados e notificações enviadas`,
           type: "success",
         });
         setIsAllModalOpen(false);
@@ -254,7 +254,7 @@ export default function AdminSimuladosPage() {
                       style={{
                         padding: "2px 8px",
                         borderRadius: 20,
-                        fontSize: ".68rem",
+                        fontSize: ".75rem",
                         fontWeight: 700,
                         background:
                           item.dificuldade === "Fácil"
@@ -277,7 +277,7 @@ export default function AdminSimuladosPage() {
                         style={{
                           padding: "2px 8px",
                           borderRadius: 20,
-                          fontSize: ".68rem",
+                          fontSize: ".75rem",
                           fontWeight: 700,
                           background: "color-mix(in srgb, var(--green) 15%, transparent)",
                           color: "var(--green)",
@@ -293,7 +293,7 @@ export default function AdminSimuladosPage() {
                         style={{
                           padding: "2px 8px",
                           borderRadius: 20,
-                          fontSize: ".68rem",
+                          fontSize: ".75rem",
                           fontWeight: 700,
                           background: "color-mix(in srgb, var(--accent) 20%, transparent)",
                           color: "var(--accent)",
@@ -523,15 +523,15 @@ export default function AdminSimuladosPage() {
               <br />
               {totalPending > 1 ? (
                 <span style={{ color: "var(--accent)", marginTop: 6, display: "block" }}>
-                  💡 Para evitar rajadas, os {totalPending} novos simulados gerarão <strong>uma única notificação consolidada</strong> no sino dos alunos.
+                  Para evitar rajadas, os {totalPending} novos simulados gerarão <strong>uma única notificação consolidada</strong> no sino dos alunos.
                 </span>
               ) : totalPending === 1 ? (
                 <span style={{ color: "var(--accent)", marginTop: 6, display: "block" }}>
-                  💡 O novo simulado pendente gerará 1 notificação no sino dos alunos.
+                  O novo simulado pendente gerará 1 notificação no sino dos alunos.
                 </span>
               ) : (
                 <span style={{ color: "var(--green)", marginTop: 6, display: "block" }}>
-                  💡 Todos os simulados já estavam sincronizados; a operação fará apenas uma atualização silenciosa no banco.
+                  Todos os simulados já estavam sincronizados; a operação fará apenas uma atualização silenciosa no banco.
                 </span>
               )}
             </p>

@@ -8,6 +8,7 @@ import DesempenhoRing from "../DesempenhoRing";
 import type { AreaIconKey } from "@/data/areas";
 import type { FaixaDesempenho } from "@/lib/desempenho";
 import { IconSparkles } from "@tabler/icons-react";
+import { Skeleton } from "@/components/Loading";
 
 interface TopicoResumo {
   slug: string;
@@ -96,7 +97,7 @@ export default function QuestoesDaAreaPage({ areaId }: Props) {
         )}
 
         {loading ? (
-          <div className="qa-loading">Carregando questões da área...</div>
+          <Skeleton variant="rows" count={6} label="Carregando questões da área" />
         ) : erro || !dados ? (
           <div className="qa-loading">Área não encontrada.</div>
         ) : (

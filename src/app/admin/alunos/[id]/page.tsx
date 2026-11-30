@@ -5,6 +5,7 @@ import { useParams, useRouter } from "next/navigation";
 import { AdminPageShell, ParaQuemAltera, S } from "@/components/AdminShell";
 import { makeAdminApi } from "@/lib/adminApi";
 import { useConfirmacao } from "@/components/ConfirmDialog";
+import { Skeleton } from "@/components/Loading";
 
 interface Ficha {
   aluno: {
@@ -40,7 +41,7 @@ function Linha({ rotulo, valor }: { rotulo: string; valor: React.ReactNode }) {
 function Numero({ rotulo, valor, nota }: { rotulo: string; valor: React.ReactNode; nota?: string }) {
   return (
     <div style={{ ...S.card, display: "flex", flexDirection: "column", gap: 6 }}>
-      <span style={{ ...mono, fontSize: ".6rem", letterSpacing: ".1em", textTransform: "uppercase", color: "var(--text-dim)" }}>{rotulo}</span>
+      <span style={{ ...mono, fontSize: ".75rem", color: "var(--text-dim)" }}>{rotulo}</span>
       <span style={{ fontFamily: "'Space Grotesk', sans-serif", fontSize: "1.6rem", fontWeight: 700, color: "var(--text)", letterSpacing: "-.02em" }}>{valor}</span>
       {nota && <span style={{ fontSize: ".74rem", color: "var(--text-dim)" }}>{nota}</span>}
     </div>
@@ -85,7 +86,7 @@ function Conteudo({ id }: { id: string }) {
     } catch (e: any) { setErro(e.message); }
   };
 
-  if (!f) return <div style={{ color: erro ? "var(--red)" : "var(--text-dim)", padding: "2rem" }}>{erro || "Carregando..."}</div>;
+  if (!f) return erro ? <div role="alert" style={{ color: "var(--red)", padding: "2rem" }}>{erro}</div> : <Skeleton variant="stats" count={3} label="Carregando aluno" />;
   const { aluno: a, estudo: e } = f;
   const pctAulas = e.totalAulas ? Math.round((e.aulasConcluidas / e.totalAulas) * 100) : 0;
   const pctAcerto = e.exerciciosRespondidos ? Math.round((e.exerciciosAcertos / e.exerciciosRespondidos) * 100) : null;

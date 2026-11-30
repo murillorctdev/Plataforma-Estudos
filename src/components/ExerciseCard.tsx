@@ -2,6 +2,7 @@
 
 import React, { useState } from "react";
 import type { ExercicioComProgresso, Page } from "@/types";
+import { IconLock } from "@tabler/icons-react";
 
 export interface ExerciseCardProps {
   ex: ExercicioComProgresso;
@@ -32,7 +33,7 @@ export default function ExerciseCard({
         borderRadius: "10px",
         padding: "16px",
         cursor: "pointer",
-        transition: "all 0.2s ease",
+        transition: "color 0.2s ease, background-color 0.2s ease, border-color 0.2s ease, box-shadow 0.2s ease, opacity 0.2s ease, transform 0.2s ease",
         display: "flex",
         flexDirection: "column",
         justifyContent: "space-between",
@@ -80,7 +81,7 @@ export default function ExerciseCard({
             {ex.conteudo_id || "Matemática"}
           </span>
           {!hasAccess ? (
-            <span style={{ fontSize: "12px" }}>🔒</span>
+            <span style={{ display: "inline-flex", color: "var(--text-dim)" }}><IconLock size={14} stroke={1.5} aria-hidden="true" /></span>
           ) : (
             <i className="ti ti-arrow-right" style={{ fontSize: "14px", color: "var(--text-dim)" }} />
           )}

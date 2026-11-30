@@ -125,7 +125,7 @@ export default function PlansPage(_props: Props) {
             O que muda do gratuito para o Premium
           </h3>
           <div role="table" aria-label="Comparação entre o plano gratuito e o Premium" style={{ background: 'var(--surface)', border: '1px solid var(--border)', borderRadius: 16, overflow: 'hidden' }}>
-            <div role="row" style={{ display: 'grid', gridTemplateColumns: 'minmax(0,1.7fr) minmax(0,1fr) minmax(0,1fr)', padding: '.75rem 1.2rem', background: 'var(--bg2)', fontFamily: "'IBM Plex Mono',monospace", fontSize: '.62rem', letterSpacing: '.1em', textTransform: 'uppercase', color: 'var(--text2)' }}>
+            <div role="row" style={{ display: 'grid', gridTemplateColumns: 'minmax(0,1.7fr) minmax(0,1fr) minmax(0,1fr)', padding: '.75rem 1.2rem', background: 'var(--bg2)', fontFamily: "'IBM Plex Mono',monospace", fontSize: '.75rem', color: 'var(--text2)' }}>
               <span role="columnheader">Recurso</span>
               <span role="columnheader" style={{ textAlign: 'center' }}>Gratuito</span>
               <span role="columnheader" style={{ textAlign: 'center', color: 'var(--accent)' }}>Premium</span>
@@ -146,7 +146,7 @@ export default function PlansPage(_props: Props) {
             Perguntas frequentes
           </div>
           {[
-            { q: 'Posso cancelar quando quiser?', r: 'Sim! O plano mensal pode ser cancelado a qualquer momento, sem multa. E em até 7 dias depois da compra (mensal ou anual) você cancela em Configurações e recebe o valor de volta.' },
+            { q: 'Posso cancelar quando quiser?', r: 'Sim. O plano mensal pode ser cancelado a qualquer momento, sem multa. E em até 7 dias depois da compra (mensal ou anual) você cancela em Configurações e recebe o valor de volta.' },
             { q: 'Quanto tempo tenho acesso?', r: 'O acesso é válido enquanto a assinatura estiver ativa.' },
             { q: 'As aulas funcionam no celular?', r: 'Sim, a plataforma é 100% responsiva e funciona em qualquer dispositivo.' },
             { q: 'Como funciona o plano gratuito?', r: 'Você assiste a aulas de amostra, sem precisar de cartão, para conhecer a plataforma. Questões, simulados e plano de estudos são do Premium.' },

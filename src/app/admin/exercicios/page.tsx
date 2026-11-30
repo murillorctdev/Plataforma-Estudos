@@ -5,6 +5,7 @@ import { useConfirmacao } from "@/components/ConfirmDialog";
 import { AdminPageShell, S } from "@/components/AdminShell";
 import { getAdminToken } from "@/lib/adminToken";
 import { makeAdminApi } from "@/lib/adminApi";
+import { Skeleton } from "@/components/Loading";
 
 interface Questao {
   enunciado: string;
@@ -210,7 +211,7 @@ export default function ExerciciosPage() {
   return (
     <AdminPageShell activeId="exercicios" title="Gestão de Exercícios" backHref="/admin">
       <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center", marginBottom: "1.5rem" }}>
-        <h2 style={{ fontFamily: "'Syne',sans-serif", fontWeight: 800 }}>Exercícios</h2>
+        <h2 style={{ fontFamily: "'Syne',sans-serif", fontWeight: 600 }}>Exercícios</h2>
         <button style={S.btn("green")} onClick={() => { resetForm(); setShowForm(true); }}>
           + Novo Exercício
         </button>
@@ -252,20 +253,20 @@ export default function ExerciciosPage() {
               <div key={i} style={{ background: "color-mix(in srgb, var(--accent) 5%, transparent)", border: "1px solid color-mix(in srgb, var(--accent) 10%, transparent)", borderRadius: 10, padding: "1.25rem", marginBottom: "1rem" }}>
                 <div style={{ display: "flex", justifyContent: "space-between", marginBottom: "0.75rem" }}>
                   <span style={{ fontWeight: 700, fontSize: "0.85rem", color: "var(--accent)" }}>Questão {i + 1}</span>
-                  <button style={{ ...S.btn("danger"), padding: "2px 8px", fontSize: "0.7rem" }} onClick={() => removeQuestao(i)}>Remover</button>
+                  <button style={{ ...S.btn("danger"), padding: "2px 8px", fontSize: ".75rem" }} onClick={() => removeQuestao(i)}>Remover</button>
                 </div>
                 <div style={{ marginBottom: "1rem" }}>
                   <label style={{ fontSize: ".72rem", color: "var(--text-dim)", display: "block", marginBottom: ".3rem" }}>Enunciado</label>
                   <textarea style={{ ...S.input, minHeight: 80, resize: "vertical", marginBottom: ".5rem" } as React.CSSProperties} value={q.enunciado} onChange={(e) => updateQuestao(i, "enunciado", e.target.value)} />
                   <div style={{ display: "flex", flexDirection: "column", gap: ".5rem" }}>
-                    <label style={{ fontSize: ".7rem", color: "var(--text-dim)", display: "flex", alignItems: "center", gap: ".4rem", cursor: "pointer" }}>
+                    <label style={{ fontSize: ".75rem", color: "var(--text-dim)", display: "flex", alignItems: "center", gap: ".4rem", cursor: "pointer" }}>
                       <span style={{ padding: "4px 8px", background: "color-mix(in srgb, var(--accent) 10%, transparent)", color: "var(--accent)", borderRadius: "4px", fontWeight: 600 }}>+ Anexar Imagem</span>
                       <input type="file" accept="image/jpeg,image/png,image/webp" style={{ display: "none" }} onChange={(e) => handleImageUpload(e, i, "imagemEnunciado")} />
                     </label>
                     {q.imagemEnunciado && (
                       <div style={{ position: "relative", width: "fit-content", maxWidth: "100%" }}>
                         <img src={q.imagemEnunciado} alt="Preview" style={{ maxWidth: "200px", borderRadius: "6px", border: "1px solid var(--border)" }} />
-                        <button style={{ position: "absolute", top: -8, right: -8, background: "var(--red)", color: "#fff", border: "none", borderRadius: "50%", width: 22, height: 22, cursor: "pointer", display: "flex", alignItems: "center", justifyContent: "center", fontSize: ".7rem" }} onClick={() => updateQuestao(i, "imagemEnunciado", "")}>✕</button>
+                        <button style={{ position: "absolute", top: -8, right: -8, background: "var(--red)", color: "#fff", border: "none", borderRadius: "50%", width: 22, height: 22, cursor: "pointer", display: "flex", alignItems: "center", justifyContent: "center", fontSize: ".75rem" }} onClick={() => updateQuestao(i, "imagemEnunciado", "")}>✕</button>
                       </div>
                     )}
                   </div>
@@ -302,17 +303,17 @@ export default function ExerciciosPage() {
                   </div>
                 </div>
                 <div>
-                  <label style={{ fontSize: ".72rem", color: "var(--text-dim)", display: "block", marginBottom: ".3rem" }}>💡 Explicação / Gabarito Comentado <span style={{ color: "var(--text-dim)" }}>(opcional)</span></label>
+                  <label style={{ fontSize: ".72rem", color: "var(--text-dim)", display: "block", marginBottom: ".3rem" }}>Explicação / gabarito comentado <span style={{ color: "var(--text-dim)" }}>(opcional)</span></label>
                   <textarea style={{ ...S.input, minHeight: 60, resize: "vertical", marginBottom: ".5rem" } as React.CSSProperties} value={q.explicacao} onChange={(e) => updateQuestao(i, "explicacao", e.target.value)} placeholder="Ex: A alternativa correta é A porque..." />
                   <div style={{ display: "flex", flexDirection: "column", gap: ".5rem" }}>
-                    <label style={{ fontSize: ".7rem", color: "var(--text-dim)", display: "flex", alignItems: "center", gap: ".4rem", cursor: "pointer" }}>
+                    <label style={{ fontSize: ".75rem", color: "var(--text-dim)", display: "flex", alignItems: "center", gap: ".4rem", cursor: "pointer" }}>
                       <span style={{ padding: "4px 8px", background: "color-mix(in srgb, var(--accent) 10%, transparent)", color: "var(--accent)", borderRadius: "4px", fontWeight: 600 }}>+ Anexar Imagem</span>
                       <input type="file" accept="image/jpeg,image/png,image/webp" style={{ display: "none" }} onChange={(e) => handleImageUpload(e, i, "imagemExplicacao")} />
                     </label>
                     {q.imagemExplicacao && (
                       <div style={{ position: "relative", width: "fit-content", maxWidth: "100%" }}>
                         <img src={q.imagemExplicacao} alt="Preview" style={{ maxWidth: "200px", borderRadius: "6px", border: "1px solid var(--border)" }} />
-                        <button style={{ position: "absolute", top: -8, right: -8, background: "var(--red)", color: "#fff", border: "none", borderRadius: "50%", width: 22, height: 22, cursor: "pointer", display: "flex", alignItems: "center", justifyContent: "center", fontSize: ".7rem" }} onClick={() => updateQuestao(i, "imagemExplicacao", "")}>✕</button>
+                        <button style={{ position: "absolute", top: -8, right: -8, background: "var(--red)", color: "#fff", border: "none", borderRadius: "50%", width: 22, height: 22, cursor: "pointer", display: "flex", alignItems: "center", justifyContent: "center", fontSize: ".75rem" }} onClick={() => updateQuestao(i, "imagemExplicacao", "")}>✕</button>
                       </div>
                     )}
                   </div>
@@ -341,7 +342,7 @@ export default function ExerciciosPage() {
 
           <div style={S.card}>
             {loading ? (
-              <div style={{ color: "var(--text-dim)", padding: "2rem", textAlign: "center" }}>Carregando...</div>
+              <Skeleton variant="rows" count={6} label="Carregando exercícios" />
             ) : exercicios.length === 0 ? (
               <div style={{ color: "var(--text-dim)", padding: "2rem", textAlign: "center" }}>Nenhum exercício encontrado.</div>
             ) : (
@@ -359,7 +360,7 @@ export default function ExerciciosPage() {
                       <tr key={ex._id} style={{ borderBottom: "1px solid color-mix(in srgb, var(--accent) 6%, transparent)" }}>
                         <td style={{ padding: ".75rem" }}>
                           <div style={{ fontWeight: 600 }}>{ex.titulo}</div>
-                          <div style={{ fontSize: "0.7rem", color: "var(--text-dim)" }}>
+                          <div style={{ fontSize: ".75rem", color: "var(--text-dim)" }}>
                             Cadastrado em {new Date(ex.createdAt).toLocaleDateString("pt-BR")}
                           </div>
                         </td>
@@ -375,9 +376,9 @@ export default function ExerciciosPage() {
                             if (semDif) return <span style={{ color: "var(--text-dim)", fontSize: ".78rem" }}>Legado</span>;
                             return (
                               <div style={{ display: "flex", gap: 4, flexWrap: "wrap" }}>
-                                {facil   > 0 && <span style={{ fontSize: ".68rem", fontWeight: 700, color: "var(--green)", background: "color-mix(in srgb, var(--green) 12%, transparent)", border: "1px solid color-mix(in srgb, var(--green) 25%, transparent)", borderRadius: 6, padding: "2px 6px" }}>{facil}F</span>}
-                                {medio   > 0 && <span style={{ fontSize: ".68rem", fontWeight: 700, color: "var(--accent)", background: "color-mix(in srgb, var(--accent) 12%, transparent)",  border: "1px solid color-mix(in srgb, var(--accent) 25%, transparent)",  borderRadius: 6, padding: "2px 6px" }}>{medio}M</span>}
-                                {dificil > 0 && <span style={{ fontSize: ".68rem", fontWeight: 700, color: "var(--red)", background: "color-mix(in srgb, var(--red) 12%, transparent)",  border: "1px solid color-mix(in srgb, var(--red) 25%, transparent)",  borderRadius: 6, padding: "2px 6px" }}>{dificil}D</span>}
+                                {facil   > 0 && <span style={{ fontSize: ".75rem", fontWeight: 700, color: "var(--green)", background: "color-mix(in srgb, var(--green) 12%, transparent)", border: "1px solid color-mix(in srgb, var(--green) 25%, transparent)", borderRadius: 6, padding: "2px 6px" }}>{facil}F</span>}
+                                {medio   > 0 && <span style={{ fontSize: ".75rem", fontWeight: 700, color: "var(--accent)", background: "color-mix(in srgb, var(--accent) 12%, transparent)",  border: "1px solid color-mix(in srgb, var(--accent) 25%, transparent)",  borderRadius: 6, padding: "2px 6px" }}>{medio}M</span>}
+                                {dificil > 0 && <span style={{ fontSize: ".75rem", fontWeight: 700, color: "var(--red)", background: "color-mix(in srgb, var(--red) 12%, transparent)",  border: "1px solid color-mix(in srgb, var(--red) 25%, transparent)",  borderRadius: 6, padding: "2px 6px" }}>{dificil}D</span>}
                               </div>
                             );
                           })()}

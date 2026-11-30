@@ -4,6 +4,7 @@ import React, { useCallback, useEffect, useState } from "react";
 import { AdminPageShell, S, useAdminSession } from "@/components/AdminShell";
 import { makeAdminApi } from "@/lib/adminApi";
 import { CARGOS, ROTULO_CARGO, linhasDaMatriz, type Cargo, type Nivel } from "@/lib/adminPermissoes";
+import { Skeleton } from "@/components/Loading";
 
 interface Pessoa {
   id: string; nome: string; email: string; cargo: Cargo; ativo: boolean;
@@ -95,7 +96,7 @@ function Conteudo() {
       <div style={{ display: "flex", flexWrap: "wrap", gap: "1rem", alignItems: "flex-start" }}>
         <section style={{ ...S.card, flex: "1 1 420px", minWidth: 0, padding: "0.5rem 1.25rem 1rem" }}>
           <div style={{ padding: "0.9rem 0 0.4rem" }}><h2 style={h2}>Pessoas com acesso</h2></div>
-          {!equipe ? <div style={{ color: "var(--text-dim)", padding: "1rem 0" }}>Carregando...</div> : equipe.map((p) => {
+          {!equipe ? <Skeleton variant="rows" count={3} label="Carregando equipe" /> : equipe.map((p) => {
             const st = statusDe(p);
             const eu = p.id === sessao.staff.id;
             return (
@@ -108,10 +109,10 @@ function Conteudo() {
                   </div>
                   <div style={{ display: "flex", flexDirection: "column", alignItems: "flex-end", gap: 4 }}>
                     <label style={{ position: "absolute", width: 1, height: 1, overflow: "hidden", clip: "rect(0 0 0 0)" }} htmlFor={`cargo-${p.id}`}>Cargo de {p.nome}</label>
-                    <select id={`cargo-${p.id}`} style={{ ...S.select, padding: ".3rem .5rem", fontSize: ".74rem", ...mono, textTransform: "uppercase" }} value={p.cargo} disabled={eu} onChange={(e) => acao(p, "cargo", { cargo: e.target.value })}>
+                    <select id={`cargo-${p.id}`} style={{ ...S.select, padding: ".3rem .5rem", fontSize: ".74rem", ...mono, }} value={p.cargo} disabled={eu} onChange={(e) => acao(p, "cargo", { cargo: e.target.value })}>
                       {CARGOS.map((c) => <option key={c} value={c}>{ROTULO_CARGO[c]}</option>)}
                     </select>
-                    <span style={{ fontSize: ".7rem", color: st.cor }}>{st.texto}</span>
+                    <span style={{ fontSize: ".75rem", color: st.cor }}>{st.texto}</span>
                   </div>
                 </div>
                 <div style={{ display: "flex", gap: 6, flexWrap: "wrap" }}>
@@ -151,8 +152,8 @@ function Conteudo() {
         <table style={{ width: "100%", minWidth: 520, borderCollapse: "collapse", fontSize: ".82rem" }}>
           <thead>
             <tr>
-              <th style={{ textAlign: "left", padding: "8px 6px", ...mono, fontSize: ".6rem", letterSpacing: ".1em", textTransform: "uppercase", color: "var(--text-dim)", fontWeight: 600 }}>Área</th>
-              {CARGOS.map((c) => <th key={c} style={{ padding: "8px 6px", ...mono, fontSize: ".6rem", letterSpacing: ".08em", textTransform: "uppercase", color: "var(--accent)", fontWeight: 600, textAlign: "center" }}>{ROTULO_CARGO[c]}</th>)}
+              <th style={{ textAlign: "left", padding: "8px 6px", ...mono, fontSize: ".75rem", color: "var(--text-dim)", fontWeight: 600 }}>Área</th>
+              {CARGOS.map((c) => <th key={c} style={{ padding: "8px 6px", ...mono, fontSize: ".75rem", color: "var(--accent)", fontWeight: 600, textAlign: "center" }}>{ROTULO_CARGO[c]}</th>)}
             </tr>
           </thead>
           <tbody>
@@ -161,7 +162,7 @@ function Conteudo() {
                 <td style={{ padding: "10px 6px", fontWeight: 500, color: "var(--text)" }}>{l.rotulo}</td>
                 {l.niveis.map((n, i) => (
                   <td key={i} style={{ padding: "10px 6px", textAlign: "center" }}>
-                    <span style={{ display: "inline-block", minWidth: 54, fontSize: ".68rem", fontWeight: 600, padding: "3px 8px", borderRadius: 6, color: NIVEL[n].cor, background: NIVEL[n].fundo }}>{NIVEL[n].texto}</span>
+                    <span style={{ display: "inline-block", minWidth: 54, fontSize: ".75rem", fontWeight: 600, padding: "3px 8px", borderRadius: 6, color: NIVEL[n].cor, background: NIVEL[n].fundo }}>{NIVEL[n].texto}</span>
                   </td>
                 ))}
               </tr>

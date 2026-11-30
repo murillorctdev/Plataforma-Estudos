@@ -9,7 +9,7 @@ import { MODULES, type ModuleMetadata, exerciseBelongsToModule } from "@/data/mo
 import { CONTEUDOS_SEED } from "@/data/conteudos";
 import { EXERCICIOS_SEED } from "@/data/exercicios";
 import { SIMULADOS_SEED } from "@/data/simulados";
-import { IconClock, IconSparkles, IconLock, IconCheck, IconRotate } from "@tabler/icons-react";
+import { IconClock, IconSparkles, IconLock, IconCheck, IconRotate, IconBooks, IconBulb } from "@tabler/icons-react";
 
 interface Props {
   onNavigate: (p: Page) => void;
@@ -209,7 +209,7 @@ function ModuleExerciseCardItem({ module, exercises, isPremium }: ModuleExercise
                 color: hovered ? "var(--accent)" : "var(--text)",
                 fontSize: "13px",
                 fontWeight: 500,
-                transition: "all 0.2s ease",
+                transition: "color 0.2s ease, background-color 0.2s ease, border-color 0.2s ease, box-shadow 0.2s ease, opacity 0.2s ease, transform 0.2s ease",
                 background: "transparent",
               }}
             >
@@ -310,8 +310,6 @@ function SimuladoCardItem({ simulado, isPremium, onOpenUpgrade, onNavigate }: Si
                 border: `1px solid ${isPremium ? "var(--accent)" : "var(--border)"}`,
                 borderRadius: "4px",
                 padding: "2px 7px",
-                letterSpacing: "0.04em",
-                textTransform: "uppercase",
                 display: "inline-flex",
                 alignItems: "center",
                 gap: "4px",
@@ -407,7 +405,7 @@ function SimuladoCardItem({ simulado, isPremium, onOpenUpgrade, onNavigate }: Si
               color: hovered ? "var(--accent)" : "var(--text)",
               fontSize: "13px",
               fontWeight: 500,
-              transition: "all 0.2s ease",
+              transition: "color 0.2s ease, background-color 0.2s ease, border-color 0.2s ease, box-shadow 0.2s ease, opacity 0.2s ease, transform 0.2s ease",
               background: !isPremium ? "rgba(201,162,39,0.06)" : "transparent",
             }}
           >
@@ -708,10 +706,10 @@ export default function ExercisesPage({ onNavigate, onOpenAuth, onOpenUpgrade }:
               fontWeight: 600,
               fontSize: "0.92rem",
               cursor: "pointer",
-              transition: "all 0.2s ease",
+              transition: "color 0.2s ease, background-color 0.2s ease, border-color 0.2s ease, box-shadow 0.2s ease, opacity 0.2s ease, transform 0.2s ease",
             }}
           >
-            <span>📚</span>
+            <IconBooks size={18} stroke={1.5} aria-hidden="true" />
             Módulos por Matéria
           </button>
 
@@ -730,7 +728,7 @@ export default function ExercisesPage({ onNavigate, onOpenAuth, onOpenUpgrade }:
               fontWeight: 600,
               fontSize: "0.92rem",
               cursor: "pointer",
-              transition: "all 0.2s ease",
+              transition: "color 0.2s ease, background-color 0.2s ease, border-color 0.2s ease, box-shadow 0.2s ease, opacity 0.2s ease, transform 0.2s ease",
             }}
           >
             <span>⏱</span>
@@ -765,7 +763,7 @@ export default function ExercisesPage({ onNavigate, onOpenAuth, onOpenUpgrade }:
               border: "1px solid var(--border)",
             }}
           >
-            <span style={{ fontSize: "1.2rem" }}>💡</span>
+            <span style={{ color: "var(--accent)", display: "inline-flex" }}><IconBulb size={20} stroke={1.5} aria-hidden="true" /></span>
             <div>
               <span style={{ color: "var(--accent)", fontWeight: 600, fontSize: "0.88rem" }}>
                 Você está no plano gratuito.{" "}

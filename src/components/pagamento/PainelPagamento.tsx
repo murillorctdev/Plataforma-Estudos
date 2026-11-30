@@ -6,6 +6,7 @@ import { IconLock, IconCircleCheck, IconClockHour4, IconFileText } from "@tabler
 import { useAuth } from "../AuthContext";
 import { useUI } from "@/contexts/UIContext";
 import { PRECOS, PRECO_ANUAL_CHEIO, formatBRL, type PlanoPago } from "@/lib/precos";
+import { Spinner } from "@/components/Loading";
 
 type Metodo = "PIX" | "BOLETO" | "CREDIT_CARD";
 
@@ -213,7 +214,7 @@ export default function PainelPagamento({ plano, onGerado }: { plano: PlanoPago;
 
   /* ── Estados sem formulário ── */
   if (!isInitialized) {
-    return <div className="pay-loading" aria-label="Carregando" />;
+    return <Spinner block label="Carregando pagamento…" />;
   }
 
   if (!isLoggedIn) {
@@ -235,7 +236,7 @@ export default function PainelPagamento({ plano, onGerado }: { plano: PlanoPago;
       <div className="pay-state">
         <IconCircleCheck size={32} className="pay-state-icon ok" />
         <h3>Pagamento confirmado</h3>
-        <p>Seu acesso premium já está liberado. Bons estudos!</p>
+        <p>Seu acesso premium já está liberado. Bons estudos.</p>
         <button className="plan-continue" onClick={() => router.push("/")}>Ir para a plataforma</button>
       </div>
     );
@@ -275,11 +276,11 @@ export default function PainelPagamento({ plano, onGerado }: { plano: PlanoPago;
               <img className="pay-qr" src={`data:image/png;base64,${pix.encodedImage}`} alt="QR Code Pix" />
               <div className="pay-copy">
                 <input className="form-input" readOnly value={pix.payload} aria-label="Código Pix copia-e-cola" />
-                <button className="btn btn-primary" onClick={handleCopyPix}>{copied ? "Copiado!" : "Copiar"}</button>
+                <button className="btn btn-primary" onClick={handleCopyPix}>{copied ? "Copiado" : "Copiar"}</button>
               </div>
             </>
           ) : (
-            <p role="status">{pixLoading ? "Carregando QR Code..." : "O QR Code ainda não está disponível."}</p>
+            pixLoading ? <Spinner label="Gerando QR Code do Pix…" /> : <p role="status">O QR Code ainda não está disponível.</p>
           )}
           {pixError && <p role="alert" className="form-error">{pixError}</p>}
           {!pix && paymentId && <button className="pay-link" disabled={pixLoading} onClick={() => void loadPix(paymentId)}>Tentar carregar QR Code novamente</button>}

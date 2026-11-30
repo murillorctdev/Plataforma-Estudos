@@ -4,6 +4,7 @@ import { siteConfig } from '@/config/site';
 
 import { useState, useEffect } from 'react';
 import { useAuth } from './AuthContext';
+import { IconCircleCheck } from "@tabler/icons-react";
 
 export default function FeedbackSection() {
   const { token } = useAuth();
@@ -44,7 +45,7 @@ export default function FeedbackSection() {
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
     if (!rating || !likesPlatform || !progressFeeling) {
-      setMessage('⚠️ Por favor, preencha os campos obrigatórios.');
+      setMessage('Preencha os campos obrigatórios.');
       return;
     }
 
@@ -70,12 +71,12 @@ export default function FeedbackSection() {
       if (res.ok) {
         setSubmitted(true);
         setIsEditing(false);
-        setMessage('✅ Obrigado pelo seu feedback! Ele foi enviado com sucesso.');
+        setMessage('Obrigado pelo seu feedback. Ele foi enviado.');
       } else {
-        setMessage('❌ Erro ao enviar feedback. Tente novamente.');
+        setMessage('Não foi possível enviar o feedback. Tente novamente.');
       }
     } catch {
-      setMessage('❌ Erro de conexão. Tente novamente.');
+      setMessage('Sem conexão. Tente novamente.');
     } finally {
       setLoading(false);
     }
@@ -91,8 +92,8 @@ export default function FeedbackSection() {
           <span className="dc-badge">Enviado</span>
         </div>
         <div style={{ textAlign: 'center', padding: '1rem 0' }}>
-          <div style={{ fontSize: '2rem', marginBottom: '0.5rem' }}>✅</div>
-          <p style={{ fontWeight: 600, color: 'var(--text)' }}>Obrigado pelo seu feedback!</p>
+          <div style={{ color: 'var(--accent)', marginBottom: '0.5rem' }}><IconCircleCheck size={32} stroke={1.5} aria-hidden="true" /></div>
+          <p style={{ fontWeight: 600, color: 'var(--text)' }}>Obrigado pelo seu feedback</p>
           <p style={{ fontSize: '0.85rem', color: 'var(--text2)', marginTop: '0.5rem' }}>
             Sua opinião é muito importante para continuarmos melhorando o {siteConfig.name}.
           </p>
@@ -121,7 +122,7 @@ export default function FeedbackSection() {
       </div>
       
       <p style={{ fontSize: '0.85rem', color: 'var(--text2)', marginBottom: '1.5rem' }}>
-        Queremos saber sua opinião! Como está sua experiência na plataforma?
+        Queremos saber sua opinião. Como está sua experiência na plataforma?
       </p>
 
       <form onSubmit={handleSubmit} style={{ display: 'flex', flexDirection: 'column', gap: '1.5rem' }}>
@@ -219,9 +220,9 @@ export default function FeedbackSection() {
         {message && (
           <div style={{ 
             fontSize: '0.85rem', 
-            color: message.includes('✅') ? 'var(--green)' : 'var(--red)',
+            color: message.startsWith('Obrigado') ? 'var(--green)' : 'var(--red)',
             textAlign: 'center',
-            background: message.includes('✅') ? 'rgba(63,207,142,0.1)' : 'rgba(247,79,110,0.1)',
+            background: message.startsWith('Obrigado') ? 'rgba(63,207,142,0.1)' : 'rgba(247,79,110,0.1)',
             padding: '0.75rem',
             borderRadius: '8px'
           }}>

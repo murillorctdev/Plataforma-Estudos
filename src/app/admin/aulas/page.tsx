@@ -6,6 +6,8 @@ import { AdminPageShell, S } from "@/components/AdminShell";
 import { useConfirmacao } from "@/components/ConfirmDialog";
 import { getAdminToken } from "@/lib/adminToken";
 import { makeAdminApi } from "@/lib/adminApi";
+import { Skeleton } from "@/components/Loading";
+import { IconTrash } from "@tabler/icons-react";
 
 interface Conteudo {
   _id: string;
@@ -83,25 +85,25 @@ function ConteudoAulasPanel({ conteudo, onReloadConteudos }: { conteudo: Conteud
   return (
     <div style={{ marginTop: ".5rem", border: "1px solid color-mix(in srgb, var(--accent) 22%, transparent)", borderRadius: 12, padding: "1.25rem", background: "var(--bg2)" }}>
       <h4 style={{ fontFamily: "'Syne',sans-serif", fontWeight: 700, fontSize: ".88rem", marginBottom: "1rem", color: "var(--accent)" }}>
-        🎬 Aulas de &ldquo;{conteudo.nome}&rdquo;
+        Aulas de &ldquo;{conteudo.nome}&rdquo;
         <span style={{ fontWeight: 400, color: "var(--text-dim)", marginLeft: ".5rem" }}>({aulas.length} cadastradas)</span>
       </h4>
 
       <div style={innerCard}>
         <div style={{ fontSize: ".72rem", color: "var(--text-dim)", marginBottom: ".6rem", fontWeight: 600 }}>
-          {editando ? `✏️ Editando: ${editando.titulo}` : "➕ Nova aula"}
+          {editando ? `Editando: ${editando.titulo}` : "Nova aula"}
         </div>
         <div style={{ display: "grid", gridTemplateColumns: "1fr 1fr", gap: ".5rem", marginBottom: ".5rem" }}>
           <div style={{ gridColumn: "1 / -1" }}>
-            <label style={{ fontSize: ".68rem", color: "var(--text-dim)", display: "block", marginBottom: ".2rem" }}>Título *</label>
+            <label style={{ fontSize: ".75rem", color: "var(--text-dim)", display: "block", marginBottom: ".2rem" }}>Título *</label>
             <input style={S.input} placeholder="Ex: Introdução ao tema" value={form.titulo} onChange={(e) => setForm((f) => ({ ...f, titulo: e.target.value }))} />
           </div>
           <div style={{ gridColumn: "1 / -1" }}>
-            <label style={{ fontSize: ".68rem", color: "var(--text-dim)", display: "block", marginBottom: ".2rem" }}>URL do vídeo (YouTube)</label>
+            <label style={{ fontSize: ".75rem", color: "var(--text-dim)", display: "block", marginBottom: ".2rem" }}>URL do vídeo (YouTube)</label>
             <input style={S.input} placeholder="https://youtube.com/watch?v=..." value={form.video_url} onChange={(e) => setForm((f) => ({ ...f, video_url: e.target.value }))} />
           </div>
           <div>
-            <label style={{ fontSize: ".68rem", color: "var(--text-dim)", display: "block", marginBottom: ".2rem" }}>
+            <label style={{ fontSize: ".75rem", color: "var(--text-dim)", display: "block", marginBottom: ".2rem" }}>
               Duração{form.video_url ? " (automática)" : ""}
             </label>
             <input
@@ -114,14 +116,14 @@ function ConteudoAulasPanel({ conteudo, onReloadConteudos }: { conteudo: Conteud
             />
           </div>
           <div>
-            <label style={{ fontSize: ".68rem", color: "var(--text-dim)", display: "block", marginBottom: ".2rem" }}>Tipo</label>
+            <label style={{ fontSize: ".75rem", color: "var(--text-dim)", display: "block", marginBottom: ".2rem" }}>Tipo</label>
             <select style={{ ...S.select, width: "100%" }} value={form.tipo} onChange={(e) => setForm((f) => ({ ...f, tipo: e.target.value as "free" | "premium" }))}>
               <option value="premium">⭐ Premium</option>
               <option value="free">🆓 Gratuita</option>
             </select>
           </div>
           <div style={{ gridColumn: "1 / -1" }}>
-            <label style={{ fontSize: ".68rem", color: "var(--text-dim)", display: "block", marginBottom: ".2rem" }}>Descrição (opcional)</label>
+            <label style={{ fontSize: ".75rem", color: "var(--text-dim)", display: "block", marginBottom: ".2rem" }}>Descrição (opcional)</label>
             <input style={S.input} placeholder="Breve descrição da aula..." value={form.descricao} onChange={(e) => setForm((f) => ({ ...f, descricao: e.target.value }))} />
           </div>
         </div>
@@ -132,25 +134,25 @@ function ConteudoAulasPanel({ conteudo, onReloadConteudos }: { conteudo: Conteud
       </div>
 
       {loadingAulas ? (
-        <div style={{ color: "var(--text-dim)", fontSize: ".8rem", textAlign: "center", padding: ".75rem" }}>Carregando aulas...</div>
+        <Skeleton variant="rows" count={3} label="Carregando aulas" />
       ) : aulas.length === 0 ? (
         <div style={{ color: "var(--text-dim)", fontSize: ".8rem", textAlign: "center", padding: ".75rem" }}>Nenhuma aula cadastrada ainda.</div>
       ) : (
         <div style={innerCard}>
           {aulas.map((a, idx) => (
             <div key={a._id} style={{ display: "flex", alignItems: "center", gap: ".75rem", padding: ".6rem 0", borderBottom: idx < aulas.length - 1 ? "1px solid color-mix(in srgb, var(--accent) 7%, transparent)" : "none", flexWrap: "wrap" }}>
-              <div style={{ width: 24, height: 24, borderRadius: "50%", background: "color-mix(in srgb, var(--accent) 12%, transparent)", color: "var(--accent)", display: "flex", alignItems: "center", justifyContent: "center", fontSize: ".68rem", fontWeight: 700, flexShrink: 0 }}>{a.ordem}</div>
+              <div style={{ width: 24, height: 24, borderRadius: "50%", background: "color-mix(in srgb, var(--accent) 12%, transparent)", color: "var(--accent)", display: "flex", alignItems: "center", justifyContent: "center", fontSize: ".75rem", fontWeight: 700, flexShrink: 0 }}>{a.ordem}</div>
               <div style={{ flex: 1, minWidth: 0 }}>
                 <div style={{ fontWeight: 600, fontSize: ".83rem", marginBottom: ".12rem" }}>{a.titulo}</div>
-                <div style={{ display: "flex", gap: ".6rem", fontSize: ".68rem", color: "var(--text-dim)" }}>
+                <div style={{ display: "flex", gap: ".6rem", fontSize: ".75rem", color: "var(--text-dim)" }}>
                   <span>⏱ {a.duracao || "—"}</span>
                   <span style={S.badge(a.tipo === "free" ? "free" : "premium")}>{a.tipo === "free" ? "Gratuita" : "Premium"}</span>
                   {a.video_url && <span style={{ color: "var(--green)" }}>✓ Vídeo</span>}
                 </div>
               </div>
               <div style={{ display: "flex", gap: ".3rem", flexShrink: 0 }}>
-                <button style={{ ...S.btn("ghost"), padding: ".35rem .65rem", fontSize: ".75rem" }} onClick={() => iniciarEdicao(a)}>✏️ Editar</button>
-                <button style={{ ...S.btn("danger"), padding: ".35rem .65rem", fontSize: ".75rem" }} onClick={() => deletar(a._id, a.titulo)}>🗑</button>
+                <button style={{ ...S.btn("ghost"), padding: ".35rem .65rem", fontSize: ".75rem" }} onClick={() => iniciarEdicao(a)}>Editar</button>
+                <button style={{ ...S.btn("danger"), padding: ".35rem .65rem", fontSize: ".75rem" }} onClick={() => deletar(a._id, a.titulo)} aria-label="Excluir aula"><IconTrash size={16} stroke={1.5} aria-hidden="true" /></button>
               </div>
             </div>
           ))}
@@ -208,7 +210,7 @@ export default function AulasPage() {
   return (
     <AdminPageShell activeId="conteudos" title="Conteúdos & Aulas" backHref="/admin">
       <div style={{ ...S.card, marginBottom: "1.5rem" }}>
-        <h3 style={{ fontFamily: "'Syne',sans-serif", fontWeight: 700, fontSize: ".9rem", marginBottom: "1rem" }}>{editando ? `✏️ Editando: ${editando.nome}` : "➕ Novo conteúdo"}</h3>
+        <h3 style={{ fontFamily: "'Syne',sans-serif", fontWeight: 700, fontSize: ".9rem", marginBottom: "1rem" }}>{editando ? `Editando: ${editando.nome}` : "Novo conteúdo"}</h3>
         <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fill,minmax(200px,1fr))", gap: ".75rem", marginBottom: ".75rem" }}>
           <div>
             <label style={{ fontSize: ".72rem", color: "var(--text-dim)", display: "block", marginBottom: ".3rem" }}>Nome *</label>
@@ -236,7 +238,7 @@ export default function AulasPage() {
         <div style={{ display: "flex", gap: ".5rem", alignItems: "center", flexWrap: "wrap" }}>
           <button style={S.btn("primary")} onClick={salvar}>{editando ? "Salvar alterações" : "Criar conteúdo"}</button>
           {editando && <button style={S.btn("ghost")} onClick={() => { setEditando(null); setForm({ nome: "", categoria: CATEGORIAS[0], descricao: "", icone: "📚", aulasGratuitas: 2 }) }}>Cancelar</button>}
-          {!editando && <span style={{ fontSize: ".72rem", color: "var(--text-dim)" }}>💡 &ldquo;Aulas gratuitas&rdquo; define quantas primeiras aulas ficam acessíveis para usuários free.</span>}
+          {!editando && <span style={{ fontSize: ".72rem", color: "var(--text-dim)" }}>&ldquo;Aulas gratuitas&rdquo; define quantas primeiras aulas ficam acessíveis para usuários free.</span>}
         </div>
       </div>
 
@@ -261,7 +263,7 @@ export default function AulasPage() {
                   <td style={{ padding: ".6rem .75rem" }}>
                     <div style={{ display: "flex", gap: ".4rem", flexWrap: "wrap" }}>
                       <button style={S.btn("ghost")} onClick={() => iniciarEdicao(c)}>Editar</button>
-                      <button style={{ ...S.btn("primary"), background: expandedId === c._id ? "color-mix(in srgb, var(--accent) 20%, transparent)" : "linear-gradient(135deg,var(--accent),var(--accent-2))" }} onClick={() => setExpandedId(expandedId === c._id ? null : c._id)}>
+                      <button style={{ ...S.btn("primary"), background: expandedId === c._id ? "color-mix(in srgb, var(--accent) 20%, transparent)" : "var(--accent)" }} onClick={() => setExpandedId(expandedId === c._id ? null : c._id)}>
                         {expandedId === c._id ? "▲ Fechar aulas" : "▼ Gerenciar aulas"}
                       </button>
                       <button style={S.btn("danger")} onClick={() => deletar(c._id, c.nome)}>Deletar</button>

@@ -86,7 +86,7 @@ export default function AuthCallbackHandler() {
         left: "50%",
         transform: "translateX(-50%)",
         zIndex: 9999,
-        background: "linear-gradient(135deg, #1db954, #17a045)",
+        background: "var(--accent)",
         color: "#fff",
         padding: "0.85rem 1.8rem",
         borderRadius: "12px",
@@ -100,7 +100,7 @@ export default function AuthCallbackHandler() {
         animation: "slideDown 0.4s ease",
       }}
     >
-      ⭐ Pagamento confirmado! Liberando seu acesso Premium…
+      Pagamento confirmado. Liberando seu acesso Premium…
     </div>
   );
 }

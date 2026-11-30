@@ -7,6 +7,7 @@ import { useAuth } from "@/components/AuthContext";
 import { useUI } from "@/contexts/UIContext";
 import { getModuleSlugByCategory, getModuleSlugByConteudoId } from "@/data/modules";
 import type { Page } from "@/types";
+import { IconLock } from "@tabler/icons-react";
 
 export default function DashboardRoute() {
   const router = useRouter();
@@ -45,7 +46,7 @@ export default function DashboardRoute() {
             gap: "1rem",
           }}
         >
-          <div style={{ fontSize: "3rem" }}>🔒</div>
+          <div style={{ color: "var(--text-dim)" }}><IconLock size={40} stroke={1.5} aria-hidden="true" /></div>
           <div
             style={{
               fontFamily: "'Syne',sans-serif",

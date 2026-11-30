@@ -5,6 +5,7 @@ import { useSearchParams, useRouter } from 'next/navigation';
 import { IconLock, IconArrowLeft, IconCheck } from '@tabler/icons-react';
 import Link from 'next/link';
 import './resetPassword.css';
+import { Spinner } from "@/components/Loading";
 
 function RedefinirSenhaContent() {
   const searchParams = useSearchParams();
@@ -84,7 +85,7 @@ function RedefinirSenhaContent() {
       {success ? (
         <div className="success-message">
           <IconCheck size={48} className="success-icon" />
-          <p>Senha alterada com sucesso!</p>
+          <p>Senha alterada</p>
           <p className="small-text">
             {isFromSettings
               ? "Você será redirecionado para a plataforma..."
@@ -141,7 +142,7 @@ function RedefinirSenhaContent() {
 export default function RedefinirSenha() {
   return (
     <div className="reset-pwd-container">
-      <Suspense fallback={<div className="reset-pwd-card glass-panel">Carregando...</div>}>
+      <Suspense fallback={<div className="reset-pwd-card glass-panel"><Spinner label="Carregando…" /></div>}>
         <RedefinirSenhaContent />
       </Suspense>
     </div>

@@ -13,6 +13,7 @@ import {
 } from "recharts";
 import { AdminPageShell, S, useAdminSession } from "@/components/AdminShell";
 import { makeAdminApi } from "@/lib/adminApi";
+import { Skeleton } from "@/components/Loading";
 
 // ─── Interfaces ─────────────────────────────────────────────────────────────
 interface Stats {
@@ -79,7 +80,7 @@ function LoginScreen({ primeiroAcesso, onLogin }: { primeiroAcesso: boolean; onL
         <div style={{ display: "flex", alignItems: "center", gap: 10, marginBottom: "1.25rem" }}>
           <div style={{ width: 28, height: 28, borderRadius: "50%", border: "3px solid var(--accent)", boxSizing: "border-box" }} />
           <div style={{ fontFamily: "'Space Grotesk', sans-serif", fontWeight: 700, fontSize: "1.05rem", color: "var(--text)" }}>{siteConfig.name}</div>
-          <div style={{ marginLeft: "auto", fontFamily: "'IBM Plex Mono', monospace", fontSize: ".58rem", letterSpacing: ".1em", color: "var(--accent-text)", background: "var(--accent)", padding: "2px 6px", borderRadius: 5, fontWeight: 600 }}>ADMIN</div>
+          <div style={{ marginLeft: "auto", fontFamily: "'IBM Plex Mono', monospace", fontSize: ".75rem", letterSpacing: ".1em", color: "var(--accent-text)", background: "var(--accent)", padding: "2px 6px", borderRadius: 5, fontWeight: 600 }}>ADMIN</div>
         </div>
 
         <h1 style={{ margin: 0, fontFamily: "'Space Grotesk', sans-serif", fontSize: "1.4rem", fontWeight: 700, letterSpacing: "-.02em", color: "var(--text)" }}>
@@ -174,7 +175,7 @@ function Overview() {
     if (sessao && sessao.permissoes.equipe !== "n") api.get("/api/admin/atividade?limite=5").then((d) => setAtividade(d.itens ?? []));
   }, [sessao]);
 
-  if (!stats) return <p role="status">Carregando…</p>;
+  if (!stats) return <Skeleton variant="stats" label="Carregando painel" />;
   if (stats.totalUsuarios === undefined) return <p role="alert">Não foi possível carregar a visão geral.</p>;
 
   const kpis = [
@@ -313,7 +314,7 @@ function Overview() {
             </ResponsiveContainer>
             <div style={{ position: "absolute", top: "50%", left: "50%", transform: "translate(-50%, -50%)", textAlign: "center", pointerEvents: "none" }}>
               <div style={{ fontSize: "1.05rem", fontWeight: 700, color: "var(--accent)" }}>{conversionRate}%</div>
-              <div style={{ fontSize: "0.55rem", color: "var(--text-dim)", textTransform: "uppercase", letterSpacing: "0.05em" }}>Alunos Premium</div>
+              <div style={{ fontSize: ".75rem", color: "var(--text-dim)", }}>Alunos Premium</div>
             </div>
           </div>
           {planData.map((p) => {

@@ -4,8 +4,9 @@ import { useSearchParams, useRouter, usePathname } from "next/navigation";
 import type { Exercicio, Questao } from "@/types";
 import { useAuth } from "../AuthContext";
 import { useTheme } from "../ThemeContext";
-import { IconSun, IconMoon } from "@tabler/icons-react";
+import { IconSun, IconMoon, IconBulb } from "@tabler/icons-react";
 import MathText from "../MathText";
+import { Skeleton } from "@/components/Loading";
 
 /* ── Animações ─────────────────────────────────────────── */
 const GLOBAL_CSS = `
@@ -17,22 +18,23 @@ const GLOBAL_CSS = `
 @keyframes exSpin{to{transform:rotate(360deg)}}
 @keyframes exPop{0%{transform:scale(.85);opacity:0}60%{transform:scale(1.04)}100%{transform:scale(1);opacity:1}}
 @keyframes exShine{0%{left:-100%}100%{left:200%}}
-.ex-step{width:28px;height:28px;border-radius:6px;display:flex;align-items:center;justify-content:center;font-size:.7rem;font-weight:700;cursor:pointer;transition:all .2s;border:1px solid var(--border);background:var(--surface);color:var(--text-dim);font-family:'IBM Plex Mono',monospace}
+.ex-step{width:28px;height:28px;border-radius:6px;display:flex;align-items:center;justify-content:center;font-size:.75rem;font-weight:700;cursor:pointer;transition: color .2s, background-color .2s, border-color .2s, box-shadow .2s, opacity .2s, transform .2s;border:1px solid var(--border);background:var(--surface);color:var(--text-dim);font-family:'IBM Plex Mono',monospace}
 .ex-step.active{border-color:var(--accent);background:var(--accent);color:var(--accent-text);transform:scale(1.1);box-shadow:none}
 .ex-step.correct{border-color:var(--green);background:var(--green);color:#fff}
 .ex-step.wrong{border-color:var(--red);background:var(--red);color:#fff}
 .ex-step:hover{border-color:var(--accent)}
-.ex-hdr-btn{background:var(--surface2);border:1px solid var(--border);border-radius:6px;padding:8px 16px;cursor:pointer;font-family:inherit;font-size:.82rem;font-weight:600;display:flex;align-items:center;gap:6px;transition:all .2s;color:var(--text-dim);box-shadow:none}
+.ex-hdr-btn{background:var(--surface2);border:1px solid var(--border);border-radius:6px;padding:8px 16px;cursor:pointer;font-family:inherit;font-size:.82rem;font-weight:600;display:flex;align-items:center;gap:6px;transition: color .2s, background-color .2s, border-color .2s, box-shadow .2s, opacity .2s, transform .2s;color:var(--text-dim);box-shadow:none}
 .ex-hdr-btn:hover{border-color:var(--accent);color:var(--accent);background:var(--surface)}
 .ex-hdr-btn.danger{border-color:var(--border);color:var(--red)}
 .ex-hdr-btn.danger:hover{background:rgba(247,79,110,.08);border-color:var(--red)}
-.ex-alt-btn{display:flex;align-items:center;gap:1rem;padding:1rem 1.2rem;border-radius:8px;border:1px solid var(--border);background:var(--surface);cursor:pointer;text-align:left;transition:all .2s;color:var(--text);font-family:inherit;font-size:.94rem;width:100%;box-shadow:none}
+.ex-alt-btn{display:flex;align-items:flex-start;gap:1rem;padding:1rem 1.2rem;border-radius:8px;border:1px solid var(--border);background:var(--surface);cursor:pointer;text-align:left;transition: color .2s, background-color .2s, border-color .2s, box-shadow .2s, opacity .2s, transform .2s;color:var(--text);font-family:inherit;font-size:.94rem;width:100%;box-shadow:none}
 .ex-alt-btn:not([disabled]):hover{border-color:var(--accent);background:var(--surface2)}
 .ex-alt-btn[disabled]{cursor:default}
 .ex-alt-btn.selected{border-color:var(--accent);background:var(--surface2)}
 .ex-alt-btn.correct-ans{border-color:var(--green)!important;background:rgba(63,207,142,.10)!important;animation:exCorrect .4s ease}
 .ex-alt-btn.wrong-ans{border-color:var(--red)!important;background:rgba(247,79,110,.10)!important;animation:exWrong .4s ease}
-.ex-alt-circle{min-width:30px;height:30px;border-radius:6px;display:flex;align-items:center;justify-content:center;background:var(--surface2);border:1px solid var(--border);color:var(--text-dim);font-weight:700;font-size:.78rem;font-family:'IBM Plex Mono',monospace;transition:all .2s}
+.ex-alt-text{flex:1;min-width:0;color:var(--text);line-height:1.6;padding-top:3px}
+.ex-alt-circle{flex-shrink:0;min-width:30px;height:30px;border-radius:6px;display:flex;align-items:center;justify-content:center;background:var(--surface2);border:1px solid var(--border);color:var(--text-dim);font-weight:700;font-size:.78rem;font-family:'IBM Plex Mono',monospace;transition: color .2s, background-color .2s, border-color .2s, box-shadow .2s, opacity .2s, transform .2s}
 .ex-alt-circle.selected{background:var(--accent);border-color:var(--accent);color:var(--accent-text)}
 .ex-alt-circle.correct-c{background:var(--green);border-color:var(--green);color:#fff}
 .ex-alt-circle.wrong-c{background:var(--red);border-color:var(--red);color:#fff}
@@ -44,9 +46,9 @@ const GLOBAL_CSS = `
 .ex-retry-btn.primario{background:var(--accent);border-color:var(--accent);color:var(--accent-text)}
 .ex-retry-btn.primario:hover{filter:brightness(1.05);color:var(--accent-text)}
 .ex-retry-btn:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
-.ex-module-card{background:var(--surface);border:1px solid var(--border);border-radius:10px;padding:1.8rem 1.5rem;cursor:pointer;text-align:left;transition:all .2s;font-family:inherit;color:var(--text);width:100%;box-shadow:none}
+.ex-module-card{background:var(--surface);border:1px solid var(--border);border-radius:10px;padding:1.8rem 1.5rem;cursor:pointer;text-align:left;transition: color .2s, background-color .2s, border-color .2s, box-shadow .2s, opacity .2s, transform .2s;font-family:inherit;color:var(--text);width:100%;box-shadow:none}
 .ex-module-card:hover{border-color:var(--accent);transform:translateY(-2px);box-shadow:none}
-.ex-list-btn{display:flex;align-items:center;justify-content:space-between;padding:1.1rem 1.4rem;background:var(--surface);border:1px solid var(--border);border-radius:8px;cursor:pointer;transition:all .2s;text-align:left;font-family:inherit;color:var(--text);width:100%;box-shadow:none}
+.ex-list-btn{display:flex;align-items:center;justify-content:space-between;padding:1.1rem 1.4rem;background:var(--surface);border:1px solid var(--border);border-radius:8px;cursor:pointer;transition: color .2s, background-color .2s, border-color .2s, box-shadow .2s, opacity .2s, transform .2s;text-align:left;font-family:inherit;color:var(--text);width:100%;box-shadow:none}
 .ex-list-btn:hover{border-color:var(--accent);transform:translateY(-1px);box-shadow:none}
 .ex-result-card{background:var(--surface);border-radius:12px;padding:3rem;text-align:center;border:1px solid var(--border);box-shadow:none}
 `;
@@ -422,7 +424,7 @@ export default function ExerciseResolutionPage({ exerciseId, onBack }: Props) {
           <div style={{ width: 52, height: 52, margin: "0 auto 1rem", borderRadius: 14, display: "grid", placeItems: "center", background: "color-mix(in srgb, var(--accent) 14%, transparent)", color: "var(--accent)" }}>
             <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><rect x="5" y="11" width="14" height="10" rx="2" /><path d="M8 11V7a4 4 0 0 1 8 0v4" /></svg>
           </div>
-          <div style={{ fontFamily: "'IBM Plex Mono', monospace", fontSize: ".7rem", letterSpacing: ".1em", textTransform: "uppercase", color: "var(--accent)", fontWeight: 600 }}>Exclusivo do Premium</div>
+          <div style={{ fontFamily: "'IBM Plex Mono', monospace", fontSize: ".75rem", color: "var(--accent)", fontWeight: 600 }}>Exclusivo do Premium</div>
           <h2 style={{ fontFamily: "'Space Grotesk', sans-serif", fontSize: "1.3rem", margin: ".5rem 0 .4rem", color: "var(--text)" }}>{bloqueio.titulo || "Este exercício"}</h2>
           <p style={{ margin: "0 0 1.4rem", fontSize: ".9rem", lineHeight: 1.6, color: "var(--text-dim)" }}>
             {bloqueio.totalQuestoes ? `São ${bloqueio.totalQuestoes} questões comentadas` : "As questões comentadas"}{bloqueio.conteudo?.nome ? ` de ${bloqueio.conteudo.nome}` : ""}, liberadas para quem assina o Premium.
@@ -452,8 +454,8 @@ export default function ExerciseResolutionPage({ exerciseId, onBack }: Props) {
           Voltar
         </button>
         <div style={{ textAlign: "center" }}>
-          <span style={{ fontWeight: 800, fontSize: ".95rem", fontFamily: "'Syne',sans-serif" }}>Exercícios</span>
-          {moduleName && phase === "quiz" && <div style={{ fontSize: ".7rem", color: "var(--text3)", fontWeight: 600 }}>{moduleName}</div>}
+          <span style={{ fontWeight: 600, fontSize: ".95rem", fontFamily: "'Syne',sans-serif" }}>Exercícios</span>
+          {moduleName && phase === "quiz" && <div style={{ fontSize: ".75rem", color: "var(--text3)", fontWeight: 600 }}>{moduleName}</div>}
         </div>
         <div style={{ display: "flex", alignItems: "center", gap: ".5rem" }}>
           <button className="theme-toggle" onClick={toggleTheme} title={isDark ? "Mudar para claro" : "Mudar para escuro"} style={{ flexShrink: 0 }}>
@@ -467,25 +469,23 @@ export default function ExerciseResolutionPage({ exerciseId, onBack }: Props) {
       </div>
 
       {/* Loading */}
-      {loading && <div style={{ display: "flex", justifyContent: "center", paddingTop: "20vh" }}>
-        <div style={{ width: 36, height: 36, border: "3px solid var(--border2)", borderTopColor: "var(--accent)", borderRadius: "50%", animation: "exSpin .7s linear infinite" }} />
-      </div>}
+      {loading && <div style={{ maxWidth: 760, margin: "0 auto", padding: "2rem 1rem" }}><Skeleton variant="question" label="Carregando exercício" /></div>}
 
       {/* SELECT MODULE */}
       {!loading && phase === "select-module" && (
         <div style={{ maxWidth: 900, margin: "0 auto", padding: "3rem 2rem", animation: "exFadeIn .4s ease" }}>
           <div style={{ textAlign: "center", marginBottom: "2.5rem" }}>
-            <div style={{ fontSize: ".72rem", fontWeight: 700, textTransform: "uppercase", letterSpacing: ".12em", color: "var(--accent)", marginBottom: 6 }}>Escolha um módulo</div>
-            <h2 style={{ fontFamily: "'Syne',sans-serif", fontSize: "1.8rem", fontWeight: 800, color: "var(--text)" }}>Praticar Exercícios</h2>
+            <div style={{ fontSize: ".72rem", fontWeight: 700, color: "var(--accent)", marginBottom: 6 }}>Escolha um módulo</div>
+            <h2 style={{ fontFamily: "'Syne',sans-serif", fontSize: "1.8rem", fontWeight: 600, color: "var(--text)" }}>Praticar Exercícios</h2>
             <p style={{ color: "var(--text2)", marginTop: 6 }}>Selecione o módulo para ver os exercícios disponíveis</p>
           </div>
           <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fill,minmax(260px,1fr))", gap: "1.25rem" }}>
             {modules.map(m => (
               <button key={m.id} className="ex-module-card" onClick={() => { setSelectedModule(m); setPhase("select-exercise"); }}>
                 <div style={{ fontSize: "2rem", marginBottom: ".75rem" }}>{m.icone}</div>
-                <div style={{ fontWeight: 800, fontSize: "1.05rem", marginBottom: 4, color: "var(--text)" }}>{m.nome}</div>
+                <div style={{ fontWeight: 600, fontSize: "1.05rem", marginBottom: 4, color: "var(--text)" }}>{m.nome}</div>
                 <div style={{ fontSize: ".78rem", color: "var(--text2)" }}>{m.count} exercício(s)</div>
-                {m.categoria && <div style={{ marginTop: ".75rem", fontSize: ".68rem", fontWeight: 700, textTransform: "uppercase", letterSpacing: ".08em", color: "var(--accent)", background: `rgba(${T.accentRgb},.08)`, padding: "3px 10px", borderRadius: 6, display: "inline-block" }}>{m.categoria}</div>}
+                {m.categoria && <div style={{ marginTop: ".75rem", fontSize: ".75rem", fontWeight: 700, color: "var(--accent)", background: `rgba(${T.accentRgb},.08)`, padding: "3px 10px", borderRadius: 6, display: "inline-block" }}>{m.categoria}</div>}
               </button>
             ))}
           </div>
@@ -498,7 +498,7 @@ export default function ExerciseResolutionPage({ exerciseId, onBack }: Props) {
         <div style={{ maxWidth: 700, margin: "0 auto", padding: "3rem 2rem", animation: "exFadeIn .4s ease" }}>
           <div style={{ textAlign: "center", marginBottom: "2rem" }}>
             <span style={{ fontSize: "2rem" }}>{selectedModule.icone}</span>
-            <h2 style={{ fontFamily: "'Syne',sans-serif", fontSize: "1.5rem", fontWeight: 800, marginTop: 6, color: "var(--text)" }}>{selectedModule.nome}</h2>
+            <h2 style={{ fontFamily: "'Syne',sans-serif", fontSize: "1.5rem", fontWeight: 600, marginTop: 6, color: "var(--text)" }}>{selectedModule.nome}</h2>
             <p style={{ color: "var(--text2)", fontSize: ".88rem" }}>{selectedModule.count} exercício(s) disponível(is)</p>
           </div>
           <div style={{ display: "flex", flexDirection: "column", gap: ".75rem" }}>
@@ -520,7 +520,7 @@ export default function ExerciseResolutionPage({ exerciseId, onBack }: Props) {
                         </>
                       ) : null;
                     })()}
-                    <span>📋 {ex.questoes?.length || 0} questões</span>
+                    <span>{ex.questoes?.length || 0} questões</span>
                   </div>
                 </div>
                 <span style={{ fontSize: "1.2rem", color: "var(--accent)" }}>→</span>
@@ -538,17 +538,16 @@ export default function ExerciseResolutionPage({ exerciseId, onBack }: Props) {
           <div style={{ background: "var(--surface)", borderRadius: 16, border: "1px solid var(--border2)", padding: "1.25rem 1.5rem", marginBottom: "1.5rem", boxShadow: isDark ? "0 2px 12px rgba(0,0,0,.3)" : "0 2px 12px rgba(0,0,0,.03)" }}>
             {/* Título */}
             <div style={{ marginBottom: "1rem" }}>
-              <div style={{ fontWeight: 800, fontSize: "1.05rem", fontFamily: "'Syne',sans-serif", color: "var(--text)" }}>{exercise.titulo}</div>
-              {moduleName && <div style={{ fontSize: ".75rem", color: "var(--text3)", marginTop: 2 }}>📘 {moduleName}</div>}
+              <div style={{ fontWeight: 600, fontSize: "1.05rem", fontFamily: "'Syne',sans-serif", color: "var(--text)" }}>{exercise.titulo}</div>
+              {moduleName && <div style={{ fontSize: ".75rem", color: "var(--text3)", marginTop: 2 }}>{moduleName}</div>}
             </div>
             {/* Barra de progresso */}
             <div style={{ display: "flex", alignItems: "center", gap: ".75rem", marginBottom: "1rem" }}>
               <div style={{ flex: 1, height: 10, background: T.progressTrack, borderRadius: 10, overflow: "hidden", position: "relative" }}>
-                <div style={{ width: `${progress}%`, height: "100%", background: `linear-gradient(90deg,${T.accent},${progress > 60 ? T.green : T.accent2})`, borderRadius: 10, transition: "width .6s cubic-bezier(.4,0,.2,1)", position: "relative", overflow: "hidden" }}>
-                  <div style={{ position: "absolute", top: 0, left: "-100%", width: "50%", height: "100%", background: "linear-gradient(90deg,transparent,rgba(255,255,255,.25),transparent)", animation: "exShine 2s ease-in-out infinite" }} />
+                <div style={{ width: `${progress}%`, height: "100%", background: T.accent, borderRadius: 10, transition: "width .6s cubic-bezier(.4,0,.2,1)", position: "relative", overflow: "hidden" }}>
                 </div>
               </div>
-              <span style={{ fontSize: ".78rem", fontWeight: 800, color: "var(--accent)", minWidth: 40, textAlign: "right" }}>{Math.round(progress)}%</span>
+              <span style={{ fontSize: ".78rem", fontWeight: 600, color: "var(--accent)", minWidth: 40, textAlign: "right" }}>{Math.round(progress)}%</span>
             </div>
             {/* Step indicators */}
             <div style={{ display: "flex", alignItems: "center", gap: 6, flexWrap: "wrap" }}>
@@ -572,19 +571,18 @@ export default function ExerciseResolutionPage({ exerciseId, onBack }: Props) {
                 const color = getDiffColor(qAtiva?.dificuldade);
                 return diff ? (
                   <span style={{
-                    fontSize: ".68rem", fontWeight: 800,
+                    fontSize: ".75rem", fontWeight: 600,
                     padding: "4px 12px", borderRadius: 20,
                     background: `${color}18`,
                     color: color,
                     border: `1px solid ${color}45`,
-                    textTransform: "uppercase", letterSpacing: ".07em",
-                    transition: "all .35s ease"
+                    transition: "color .35s ease, background-color .35s ease, border-color .35s ease, box-shadow .35s ease, opacity .35s ease, transform .35s ease"
                   }}>
                     {diff}
                   </span>
                 ) : (
                   // Fallback: questão sem dificuldade definida (dados legados)
-                  <span style={{ fontSize: ".68rem", color: "var(--text3)", fontStyle: "italic" }}>
+                  <span style={{ fontSize: ".75rem", color: "var(--text3)", fontStyle: "italic" }}>
                     —
                   </span>
                 );
@@ -637,13 +635,13 @@ export default function ExerciseResolutionPage({ exerciseId, onBack }: Props) {
                 else if (isSel) { cls += " selected"; }
                 const circCls = "ex-alt-circle" + (showFeedback ? (isCorr ? " correct-c" : isSel ? " wrong-c" : "") : (isSel ? " selected" : ""));
                 return (
-                  <button key={letter} className={cls} disabled={showFeedback} onClick={() => setSelectedAlt(letter)}>
+                  <button key={letter} className={cls} aria-pressed={isSel} disabled={showFeedback} onClick={() => setSelectedAlt(letter)}>
                     <div className={circCls}>{letter}</div>
-                    <div style={{ flex: 1, color: "var(--text)" }}>
+                    <div className="ex-alt-text">
                       {qAtiva.alternativas[letter] !== letter && <MathText>{qAtiva.alternativas[letter] || ""}</MathText>}
                     </div>
-                    {showFeedback && isCorr && <span style={{ color: "var(--green)", fontWeight: 800, fontSize: "1.1rem" }}>✓</span>}
-                    {showFeedback && isSel && !isCorr && <span style={{ color: "var(--red)", fontWeight: 800, fontSize: "1.1rem" }}>✗</span>}
+                    {showFeedback && isCorr && <span style={{ color: "var(--green)", fontWeight: 600, fontSize: "1.1rem" }}>✓</span>}
+                    {showFeedback && isSel && !isCorr && <span style={{ color: "var(--red)", fontWeight: 600, fontSize: "1.1rem" }}>✗</span>}
                   </button>
                 );
               })}
@@ -666,16 +664,16 @@ export default function ExerciseResolutionPage({ exerciseId, onBack }: Props) {
                 ) : !showExplicacao ? (
                   <div style={{ display: "flex", gap: ".6rem", flexWrap: "wrap" }}>
                     <button onClick={() => setShowExplicacao(true)}
-                      style={{ display: "flex", alignItems: "center", gap: 6, background: isDark ? "rgba(247,201,79,.10)" : "rgba(212,168,0,.08)", border: `1px solid ${isDark ? "rgba(247,201,79,.30)" : "rgba(212,168,0,.30)"}`, borderRadius: 12, padding: "10px 18px", cursor: "pointer", fontFamily: "inherit", fontSize: ".84rem", fontWeight: 700, color: T.gold, transition: "all .2s" }}>
-                      <span style={{ fontSize: "1rem" }}>💡</span> Ver explicação
+                      style={{ display: "flex", alignItems: "center", gap: 6, background: isDark ? "rgba(247,201,79,.10)" : "rgba(212,168,0,.08)", border: `1px solid ${isDark ? "rgba(247,201,79,.30)" : "rgba(212,168,0,.30)"}`, borderRadius: 12, padding: "10px 18px", cursor: "pointer", fontFamily: "inherit", fontSize: ".84rem", fontWeight: 700, color: T.gold, transition: "color .2s, background-color .2s, border-color .2s, box-shadow .2s, opacity .2s, transform .2s" }}>
+                      <IconBulb size={18} stroke={1.5} aria-hidden="true" /> Ver explicação
                     </button>
                     <button className="ex-retry-btn" onClick={tentarDeNovo}>Refazer questão</button>
                   </div>
                 ) : (
                   <div style={{ background: isDark ? "rgba(247,201,79,.07)" : "rgba(212,168,0,.06)", border: `1px solid ${isDark ? "rgba(247,201,79,.20)" : "rgba(212,168,0,.20)"}`, borderRadius: 14, padding: "1.25rem 1.5rem", animation: "exFadeIn .3s ease" }}>
                     <div style={{ display: "flex", alignItems: "center", gap: 6, marginBottom: ".75rem" }}>
-                      <span style={{ fontSize: "1.1rem" }}>💡</span>
-                      <span style={{ fontWeight: 800, fontSize: ".88rem", color: T.gold, textTransform: "uppercase", letterSpacing: ".05em" }}>Gabarito Comentado</span>
+                      <span style={{ color: T.gold, display: "inline-flex" }}><IconBulb size={18} stroke={1.5} aria-hidden="true" /></span>
+                      <span style={{ fontWeight: 600, fontSize: ".9rem", color: T.gold }}>Gabarito comentado</span>
                       <button onClick={() => setShowExplicacao(false)} style={{ marginLeft: "auto", background: "none", border: "none", cursor: "pointer", color: T.gold, fontSize: "1.1rem", lineHeight: 1 }}>×</button>
                     </div>
                     {qAtiva?.explicacao ? (
@@ -733,21 +731,20 @@ export default function ExerciseResolutionPage({ exerciseId, onBack }: Props) {
         return (
           <div style={{ maxWidth: 560, margin: "0 auto", padding: "4rem 2rem", animation: "exPop .5s ease" }}>
             <div className="ex-result-card">
-              <div style={{ fontSize: "4rem", marginBottom: "1rem" }}>{perc >= 70 ? "🎉" : perc >= 40 ? "💪" : "📚"}</div>
-              <h2 style={{ fontFamily: "'Syne',sans-serif", fontSize: "1.8rem", fontWeight: 800, marginBottom: ".4rem", color: "var(--text)" }}>
-                {perc >= 70 ? "Excelente trabalho!" : perc >= 40 ? "Bom esforço!" : "Continue praticando!"}
+              <h2 style={{ fontFamily: "'Syne',sans-serif", fontSize: "1.8rem", fontWeight: 600, marginBottom: ".4rem", color: "var(--text)" }}>
+                {perc >= 70 ? "Excelente resultado" : perc >= 40 ? "Bom caminho" : "Vale revisar este tema"}
               </h2>
               <p style={{ color: "var(--text2)", marginBottom: "2rem" }}>Você completou <strong style={{ color: "var(--text)" }}>{exercise.titulo}</strong></p>
-              <p style={{ color: "var(--accent)", fontWeight: 700, marginBottom: "1.5rem", fontSize: ".9rem" }}>⏱ Tempo total: {fmtTime(tempoTotal)}</p>
+              <p style={{ color: "var(--accent)", fontWeight: 700, marginBottom: "1.5rem", fontSize: ".9rem" }}>Tempo total: {fmtTime(tempoTotal)}</p>
               <div style={{ display: "flex", justifyContent: "center", gap: "2.5rem", marginBottom: "2.5rem" }}>
                 <div>
-                  <div style={{ fontSize: "2rem", fontWeight: 800, color: "var(--accent)" }}>{acertos}/{total}</div>
-                  <div style={{ fontSize: ".72rem", color: "var(--text3)", fontWeight: 700, textTransform: "uppercase" }}>Acertos</div>
+                  <div style={{ fontSize: "2rem", fontWeight: 600, color: "var(--accent)" }}>{acertos}/{total}</div>
+                  <div style={{ fontSize: ".72rem", color: "var(--text3)", fontWeight: 700, }}>Acertos</div>
                 </div>
                 <div style={{ width: 1, background: "var(--border2)" }} />
                 <div>
-                  <div style={{ fontSize: "2rem", fontWeight: 800, color: perc >= 70 ? T.green : T.gold }}>{perc}%</div>
-                  <div style={{ fontSize: ".72rem", color: "var(--text3)", fontWeight: 700, textTransform: "uppercase" }}>Desempenho</div>
+                  <div style={{ fontSize: "2rem", fontWeight: 600, color: perc >= 70 ? T.green : T.gold }}>{perc}%</div>
+                  <div style={{ fontSize: ".72rem", color: "var(--text3)", fontWeight: 700, }}>Desempenho</div>
                 </div>
               </div>
               <div style={{ display: "flex", justifyContent: "center", gap: 6, marginBottom: "2rem", flexWrap: "wrap" }}>

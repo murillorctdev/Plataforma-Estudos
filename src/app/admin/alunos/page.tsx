@@ -6,6 +6,7 @@ import { AdminPageShell, ParaQuemAltera, S } from "@/components/AdminShell";
 import { getAdminToken } from "@/lib/adminToken";
 import { makeAdminApi } from "@/lib/adminApi";
 import { useConfirmacao } from "@/components/ConfirmDialog";
+import { Skeleton } from "@/components/Loading";
 
 interface Usr {
   _id: string;
@@ -85,7 +86,7 @@ export default function AlunosPage() {
           gap: ".75rem",
         }}
       >
-        <h2 style={{ fontFamily: "'Syne',sans-serif", fontWeight: 800 }}>
+        <h2 style={{ fontFamily: "'Syne',sans-serif", fontWeight: 600 }}>
           Usuários{" "}
           <span style={{ fontSize: ".8rem", color: "var(--text-dim)", fontFamily: "inherit" }}>
             ({total})
@@ -117,7 +118,7 @@ export default function AlunosPage() {
 
       <div style={S.card}>
         {loading ? (
-          <div style={{ color: "var(--text-dim)", padding: "1rem" }}>Carregando...</div>
+          <Skeleton variant="rows" count={6} label="Carregando alunos" />
         ) : (
           <div style={{ overflowX: "auto" }}>
             <table style={{ width: "100%", borderCollapse: "collapse", fontSize: ".82rem" }}>

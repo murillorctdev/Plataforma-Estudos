@@ -7,17 +7,7 @@ import { useAuth } from "@/components/AuthContext";
 import { useProgress } from "@/hooks/useProgress";
 import { useStreak } from "@/hooks/useStreak";
 import { useUI } from "@/contexts/UIContext";
-import {
-  IconBook2,
-  IconPencil,
-  IconLayoutDashboard,
-  IconChartBar,
-  IconPlayerPlay,
-  IconFlame,
-  IconAward,
-  IconArrowRight,
-  IconNotebook,
-} from "@tabler/icons-react";
+import { IconBook2, IconPencil, IconLayoutDashboard, IconChartBar, IconPlayerPlay, IconFlame, IconAward, IconArrowRight, IconNotebook, IconSchool } from "@tabler/icons-react";
 import type { Page } from "@/types";
 
 export default function AreaDoAlunoRoute() {
@@ -49,7 +39,7 @@ export default function AreaDoAlunoRoute() {
             padding: "2rem",
           }}
         >
-          <div style={{ fontSize: "3.5rem" }}>🎓</div>
+          <div style={{ color: "var(--accent)" }}><IconSchool size={40} stroke={1.5} aria-hidden="true" /></div>
           <h1 style={{ fontFamily: "'Space Grotesk', sans-serif", fontSize: "1.6rem", fontWeight: 700, margin: 0 }}>
             Área do Aluno
           </h1>
@@ -73,7 +63,7 @@ export default function AreaDoAlunoRoute() {
         {/* ── Boas-vindas ── */}
         <div
           style={{
-            background: "linear-gradient(135deg, var(--surface) 0%, var(--surface2) 100%)",
+            background: "var(--surface)",
             border: "1px solid var(--border)",
             borderRadius: "16px",
             padding: "2rem",
@@ -87,10 +77,10 @@ export default function AreaDoAlunoRoute() {
           }}
         >
           <div>
-            <div style={{ display: "inline-flex", alignItems: "center", gap: "6px", fontSize: "0.8rem", color: "var(--accent)", fontWeight: 600, textTransform: "uppercase", letterSpacing: "0.05em", marginBottom: "0.4rem" }}>
+            <div style={{ display: "inline-flex", alignItems: "center", gap: "6px", fontSize: "0.8rem", color: "var(--accent)", fontWeight: 600, marginBottom: "0.4rem" }}>
               <IconAward size={16} /> Central de Estudos
             </div>
-            <h1 style={{ fontFamily: "'Space Grotesk', sans-serif", fontSize: "1.8rem", fontWeight: 800, margin: "0 0 0.5rem", color: "var(--text)" }}>
+            <h1 style={{ fontFamily: "'Space Grotesk', sans-serif", fontSize: "1.8rem", fontWeight: 600, margin: "0 0 0.5rem", color: "var(--text)" }}>
               Olá, {firstName}! Pronto para evoluir hoje?
             </h1>
             <p style={{ color: "var(--text-dim)", fontSize: "0.92rem", margin: 0 }}>

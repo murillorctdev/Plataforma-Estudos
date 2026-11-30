@@ -4,6 +4,7 @@ import { useEffect, useState } from "react";
 import { useRouter } from "next/navigation";
 import { useAuth } from "../AuthContext";
 import MathText from "../MathText";
+import { IconSearch } from "@tabler/icons-react";
 
 interface QuestaoMista {
   exercicioId: string;
@@ -139,7 +140,7 @@ export default function SessaoMistaPage({ areaId, voltarHref, revisaoKey, cadern
       <div className="page">
         <section style={{ maxWidth: 760, margin: "0 auto" }}>
           <div className="sm-vazio">
-            <div style={{ fontSize: "2rem", marginBottom: ".5rem" }}>🔍</div>
+            <div style={{ color: "var(--text-dim)", marginBottom: ".5rem" }}><IconSearch size={32} stroke={1.5} aria-hidden="true" /></div>
             <h3 style={{ fontSize: "1.1rem", color: "var(--text)", marginBottom: ".3rem" }}>
               {soPremium
                 ? "As questões desta área são exclusivas do Premium"
@@ -233,7 +234,7 @@ export default function SessaoMistaPage({ areaId, voltarHref, revisaoKey, cadern
                 cls += " sm-alt-selected";
               }
               return (
-                <button key={letter} className={cls} disabled={showFeedback} onClick={() => setSelecionada(letter)}>
+                <button key={letter} className={cls} aria-pressed={isSel} disabled={showFeedback} onClick={() => setSelecionada(letter)}>
                   <span className="sm-alt-circle">{letter}</span>
                   <span className="sm-alt-texto">{qAtiva.alternativas[letter] !== letter && <MathText>{qAtiva.alternativas[letter]}</MathText>}</span>
                   {showFeedback && isCorr && <span className="sm-alt-mark sm-alt-mark-correct">✓</span>}
@@ -296,10 +297,8 @@ export default function SessaoMistaPage({ areaId, voltarHref, revisaoKey, cadern
           padding: 3px 9px;
           border-radius: 6px;
           font-family: 'IBM Plex Mono', monospace;
-          font-size: .7rem;
+          font-size: .75rem;
           font-weight: 600;
-          letter-spacing: .08em;
-          text-transform: uppercase;
           color: var(--accent);
           background: color-mix(in srgb, var(--accent) 12%, transparent);
         }
@@ -316,7 +315,7 @@ export default function SessaoMistaPage({ areaId, voltarHref, revisaoKey, cadern
         }
         .sm-alt-btn {
           display: flex;
-          align-items: center;
+          align-items: flex-start;
           gap: .8rem;
           width: 100%;
           text-align: left;
@@ -346,8 +345,8 @@ export default function SessaoMistaPage({ areaId, voltarHref, revisaoKey, cadern
           font-size: .78rem;
           font-weight: 700;
         }
-        .sm-alt-texto { flex: 1; }
-        .sm-alt-mark { font-weight: 800; font-size: 1.05rem; }
+        .sm-alt-texto { flex: 1; min-width: 0; line-height: 1.6; padding-top: 1px; }
+        .sm-alt-mark { font-weight: 600; font-size: 1.05rem; }
         .sm-alt-mark-correct { color: var(--green); }
         .sm-alt-mark-wrong { color: var(--red); }
         .sm-acoes { margin-top: 1.5rem; display: flex; justify-content: flex-end; }

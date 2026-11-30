@@ -11,6 +11,7 @@ import { VESTIBULARES } from "@/data/vestibulares";
 import { contaNoProgresso, duracao, hrefDoItem, juntarNomes, type RespostaPlano } from "@/components/plano/util";
 import type { Curso } from "./HomePage";
 import "./homeAluno.css";
+import { Skeleton } from "@/components/Loading";
 
 interface Etapa { nome: string; pct: number; feitas: number; total: number; href: string }
 interface Props { atual?: Curso; proximos: Curso[]; cursos: Curso[]; etapas: Etapa[]; idxEtapa: number; respondidas: number; comecou: boolean }
@@ -73,13 +74,14 @@ export default function HomeAluno({ atual, proximos, cursos, etapas, idxEtapa, r
     </div>
 
     <section className="ha-section" aria-labelledby="ha-plan-title"><div className="ha-heading"><div><h2 id="ha-plan-title">Seu próximo passo</h2><p>{semana && plano?.plano ? `${juntarNomes(plano.plano.nomes)} · Semana ${semana.numero} · ${feitasSemana} de ${itens.length} atividades concluídas` : "Um plano que acompanha seu ritmo e seu objetivo."}</p></div>{semana && <Link className="ha-link" href="/cursos/plano">Ver minha semana <IconArrowRight size={16} /></Link>}</div>
-      {loading ? <div className="ha-card" role="status">Carregando seu plano...</div> : erro ? <div className="ha-card ha-plan-empty"><p role="alert">Não foi possível carregar seu plano.</p><button className="ha-secondary" onClick={() => setAttempt(n => n + 1)}>Tentar novamente</button></div> : semana ? <div className="ha-card ha-agenda">
+      {loading ? <Skeleton variant="rows" count={3} label="Carregando seu plano" /> : erro ? <div className="ha-card ha-plan-empty"><p role="alert">Não foi possível carregar seu plano.</p><button className="ha-secondary" onClick={() => setAttempt(n => n + 1)}>Tentar novamente</button></div> : semana ? <div className="ha-card ha-agenda">
         {mostrados.length ? mostrados.map(item => {
           const href = hrefDoItem(item);
-          const content = <><span className={`ha-task-status${item.feito ? " done" : ""}`} aria-label={item.feito ? "Concluída" : "Pendente"}>{item.feito ? <IconCheck size={19} /> : <IconCircle size={19} />}</span><span className="ha-task-info"><strong>{item.titulo}</strong><small>{item.subtitulo || (item.tipo === "aula" ? "Videoaula" : item.tipo === "exercicio" ? "Prática de questões" : "Plano de estudos")}</small></span><span className="ha-task-duration">{item.minutos > 0 ? duracao(item.minutos) : item.feito ? "Concluído" : "Ver atividade"}</span>{href && <IconArrowUpRight size={17} aria-hidden="true" />}</>;
+          const proximo = item === mostrados.find(i => !i.feito);
+          const content = <><span className={`ha-task-status${item.feito ? " done" : ""}`} aria-label={item.feito ? "Concluída" : "Pendente"}>{item.feito ? <IconCheck size={19} /> : <IconCircle size={19} />}</span><span className="ha-task-info"><strong className={proximo ? "marca-texto" : undefined}>{item.titulo}</strong><small>{item.subtitulo || (item.tipo === "aula" ? "Videoaula" : item.tipo === "exercicio" ? "Prática de questões" : "Plano de estudos")}</small></span><span className="ha-task-duration">{item.minutos > 0 ? duracao(item.minutos) : item.feito ? "Concluído" : "Ver atividade"}</span>{href && <IconArrowUpRight size={17} aria-hidden="true" />}</>;
           return href ? <Link key={item.key} href={href} className="ha-task">{content}</Link> : <div key={item.key} className="ha-task">{content}</div>;
         }) : <p className="ha-plan-message">Nenhuma atividade obrigatória nesta semana. Aproveite para revisar os conteúdos.</p>}
-        {!!itens.length && !pendentes.length && <p className="ha-plan-message">Tudo em dia nesta semana. Bom trabalho!</p>}
+        {!!itens.length && !pendentes.length && <p className="ha-plan-message">Tudo em dia nesta semana</p>}
       </div> : plano?.plano ? <div className="ha-card ha-plan-empty"><div><h3>{plano.semanaAtual < 0 ? "Seu plano começa em breve" : "Seu plano chegou ao fim"}</h3><p>{plano.semanaAtual < 0 ? "Os primeiros temas já estão separados para você." : "Revise o que aprendeu ou prepare uma nova jornada."}</p></div><Link className="ha-primary" href={plano.semanaAtual < 0 ? "/cursos/plano" : "/cursos/plano/novo"}>{plano.semanaAtual < 0 ? "Ver meu plano" : "Montar novo plano"}</Link></div> : <div className="ha-card ha-plan-empty"><div><h3>Seu plano até a prova</h3><p>Escolha seu objetivo para organizar aulas, revisões e simulados.{!isPremium && " Disponível no Premium."}</p></div><div className="ha-plan-choice"><label htmlFor="ha-exam">Vestibular</label><select id="ha-exam" value={vestibular} onChange={e => setVestibular(e.target.value)}>{VESTIBULARES.map(v => <option key={v.id} value={v.id}>{v.nome}</option>)}</select><Link className="ha-primary" href={isPremium ? `/cursos/plano/novo?vestibular=${encodeURIComponent(vestibular)}` : "/planos"}>{isPremium ? "Montar meu plano" : "Conhecer o Premium"}<IconArrowRight size={16} /></Link></div></div>}
     </section>
 

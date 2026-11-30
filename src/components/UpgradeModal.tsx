@@ -179,7 +179,7 @@ export default function UpgradeModal({ isOpen, onClose, onSelectPlan }: Props) {
                 fontWeight: 600,
                 fontSize: "0.9rem",
                 cursor: "pointer",
-                transition: "all 0.15s ease",
+                transition: "color 0.15s ease, background-color 0.15s ease, border-color 0.15s ease, box-shadow 0.15s ease, opacity 0.15s ease, transform 0.15s ease",
               }}
               onClick={(e) => {
                 e.stopPropagation();

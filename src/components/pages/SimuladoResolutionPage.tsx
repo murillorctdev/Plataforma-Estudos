@@ -6,8 +6,9 @@ import { useRouter } from "next/navigation";
 import type { SimuladoPublico, SimuladoPublicoQuestao, SimuladoTentativaItem } from "@/types";
 import { useAuth } from "../AuthContext";
 import { useTheme } from "../ThemeContext";
-import { IconSun, IconMoon, IconClock, IconAlertCircle, IconCheck, IconX, IconRotate } from "@tabler/icons-react";
+import { IconSun, IconMoon, IconClock, IconAlertCircle, IconCheck, IconX, IconRotate, IconBulb } from "@tabler/icons-react";
 import MathText from "../MathText";
+import { Skeleton } from "@/components/Loading";
 
 const SIMULADO_CSS = `
 @keyframes simFadeIn{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:translateY(0)}}
@@ -16,27 +17,28 @@ const SIMULADO_CSS = `
 @keyframes simSpin{to{transform:rotate(360deg)}}
 @keyframes simPulse{0%,100%{opacity:1}50%{opacity:0.4}}
 
-.sim-step{width:32px;height:32px;border-radius:6px;display:flex;align-items:center;justify-content:center;font-size:.78rem;font-weight:700;cursor:pointer;transition:all .2s;border:1px solid var(--border);background:var(--surface);color:var(--text-dim);font-family:'IBM Plex Mono',monospace}
+.sim-step{width:32px;height:32px;border-radius:6px;display:flex;align-items:center;justify-content:center;font-size:.78rem;font-weight:700;cursor:pointer;transition: color .2s, background-color .2s, border-color .2s, box-shadow .2s, opacity .2s, transform .2s;border:1px solid var(--border);background:var(--surface);color:var(--text-dim);font-family:'IBM Plex Mono',monospace}
 .sim-step.active{border-color:var(--accent);background:rgba(201,162,39,0.18);color:var(--accent);transform:scale(1.08)}
 .sim-step.answered{border-color:var(--accent);background:var(--accent);color:var(--accent-text)}
 .sim-step:hover{border-color:var(--accent)}
 
-.sim-step-result{width:32px;height:32px;border-radius:6px;display:flex;align-items:center;justify-content:center;font-size:.78rem;font-weight:700;font-family:'IBM Plex Mono',monospace;cursor:pointer;transition:all .2s}
+.sim-step-result{width:32px;height:32px;border-radius:6px;display:flex;align-items:center;justify-content:center;font-size:.78rem;font-weight:700;font-family:'IBM Plex Mono',monospace;cursor:pointer;transition: color .2s, background-color .2s, border-color .2s, box-shadow .2s, opacity .2s, transform .2s}
 .sim-step-result.correct{background:var(--green, #3fcf8e);border:1px solid var(--green, #3fcf8e);color:#fff}
 .sim-step-result.wrong{background:var(--red, #f74f6e);border:1px solid var(--red, #f74f6e);color:#fff}
 
-.sim-alt-btn{display:flex;align-items:center;gap:1rem;padding:1.1rem 1.3rem;border-radius:8px;border:1px solid var(--border);background:var(--surface);cursor:pointer;text-align:left;transition:all .2s;color:var(--text);font-family:inherit;font-size:.95rem;width:100%}
+.sim-alt-btn{display:flex;align-items:flex-start;gap:1rem;padding:1.1rem 1.3rem;border-radius:8px;border:1px solid var(--border);background:var(--surface);cursor:pointer;text-align:left;transition: color .2s, background-color .2s, border-color .2s, box-shadow .2s, opacity .2s, transform .2s;color:var(--text);font-family:inherit;font-size:.95rem;width:100%}
 .sim-alt-btn:not([disabled]):hover{border-color:var(--accent);background:var(--surface2)}
 .sim-alt-btn.selected{border-color:var(--accent);background:var(--surface2)}
 .sim-alt-btn.correct-ans{border-color:var(--green, #3fcf8e)!important;background:rgba(63,207,142,.12)!important}
 .sim-alt-btn.wrong-ans{border-color:var(--red, #f74f6e)!important;background:rgba(247,79,110,.12)!important}
 
-.sim-alt-circle{min-width:32px;height:32px;border-radius:6px;display:flex;align-items:center;justify-content:center;background:var(--surface2);border:1px solid var(--border);color:var(--text-dim);font-weight:700;font-size:.82rem;font-family:'IBM Plex Mono',monospace;transition:all .2s}
+.sim-alt-text{flex:1;min-width:0;color:var(--text);line-height:1.6;padding-top:4px}
+.sim-alt-circle{flex-shrink:0;min-width:32px;height:32px;border-radius:6px;display:flex;align-items:center;justify-content:center;background:var(--surface2);border:1px solid var(--border);color:var(--text-dim);font-weight:700;font-size:.82rem;font-family:'IBM Plex Mono',monospace;transition: color .2s, background-color .2s, border-color .2s, box-shadow .2s, opacity .2s, transform .2s}
 .sim-alt-circle.selected{background:var(--accent);border-color:var(--accent);color:var(--accent-text)}
 .sim-alt-circle.correct-c{background:var(--green, #3fcf8e);border-color:var(--green, #3fcf8e);color:#fff}
 .sim-alt-circle.wrong-c{background:var(--red, #f74f6e);border-color:var(--red, #f74f6e);color:#fff}
 
-.sim-hdr-btn{background:var(--surface2);border:1px solid var(--border);border-radius:6px;padding:8px 16px;cursor:pointer;font-family:inherit;font-size:.82rem;font-weight:600;display:flex;align-items:center;gap:6px;transition:all .2s;color:var(--text-dim)}
+.sim-hdr-btn{background:var(--surface2);border:1px solid var(--border);border-radius:6px;padding:8px 16px;cursor:pointer;font-family:inherit;font-size:.82rem;font-weight:600;display:flex;align-items:center;gap:6px;transition: color .2s, background-color .2s, border-color .2s, box-shadow .2s, opacity .2s, transform .2s;color:var(--text-dim)}
 .sim-hdr-btn:hover{border-color:var(--accent);color:var(--accent);background:var(--surface)}
 .sim-hdr-btn.danger{border-color:var(--border);color:var(--red, #f74f6e)}
 .sim-hdr-btn.danger:hover{background:rgba(247,79,110,.08);border-color:var(--red, #f74f6e)}
@@ -391,7 +393,7 @@ export default function SimuladoResolutionPage({ simuladoId, onBack }: Props) {
 
         {/* Título & Status */}
         <div style={{ textAlign: "center" }}>
-          <span style={{ fontWeight: 800, fontSize: ".95rem", fontFamily: "'Space Grotesk',sans-serif" }}>
+          <span style={{ fontWeight: 600, fontSize: ".95rem", fontFamily: "'Space Grotesk',sans-serif" }}>
             {simulado?.titulo || "Simulado"}
           </span>
           {phase === "quiz" && (
@@ -438,17 +440,8 @@ export default function SimuladoResolutionPage({ simuladoId, onBack }: Props) {
 
       {/* Loading */}
       {loading && (
-        <div style={{ display: "flex", justifyContent: "center", paddingTop: "25vh" }}>
-          <div
-            style={{
-              width: 40,
-              height: 40,
-              border: "3px solid var(--border2)",
-              borderTopColor: "var(--accent)",
-              borderRadius: "50%",
-              animation: "simSpin .7s linear infinite",
-            }}
-          />
+        <div style={{ maxWidth: 760, margin: "0 auto", padding: "2rem 1rem" }}>
+          <Skeleton variant="question" label="Carregando simulado" />
         </div>
       )}
 
@@ -473,7 +466,7 @@ export default function SimuladoResolutionPage({ simuladoId, onBack }: Props) {
               }}
             >
               <IconAlertCircle size={18} />
-              Atenção: Faltam menos de 5 minutos para o encerramento do simulado! O envio será automático.
+              Faltam menos de 5 minutos para o fim do simulado. O envio será automático.
             </div>
           )}
 
@@ -536,10 +529,8 @@ export default function SimuladoResolutionPage({ simuladoId, onBack }: Props) {
             <div style={{ display: "flex", alignItems: "center", justifyContent: "space-between", marginBottom: "1.5rem" }}>
               <span
                 style={{
-                  fontSize: ".7rem",
+                  fontSize: ".75rem",
                   fontWeight: 700,
-                  textTransform: "uppercase",
-                  letterSpacing: ".06em",
                   color: "var(--accent)",
                   background: "rgba(201,162,39,0.1)",
                   padding: "4px 10px",
@@ -589,10 +580,11 @@ export default function SimuladoResolutionPage({ simuladoId, onBack }: Props) {
                   <button
                     key={letter}
                     className={`sim-alt-btn ${isSelected ? "selected" : ""}`}
+                    aria-pressed={isSelected}
                     onClick={() => handleSelectAlternative(letter)}
                   >
                     <div className={`sim-alt-circle ${isSelected ? "selected" : ""}`}>{letter}</div>
-                    <div style={{ flex: 1, color: "var(--text)" }}>
+                    <div className="sim-alt-text">
                       {qAtiva.alternativas[letter] !== letter && <MathText>{qAtiva.alternativas[letter] || ""}</MathText>}
                     </div>
                   </button>
@@ -704,7 +696,6 @@ export default function SimuladoResolutionPage({ simuladoId, onBack }: Props) {
               textAlign: "center",
             }}
           >
-            <div style={{ fontSize: "2.5rem", marginBottom: "1rem" }}>📋</div>
             <h3 style={{ margin: "0 0 8px 0", fontSize: "1.3rem", fontWeight: 700 }}>
               Deseja entregar o simulado?
             </h3>
@@ -775,20 +766,17 @@ export default function SimuladoResolutionPage({ simuladoId, onBack }: Props) {
                   display: "inline-block",
                 }}
               >
-                ⏱ Tempo limite esgotado! O simulado foi finalizado com as respostas marcadas.
+                Tempo esgotado. O simulado foi finalizado com as respostas marcadas.
               </div>
             )}
 
-            <div style={{ fontSize: "3.5rem", marginBottom: ".5rem" }}>
-              {resultadoFinal.percentual >= 70 ? "🎉" : resultadoFinal.percentual >= 40 ? "💪" : "📚"}
-            </div>
 
-            <h2 style={{ fontFamily: "'Space Grotesk',sans-serif", fontSize: "1.8rem", fontWeight: 800, margin: "0 0 6px 0" }}>
+            <h2 style={{ fontFamily: "'Space Grotesk',sans-serif", fontSize: "1.8rem", fontWeight: 600, margin: "0 0 6px 0" }}>
               {resultadoFinal.percentual >= 70
-                ? "Excelente Desempenho!"
+                ? "Excelente desempenho"
                 : resultadoFinal.percentual >= 40
-                ? "Bom Treino! Continue Evoluindo"
-                : "Foque nos Pontos de Melhoria"}
+                ? "Bom treino, siga evoluindo"
+                : "Foque nos pontos de melhoria"}
             </h2>
 
             <p style={{ color: "var(--text-dim)", margin: "0 0 2rem 0", fontSize: ".92rem" }}>
@@ -798,10 +786,10 @@ export default function SimuladoResolutionPage({ simuladoId, onBack }: Props) {
             {/* Métricas Principais */}
             <div style={{ display: "flex", justifyContent: "center", gap: "3rem", marginBottom: "2rem", flexWrap: "wrap" }}>
               <div>
-                <div style={{ fontSize: "2.2rem", fontWeight: 800, color: "var(--accent)", fontFamily: "'IBM Plex Mono', monospace" }}>
+                <div style={{ fontSize: "2.2rem", fontWeight: 600, color: "var(--accent)", fontFamily: "'IBM Plex Mono', monospace" }}>
                   {resultadoFinal.acertos}/{resultadoFinal.totalQuestoes}
                 </div>
-                <div style={{ fontSize: ".72rem", color: "var(--text-dim)", fontWeight: 700, textTransform: "uppercase" }}>
+                <div style={{ fontSize: ".72rem", color: "var(--text-dim)", fontWeight: 700, }}>
                   Acertos
                 </div>
               </div>
@@ -812,14 +800,14 @@ export default function SimuladoResolutionPage({ simuladoId, onBack }: Props) {
                 <div
                   style={{
                     fontSize: "2.2rem",
-                    fontWeight: 800,
+                    fontWeight: 600,
                     color: resultadoFinal.percentual >= 70 ? "var(--green, #3fcf8e)" : "var(--accent)",
                     fontFamily: "'IBM Plex Mono', monospace",
                   }}
                 >
                   {resultadoFinal.percentual}%
                 </div>
-                <div style={{ fontSize: ".72rem", color: "var(--text-dim)", fontWeight: 700, textTransform: "uppercase" }}>
+                <div style={{ fontSize: ".72rem", color: "var(--text-dim)", fontWeight: 700, }}>
                   Aproveitamento
                 </div>
               </div>
@@ -827,10 +815,10 @@ export default function SimuladoResolutionPage({ simuladoId, onBack }: Props) {
               <div style={{ width: 1, background: "var(--border)" }} />
 
               <div>
-                <div style={{ fontSize: "2.2rem", fontWeight: 800, color: "var(--text)", fontFamily: "'IBM Plex Mono', monospace" }}>
+                <div style={{ fontSize: "2.2rem", fontWeight: 600, color: "var(--text)", fontFamily: "'IBM Plex Mono', monospace" }}>
                   {fmtTime(resultadoFinal.tempoGastoSegundos)}
                 </div>
-                <div style={{ fontSize: ".72rem", color: "var(--text-dim)", fontWeight: 700, textTransform: "uppercase" }}>
+                <div style={{ fontSize: ".72rem", color: "var(--text-dim)", fontWeight: 700, }}>
                   Tempo Gasto
                 </div>
               </div>
@@ -953,7 +941,7 @@ export default function SimuladoResolutionPage({ simuladoId, onBack }: Props) {
                       return (
                         <div key={letter} className={cls}>
                           <div className={circCls}>{letter}</div>
-                          <div style={{ flex: 1 }}>
+                          <div className="sim-alt-text">
                             {qOriginal.alternativas[letter] !== letter && <MathText>{qOriginal.alternativas[letter] || ""}</MathText>}
                           </div>
                           {isCorreta && (
@@ -981,9 +969,9 @@ export default function SimuladoResolutionPage({ simuladoId, onBack }: Props) {
                     }}
                   >
                     <div style={{ display: "flex", alignItems: "center", gap: "6px", marginBottom: ".6rem" }}>
-                      <span style={{ fontSize: "1.1rem" }}>💡</span>
-                      <strong style={{ color: "var(--accent)", fontSize: ".85rem", textTransform: "uppercase" }}>
-                        Resolução Comentada
+                      <span style={{ color: "var(--accent)", display: "inline-flex" }}><IconBulb size={18} stroke={1.5} aria-hidden="true" /></span>
+                      <strong style={{ color: "var(--accent)", fontSize: ".9rem", fontWeight: 600 }}>
+                        Resolução comentada
                       </strong>
                     </div>
                     <div style={{ fontSize: ".92rem", lineHeight: 1.7, color: "var(--text)" }}>

@@ -91,14 +91,14 @@ export default function RitmoDoPlano({ plano, hoje, token, onAtualizar, onReplan
               {ritmo.pendentes.length} {ritmo.pendentes.length === 1 ? "item passa" : "itens passam"} para os próximos dias de estudo. A data da prova e o que você já fez não mudam.
             </p>
             <div style={{ background: "var(--bg2)", border: "1px solid var(--border)", borderRadius: 12, padding: "12px 14px", display: "flex", flexDirection: "column", gap: 10, maxHeight: 260, overflowY: "auto" }}>
-              <div style={{ ...mono, fontSize: ".6rem", letterSpacing: ".1em", textTransform: "uppercase", color: "var(--text-dim)" }}>Como ficaria</div>
+              <div style={{ ...mono, fontSize: ".75rem", color: "var(--text-dim)" }}>Como ficaria</div>
               {redistribuicao.dias.map((d) => (
                 <div key={d.dia} style={{ display: "flex", gap: 12, fontSize: ".84rem", alignItems: "baseline" }}>
                   <span style={{ minWidth: 110, fontWeight: 600, color: "var(--text)" }}>{rotuloDia(d.dia)}</span>
                   <span style={{ flex: 1, color: "var(--text-dim)" }}>
                     + {d.itens} {d.itens === 1 ? "item" : "itens"}: {d.temas.slice(0, 2).join("; ")}{d.temas.length > 2 ? ` e mais ${d.temas.length - 2}` : ""}
                   </span>
-                  <span style={{ ...mono, fontSize: ".7rem", color: "var(--text-dim)", whiteSpace: "nowrap" }}>+{duracao(d.minutos)}</span>
+                  <span style={{ ...mono, fontSize: ".75rem", color: "var(--text-dim)", whiteSpace: "nowrap" }}>+{duracao(d.minutos)}</span>
                 </div>
               ))}
             </div>

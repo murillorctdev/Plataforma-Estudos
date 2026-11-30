@@ -15,6 +15,8 @@ import {
 import { AdminPageShell, S } from "@/components/AdminShell";
 import { getAdminToken } from "@/lib/adminToken";
 import { makeAdminApi } from "@/lib/adminApi";
+import { Skeleton } from "@/components/Loading";
+import { IconMoodSmile, IconNotes } from "@tabler/icons-react";
 
 export default function ReviewsPage() {
   const [data, setData]       = useState<any>(null);
@@ -41,7 +43,7 @@ export default function ReviewsPage() {
   if (!data && loading) {
     return (
       <AdminPageShell activeId="feedbacks" title="Reviews e Satisfação" backHref="/admin">
-        <div style={{ color: "var(--text-dim)", padding: "2rem" }}>Carregando...</div>
+        <Skeleton variant="rows" label="Carregando avaliações" />
       </AdminPageShell>
     );
   }
@@ -49,7 +51,7 @@ export default function ReviewsPage() {
   return (
     <AdminPageShell activeId="feedbacks" title="Reviews e Satisfação" backHref="/admin">
       <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center", marginBottom: "1.5rem", flexWrap: "wrap", gap: "1rem" }}>
-        <h2 style={{ fontFamily: "'Syne',sans-serif", fontWeight: 800 }}>Feedback dos Alunos</h2>
+        <h2 style={{ fontFamily: "'Syne',sans-serif", fontWeight: 600 }}>Feedback dos Alunos</h2>
         <div style={{ display: "flex", gap: "0.5rem" }}>
           <select style={S.select} value={sentiment} onChange={e => setSentiment(e.target.value)}>
             <option value="">Todos os sentimentos</option>
@@ -70,23 +72,23 @@ export default function ReviewsPage() {
         <div style={{ ...S.card, display: "flex", alignItems: "center", justifyContent: "space-between" }}>
           <div>
             <div style={{ fontSize: "0.75rem", color: "var(--text-dim)", marginBottom: "0.25rem" }}>Média Geral</div>
-            <div style={{ fontSize: "2rem", fontWeight: 800, color: "var(--accent)" }}>{data?.stats?.averageRating || 0} ★</div>
+            <div style={{ fontSize: "2rem", fontWeight: 600, color: "var(--accent)" }}>{data?.stats?.averageRating || 0} ★</div>
           </div>
           <div style={{ fontSize: "2rem" }}>⭐</div>
         </div>
         <div style={{ ...S.card, display: "flex", alignItems: "center", justifyContent: "space-between" }}>
           <div>
             <div style={{ fontSize: "0.75rem", color: "var(--text-dim)", marginBottom: "0.25rem" }}>Índice de Satisfação</div>
-            <div style={{ fontSize: "2rem", fontWeight: 800, color: "var(--green)" }}>{data?.stats?.satisfaction || 0}%</div>
+            <div style={{ fontSize: "2rem", fontWeight: 600, color: "var(--green)" }}>{data?.stats?.satisfaction || 0}%</div>
           </div>
-          <div style={{ fontSize: "2rem" }}>😊</div>
+          <div style={{ color: "var(--text-dim)" }}><IconMoodSmile size={28} stroke={1.5} aria-hidden="true" /></div>
         </div>
         <div style={{ ...S.card, display: "flex", alignItems: "center", justifyContent: "space-between" }}>
           <div>
             <div style={{ fontSize: "0.75rem", color: "var(--text-dim)", marginBottom: "0.25rem" }}>Total de Reviews</div>
-            <div style={{ fontSize: "2rem", fontWeight: 800, color: "var(--accent)" }}>{data?.stats?.total || 0}</div>
+            <div style={{ fontSize: "2rem", fontWeight: 600, color: "var(--accent)" }}>{data?.stats?.total || 0}</div>
           </div>
-          <div style={{ fontSize: "2rem" }}>📝</div>
+          <div style={{ color: "var(--text-dim)" }}><IconNotes size={28} stroke={1.5} aria-hidden="true" /></div>
         </div>
       </div>
 
@@ -152,7 +154,7 @@ export default function ReviewsPage() {
                 <tr key={f._id} style={{ borderBottom: "1px solid color-mix(in srgb, var(--accent) 6%, transparent)" }}>
                   <td style={{ padding: ".6rem .75rem" }}>
                     <div style={{ fontWeight: 600 }}>{f.name}</div>
-                    <div style={{ fontSize: "0.7rem", color: "var(--text-dim)" }}>{f.email}</div>
+                    <div style={{ fontSize: ".75rem", color: "var(--text-dim)" }}>{f.email}</div>
                     <span style={S.badge(f.plan)}>{f.plan}</span>
                   </td>
                   <td style={{ padding: ".6rem .75rem", color: "var(--accent)", fontWeight: 700 }}>{f.rating} ★</td>
@@ -169,13 +171,13 @@ export default function ReviewsPage() {
                     <div style={{ fontStyle: f.text ? 'italic' : 'normal' }}>{f.text || <em style={{opacity: 0.5}}>Sem comentário</em>}</div>
                     {f.suggestion && (
                       <div style={{marginTop: '0.4rem', borderLeft: '2px solid color-mix(in srgb, var(--accent) 20%, transparent)', paddingLeft: '0.5rem'}}>
-                        <span style={{fontSize: '0.7rem', color: 'var(--text-dim)', display: 'block'}}>Sugestão:</span>
+                        <span style={{fontSize: '.75rem', color: 'var(--text-dim)', display: 'block'}}>Sugestão:</span>
                         {f.suggestion}
                       </div>
                     )}
                     {f.requested_content && (
                       <div style={{marginTop: '0.4rem', color: 'var(--accent)', fontSize: '0.75rem'}}>
-                        🔍 Deseja ver: <strong>{f.requested_content}</strong>
+                        Deseja ver: <strong>{f.requested_content}</strong>
                       </div>
                     )}
                   </td>

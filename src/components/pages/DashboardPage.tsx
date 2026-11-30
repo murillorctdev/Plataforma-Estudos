@@ -127,10 +127,10 @@ export default function DashboardPage({ onNavigate, onSelectConteudo, onSelectAu
           <div style={{ flex: "1 1 300px" }}>
             <div className="section-tag">Área do aluno</div>
             <h2 className="section-title">
-              Olá, {user?.nome?.split(" ")[0] ?? "Aluno"}! 👋
+              Seu progresso
             </h2>
             <p style={{ color: "var(--text-dim)", fontSize: ".95rem" }}>
-              Plano {isPremium ? "⭐ Premium" : "Gratuito"} ·{" "}
+              Plano {isPremium ? "Premium" : "Gratuito"} ·{" "}
               {!isPremium && (
                 <span
                   style={{
@@ -203,7 +203,7 @@ export default function DashboardPage({ onNavigate, onSelectConteudo, onSelectAu
 
         {emAndamento.length > 0 && (
           <div style={{ marginBottom: "2.5rem" }}>
-            <div className="dash-section-title">📚 Em andamento</div>
+            <div className="dash-section-title">Em andamento</div>
             <div className="em-andamento-grid">
               {emAndamento.map((p) => {
                 return (
@@ -257,7 +257,7 @@ export default function DashboardPage({ onNavigate, onSelectConteudo, onSelectAu
         )}
 
         <div>
-          <div className="dash-section-title">🗂 Todos os conteúdos</div>
+          <div className="dash-section-title">Todos os conteúdos</div>
           <div
             style={{
               display: "grid",

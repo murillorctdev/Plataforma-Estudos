@@ -32,6 +32,7 @@ import {
 } from "./util";
 import RitmoDoPlano from "./RitmoDoPlano";
 import "./plano.css";
+import { Skeleton } from "@/components/Loading";
 
 type Aba = "semana" | "plano";
 
@@ -79,7 +80,7 @@ export default function PlanoEstudo() {
   }
 
   if (carregando || !isInitialized) {
-    return <div className="page"><section className="pl-page"><div className="pl-box">Carregando seu plano...</div></section></div>;
+    return <div className="page"><section className="pl-page"><Skeleton variant="panel" count={4} label="Carregando seu plano" /></section></div>;
   }
 
   const plano = dados?.plano;
@@ -276,7 +277,7 @@ function MinhaSemana({ dados, onAtualizar }: { dados: RespostaPlano; onAtualizar
       {semana.final && (
         <div className="pl-notice">
           <IconSparkles size={16} />
-          <span>Semana da prova: termine a revisão geral e a correção dos erros. Boa prova!</span>
+          <span>Semana da prova: termine a revisão geral e a correção dos erros. Boa prova.</span>
         </div>
       )}
 
@@ -360,7 +361,7 @@ function MinhaSemana({ dados, onAtualizar }: { dados: RespostaPlano; onAtualizar
       </div>
       ) : (
         <div className="pl-box" style={{ marginTop: "1.3rem", padding: "1.5rem" }}>
-          <p style={{ margin: 0 }}>{semana.final ? "Semana da prova. Revise o que errou e boa prova!" : "Nenhuma aula para fazer nesta semana."}</p>
+          <p style={{ margin: 0 }}>{semana.final ? "Semana da prova. Revise o que errou e boa prova." : "Nenhuma aula para fazer nesta semana."}</p>
         </div>
       )}
 
@@ -390,7 +391,7 @@ function MinhaSemana({ dados, onAtualizar }: { dados: RespostaPlano; onAtualizar
       ) : (
         <div className="pl-box" style={{ marginTop: "1rem", padding: "1.5rem" }}>
           {dia === plano.dataProva ? (
-            <p style={{ margin: 0 }}>Dia da prova. Boa prova!</p>
+            <p style={{ margin: 0 }}>Dia da prova. Boa prova.</p>
           ) : dia < hoje ? (
             <p style={{ margin: 0 }}>Nada ficou marcado para este dia.</p>
           ) : proximoComItens ? (

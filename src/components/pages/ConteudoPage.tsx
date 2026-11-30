@@ -4,6 +4,8 @@ import { useSearchParams, useRouter, usePathname } from "next/navigation";
 import { useAuth } from "../AuthContext";
 import type { AulaComStatus, Page } from "@/types";
 import { CONTEUDOS_SEED, CATEGORIA_CORES } from "@/data/conteudos";
+import { Skeleton } from "@/components/Loading";
+import { IconCircleCheck, IconFileDownload } from "@tabler/icons-react";
 
 interface Props {
   conteudoId: string;
@@ -341,7 +343,7 @@ function PremiumLockScreen({
           width: 320,
           height: 320,
           background:
-            "radial-gradient(circle, rgba(24,95,165,.15) 0%, transparent 70%)",
+            "transparent",
           pointerEvents: "none",
         }}
       />
@@ -353,16 +355,16 @@ function PremiumLockScreen({
           height: 72,
           borderRadius: "50%",
           background:
-            "linear-gradient(135deg, rgba(55,138,221,.25), rgba(24,95,165,.35))",
-          border: "1px solid rgba(55,138,221,.4)",
+            "color-mix(in srgb, var(--accent) 14%, var(--surface))",
+          border: "1px solid color-mix(in srgb, var(--accent) 35%, var(--border))",
           display: "flex",
           alignItems: "center",
           justifyContent: "center",
           marginBottom: "1.25rem",
-          boxShadow: "0 0 32px rgba(55,138,221,.2)",
+          
         }}
       >
-        <LockIcon size={32} color="#B5D4F4" />
+        <LockIcon size={32} color="var(--accent)" />
       </div>
 
       {/* Título da aula selecionada ou nome do curso */}
@@ -370,9 +372,7 @@ function PremiumLockScreen({
         <div
           style={{
             fontSize: ".72rem",
-            color: "rgba(255,255,255,.4)",
-            textTransform: "uppercase",
-            letterSpacing: ".1em",
+            color: "var(--text-dim)",
             marginBottom: ".3rem",
           }}
         >
@@ -383,8 +383,8 @@ function PremiumLockScreen({
         style={{
           fontFamily: "'Syne', sans-serif",
           fontSize: aulaAtiva ? "1.1rem" : "1.35rem",
-          fontWeight: 800,
-          color: "#fff",
+          fontWeight: 600,
+          color: "var(--text)",
           marginBottom: ".35rem",
           letterSpacing: "-0.01em",
           maxWidth: 380,
@@ -400,7 +400,7 @@ function PremiumLockScreen({
         <div
           style={{
             fontSize: ".78rem",
-            color: "rgba(255,255,255,.4)",
+            color: "var(--text-dim)",
             marginBottom: ".75rem",
           }}
         >
@@ -412,7 +412,7 @@ function PremiumLockScreen({
       <div
         style={{
           fontSize: ".88rem",
-          color: "rgba(255,255,255,.55)",
+          color: "var(--text-dim)",
           marginBottom: "1.5rem",
           maxWidth: 360,
           lineHeight: 1.55,
@@ -474,16 +474,14 @@ function PremiumLockScreen({
           }
         }}
         style={{
-          background: "linear-gradient(90deg, #185FA5, #378ADD)",
+          background: "var(--accent)",
           border: "none",
           padding: ".75rem 2rem",
           fontSize: ".95rem",
           fontWeight: 700,
           borderRadius: 10,
           cursor: "pointer",
-          color: "#fff",
-          letterSpacing: ".02em",
-          boxShadow: "0 4px 20px rgba(55,138,221,.35)",
+          color: "var(--accent-text)",
           marginBottom: ".75rem",
         }}
       >
@@ -497,7 +495,7 @@ function PremiumLockScreen({
           style={{
             background: "none",
             border: "none",
-            color: "rgba(255,255,255,.4)",
+            color: "var(--text-dim)",
             fontSize: ".78rem",
             cursor: "pointer",
             padding: 0,
@@ -827,21 +825,7 @@ export default function ConteudoPage({
   // ── Loading ─────────────────────────────────────────────────────────────────
 
   if (loading) {
-    return (
-      <div
-        className="page"
-        style={{
-          display: "flex",
-          alignItems: "center",
-          justifyContent: "center",
-          minHeight: "80vh",
-        }}
-      >
-        <div style={{ color: "var(--text3)", fontSize: ".95rem" }}>
-          Carregando aulas...
-        </div>
-      </div>
-    );
+    return <div className="page"><Skeleton variant="player" label="Carregando aulas" /></div>;
   }
 
   // ── Render ──────────────────────────────────────────────────────────────────
@@ -869,7 +853,7 @@ export default function ConteudoPage({
               padding: ".85rem 1.25rem",
               marginBottom: "1.5rem",
               background:
-                "linear-gradient(90deg, rgba(63,207,142,.1), rgba(63,207,142,.06))",
+                "color-mix(in srgb, var(--green) 8%, var(--surface))",
               border: "1px solid rgba(63,207,142,.35)",
               borderRadius: "var(--radius)",
               flexWrap: "wrap",
@@ -883,7 +867,7 @@ export default function ConteudoPage({
                 flex: 1,
               }}
             >
-              <span style={{ fontSize: "1.1rem" }}>✅</span>
+              <span style={{ color: "var(--green)", display: "inline-flex" }}><IconCircleCheck size={20} stroke={1.5} aria-hidden="true" /></span>
               <span
                 style={{
                   fontSize: ".85rem",
@@ -924,8 +908,8 @@ export default function ConteudoPage({
               padding: ".85rem 1.25rem",
               marginBottom: "1.5rem",
               background:
-                "linear-gradient(90deg, rgba(24,95,165,.12), rgba(55,138,221,.08))",
-              border: "1px solid rgba(55,138,221,.3)",
+                "color-mix(in srgb, var(--accent) 8%, var(--surface))",
+              border: "1px solid color-mix(in srgb, var(--accent) 30%, var(--border))",
               borderRadius: "var(--radius)",
               flexWrap: "wrap",
             }}
@@ -947,7 +931,7 @@ export default function ConteudoPage({
                 }}
               >
                 <strong style={{ color: "var(--text)" }}>
-                  🔒 Este conteúdo é exclusivo para assinantes Premium.
+                  Este conteúdo é exclusivo para assinantes Premium.
                 </strong>{" "}
                 Consulte os planos para conhecer os conteúdos incluídos.
               </span>
@@ -993,7 +977,7 @@ export default function ConteudoPage({
                 style={{
                   padding: "3px 10px",
                   borderRadius: 20,
-                  fontSize: ".7rem",
+                  fontSize: ".75rem",
                   fontWeight: 700,
                   background: "rgba(63,207,142,.15)",
                   color: "#3fcf8e",
@@ -1001,7 +985,7 @@ export default function ConteudoPage({
                   letterSpacing: ".03em",
                 }}
               >
-                🟢 GRATUITO
+                Gratuito
               </span>
             ) : isPremium ? (
               // ✅ Badge verde para usuário premium em conteúdo premium
@@ -1009,7 +993,7 @@ export default function ConteudoPage({
                 style={{
                   padding: "3px 10px",
                   borderRadius: 20,
-                  fontSize: ".7rem",
+                  fontSize: ".75rem",
                   fontWeight: 700,
                   background: "rgba(63,207,142,.15)",
                   color: "#3fcf8e",
@@ -1017,18 +1001,18 @@ export default function ConteudoPage({
                   letterSpacing: ".03em",
                 }}
               >
-                ✅ ACESSO LIVRE
+                Acesso liberado
               </span>
             ) : (
               <span
                 style={{
                   padding: "3px 10px",
                   borderRadius: 20,
-                  fontSize: ".7rem",
+                  fontSize: ".75rem",
                   fontWeight: 700,
-                  background: "rgba(55,138,221,.13)",
-                  color: "#378ADD",
-                  border: "1px solid rgba(55,138,221,.3)",
+                  background: "color-mix(in srgb, var(--accent) 12%, var(--surface))",
+                  color: "var(--accent)",
+                  border: "1px solid color-mix(in srgb, var(--accent) 30%, var(--border))",
                   letterSpacing: ".03em",
                 }}
               >
@@ -1217,8 +1201,8 @@ export default function ConteudoPage({
                       ) : (
                         <span>
                           {aulaAtiva.tipo === "free"
-                            ? "🟢 Gratuita"
-                            : "⭐ Premium"}
+                            ? "Gratuita"
+                            : "Premium"}
                         </span>
                       )}
                       {aulaAtiva.concluida && !isPremiumLocked && (
@@ -1244,7 +1228,7 @@ export default function ConteudoPage({
                           }
                         }}
                       >
-                        🔓 Desbloquear acesso
+                        Desbloquear acesso
                       </button>
                     ) : (
                       <>
@@ -1290,7 +1274,7 @@ export default function ConteudoPage({
                       textDecoration: "none",
                     }}
                   >
-                    📄 Baixar material em PDF
+                    <IconFileDownload size={18} stroke={1.5} aria-hidden="true" /> Baixar material em PDF
                   </a>
                 )}
               </div>

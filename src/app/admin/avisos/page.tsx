@@ -5,6 +5,7 @@ import { AdminPageShell, S } from "@/components/AdminShell";
 import { getAdminToken } from "@/lib/adminToken";
 import { makeAdminApi } from "@/lib/adminApi";
 import { IconBell, IconSend, IconHistory, IconX, IconEye, IconAlertCircle, IconCheck } from "@tabler/icons-react";
+import { Skeleton } from "@/components/Loading";
 
 // ─── Tipos ───────────────────────────────────────────────────────────────────
 interface Notification {
@@ -119,10 +120,8 @@ function PreviewModal({
           <span
             style={{
               display: "inline-block",
-              fontSize: ".65rem",
+              fontSize: ".75rem",
               fontWeight: 700,
-              textTransform: "uppercase",
-              letterSpacing: ".05em",
               color: tipoInfo.color,
               background: tipoInfo.bg,
               padding: "2px 8px",
@@ -140,7 +139,7 @@ function PreviewModal({
           </p>
           {link && (
             <div style={{ marginTop: ".6rem", fontSize: ".75rem", color: "var(--accent)" }}>
-              🔗 {link}
+              {link}
             </div>
           )}
         </div>
@@ -226,7 +225,7 @@ export default function AvisosPage() {
       });
 
       if (res && res._id) {
-        showToast(`Aviso enviado com sucesso para ${(res.totalDestinatarios || 0).toLocaleString("pt-BR")} alunos!`, "ok");
+        showToast(`Aviso enviado com sucesso para ${(res.totalDestinatarios || 0).toLocaleString("pt-BR")} alunos`, "ok");
         setTitulo("");
         setMensagem("");
         setLink("");
@@ -298,7 +297,7 @@ export default function AvisosPage() {
 
           {/* Tipo */}
           <div>
-            <label style={{ display: "block", fontSize: ".75rem", color: "var(--text-dim)", marginBottom: ".4rem", fontWeight: 600, textTransform: "uppercase", letterSpacing: ".04em" }}>
+            <label style={{ display: "block", fontSize: ".75rem", color: "var(--text-dim)", marginBottom: ".4rem", fontWeight: 600, }}>
               Tipo de notificação
             </label>
             <select
@@ -314,7 +313,7 @@ export default function AvisosPage() {
 
           {/* Título */}
           <div>
-            <label style={{ display: "block", fontSize: ".75rem", color: "var(--text-dim)", marginBottom: ".4rem", fontWeight: 600, textTransform: "uppercase", letterSpacing: ".04em" }}>
+            <label style={{ display: "block", fontSize: ".75rem", color: "var(--text-dim)", marginBottom: ".4rem", fontWeight: 600, }}>
               Título <span style={{ color: "var(--red)" }}>*</span>
             </label>
             <input
@@ -325,14 +324,14 @@ export default function AvisosPage() {
               onChange={(e) => setTitulo(e.target.value)}
               style={S.input}
             />
-            <div style={{ fontSize: ".7rem", color: "var(--text-dim)", marginTop: ".3rem", textAlign: "right" }}>
+            <div style={{ fontSize: ".75rem", color: "var(--text-dim)", marginTop: ".3rem", textAlign: "right" }}>
               {titulo.length}/120
             </div>
           </div>
 
           {/* Mensagem */}
           <div>
-            <label style={{ display: "block", fontSize: ".75rem", color: "var(--text-dim)", marginBottom: ".4rem", fontWeight: 600, textTransform: "uppercase", letterSpacing: ".04em" }}>
+            <label style={{ display: "block", fontSize: ".75rem", color: "var(--text-dim)", marginBottom: ".4rem", fontWeight: 600, }}>
               Mensagem <span style={{ color: "var(--red)" }}>*</span>
             </label>
             <textarea
@@ -343,14 +342,14 @@ export default function AvisosPage() {
               onChange={(e) => setMensagem(e.target.value)}
               style={{ ...S.input, resize: "vertical", minHeight: 80 }}
             />
-            <div style={{ fontSize: ".7rem", color: "var(--text-dim)", marginTop: ".3rem", textAlign: "right" }}>
+            <div style={{ fontSize: ".75rem", color: "var(--text-dim)", marginTop: ".3rem", textAlign: "right" }}>
               {mensagem.length}/500
             </div>
           </div>
 
           {/* Link opcional */}
           <div>
-            <label style={{ display: "block", fontSize: ".75rem", color: "var(--text-dim)", marginBottom: ".4rem", fontWeight: 600, textTransform: "uppercase", letterSpacing: ".04em" }}>
+            <label style={{ display: "block", fontSize: ".75rem", color: "var(--text-dim)", marginBottom: ".4rem", fontWeight: 600, }}>
               Link (opcional)
             </label>
             <input
@@ -395,7 +394,7 @@ export default function AvisosPage() {
             <span
               style={{
                 marginLeft: "auto",
-                fontSize: ".7rem", fontWeight: 700, color: "var(--text-dim)",
+                fontSize: ".75rem", fontWeight: 700, color: "var(--text-dim)",
                 background: "color-mix(in srgb, var(--accent) 10%, transparent)", padding: "2px 8px", borderRadius: 6,
               }}
             >
@@ -404,9 +403,7 @@ export default function AvisosPage() {
           </div>
 
           {loadingHistory ? (
-            <div style={{ color: "var(--text-dim)", fontSize: ".85rem", textAlign: "center", padding: "2rem" }}>
-              Carregando...
-            </div>
+            <Skeleton variant="rows" count={3} label="Carregando avisos" />
           ) : history.length === 0 ? (
             <div style={{ color: "var(--text-dim)", fontSize: ".85rem", textAlign: "center", padding: "2rem" }}>
               Nenhum aviso enviado ainda.
@@ -429,18 +426,17 @@ export default function AvisosPage() {
                     <div style={{ display: "flex", alignItems: "center", justifyContent: "space-between", marginBottom: ".4rem", flexWrap: "wrap", gap: ".4rem" }}>
                       <span
                         style={{
-                          fontSize: ".65rem", fontWeight: 700, textTransform: "uppercase",
-                          letterSpacing: ".05em", color: tipoInfo.color, background: tipoInfo.bg,
+                          fontSize: ".75rem", fontWeight: 700, color: tipoInfo.color, background: tipoInfo.bg,
                           padding: "2px 8px", borderRadius: 6,
                         }}
                       >
                         {tipoInfo.label}
                       </span>
                       <div style={{ display: "flex", gap: ".75rem", alignItems: "center" }}>
-                        <span style={{ fontSize: ".68rem", color: "var(--text-dim)" }}>
-                          👥 {(n.totalDestinatarios || 0).toLocaleString("pt-BR")} destinatários
+                        <span style={{ fontSize: ".75rem", color: "var(--text-dim)" }}>
+                          {(n.totalDestinatarios || 0).toLocaleString("pt-BR")} destinatários
                         </span>
-                        <span style={{ fontSize: ".68rem", color: "var(--text-dim)" }}>
+                        <span style={{ fontSize: ".75rem", color: "var(--text-dim)" }}>
                           {fmtDate(n.createdAt)}
                         </span>
                       </div>
@@ -453,11 +449,11 @@ export default function AvisosPage() {
                       {n.mensagem}
                     </p>
                     {n.link && (
-                      <div style={{ marginTop: ".35rem", fontSize: ".7rem", color: "var(--accent)" }}>
-                        🔗 {n.link}
+                      <div style={{ marginTop: ".35rem", fontSize: ".75rem", color: "var(--accent)" }}>
+                        {n.link}
                       </div>
                     )}
-                    <div style={{ marginTop: ".4rem", fontSize: ".68rem", color: "var(--text-dim)" }}>
+                    <div style={{ marginTop: ".4rem", fontSize: ".75rem", color: "var(--text-dim)" }}>
                       por {n.criadoPor} · {n.targetUserId ? "Privada" : "Broadcast global"}
                     </div>
                   </div>

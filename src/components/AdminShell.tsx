@@ -90,11 +90,11 @@ export const S = {
       transition: ".15s",
       background:
         variant === "primary"
-          ? "linear-gradient(135deg,var(--accent),var(--accent-2))"
+          ? "var(--accent)"
           : variant === "danger"
             ? "rgba(247,79,110,.15)"
             : variant === "green"
-              ? "linear-gradient(135deg,#3fcf8e,#2eb87e)"
+              ? "var(--green)"
               : "var(--surface2)",
       color:
         variant === "danger"
@@ -193,7 +193,7 @@ export function AdminSidebar({ activeId, aberto, onFechar }: { activeId: string;
         <div style={{ display: "flex", alignItems: "center", gap: 10, padding: "0 6px" }}>
           <div style={{ width: 28, height: 28, borderRadius: "50%", border: "3px solid var(--accent)", boxSizing: "border-box" }} />
           <div style={{ fontFamily: "'Space Grotesk', sans-serif", fontWeight: 700, fontSize: "1.08rem", color: "var(--text)" }}>{siteConfig.name}</div>
-          <div style={{ marginLeft: "auto", fontFamily: "'IBM Plex Mono', monospace", fontSize: ".56rem", letterSpacing: ".1em", color: "var(--accent-text)", background: "var(--accent)", padding: "2px 6px", borderRadius: 5, fontWeight: 600 }}>ADMIN</div>
+          <div style={{ marginLeft: "auto", fontFamily: "'IBM Plex Mono', monospace", fontSize: ".75rem", letterSpacing: ".1em", color: "var(--accent-text)", background: "var(--accent)", padding: "2px 6px", borderRadius: 5, fontWeight: 600 }}>ADMIN</div>
           <button className="adm-fechar" onClick={onFechar} aria-label="Fechar menu"><IconX size={18} /></button>
         </div>
 
@@ -203,7 +203,7 @@ export function AdminSidebar({ activeId, aberto, onFechar }: { activeId: string;
             if (!itens.length) return null;
             return (
               <div key={g.titulo} style={{ display: "flex", flexDirection: "column", gap: 2 }}>
-                <div style={{ fontFamily: "'IBM Plex Mono', monospace", fontSize: ".58rem", letterSpacing: ".12em", textTransform: "uppercase", color: "var(--text-dim)", padding: "0 10px 6px", opacity: 0.8 }}>{g.titulo}</div>
+                <div style={{ fontFamily: "'IBM Plex Mono', monospace", fontSize: ".75rem", color: "var(--text-dim)", padding: "0 10px 6px", opacity: 0.8 }}>{g.titulo}</div>
                 {itens.map((item) => {
                   const ativo = activeId === item.id;
                   const travado = bloqueado && item.id !== "seguranca";
@@ -231,7 +231,7 @@ export function AdminSidebar({ activeId, aberto, onFechar }: { activeId: string;
           </div>
           <div style={{ minWidth: 0, flex: 1 }}>
             <div style={{ fontSize: ".82rem", fontWeight: 600, color: "var(--text)", whiteSpace: "nowrap", overflow: "hidden", textOverflow: "ellipsis" }}>{sessao?.staff.nome}</div>
-            <div style={{ fontFamily: "'IBM Plex Mono', monospace", fontSize: ".58rem", letterSpacing: ".08em", color: "var(--accent)", textTransform: "uppercase" }}>
+            <div style={{ fontFamily: "'IBM Plex Mono', monospace", fontSize: ".75rem", color: "var(--accent)", }}>
               Cargo · {sessao ? ROTULO_CARGO[sessao.staff.cargo] : ""}
             </div>
           </div>
