@@ -1,6 +1,7 @@
 import type { Metadata } from 'next';
 import './globals.css';
 import './cursinho.css';
+import './loading-states.css';
 import { siteConfig } from '@/config/site';
 import type { CSSProperties } from 'react';
 import 'katex/dist/katex.min.css';

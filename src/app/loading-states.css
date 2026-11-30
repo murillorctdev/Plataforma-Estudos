@@ -1,0 +1,28 @@
+/* Skeleton e spinner: ver src/components/Loading.tsx */
+.sk,.sk-spinner{animation:sk-in .2s ease-out .4s both}
+@keyframes sk-in{from{opacity:0}to{opacity:1}}
+.sk-bar,.sk-block,.sk-square{display:block;border-radius:6px;background:var(--bg3);position:relative;overflow:hidden}
+.sk-bar{height:10px;width:100%}
+.sk-bar::after,.sk-block::after,.sk-square::after{content:"";position:absolute;inset:0;transform:translateX(-100%);background:linear-gradient(90deg,transparent,color-mix(in srgb,var(--surface) 55%,transparent),transparent);animation:sk-sweep 1.6s ease-in-out infinite}
+@keyframes sk-sweep{to{transform:translateX(100%)}}
+.sk-block{height:120px;border-radius:10px}
+.sk-block.video{aspect-ratio:16/9;height:auto}
+.sk-block.chart{height:220px}
+.sk-square{width:36px;height:36px;flex:none;border-radius:8px}
+.sk-square.sm{width:28px;height:28px}
+.sk-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:16px}
+.sk-card,.sk-panel{display:flex;flex-direction:column;gap:12px;padding:18px;border:1px solid var(--border);border-radius:12px;background:var(--surface)}
+.sk-stack{display:flex;flex-direction:column;gap:10px}
+.sk-row,.sk-option{display:flex;align-items:center;gap:14px;padding:14px 16px;border:1px solid var(--border);border-radius:10px;background:var(--surface)}
+.sk-row-text{flex:1;display:flex;flex-direction:column;gap:8px}
+.sk-panel .sk-stack{margin-top:10px}
+.sk-player{display:grid;grid-template-columns:minmax(0,2fr) minmax(260px,1fr);gap:24px}
+.sk-player>div:first-child{display:flex;flex-direction:column;gap:14px}
+.sk-tiles{display:grid;grid-template-columns:repeat(auto-fill,minmax(180px,1fr));gap:14px;margin-bottom:14px}
+.sk-spinner{display:flex;align-items:center;gap:10px;color:var(--text-dim);font-size:.9rem}
+.sk-spinner.block{justify-content:center;padding:2.5rem 1rem}
+.sk-ring{width:18px;height:18px;flex:none;border-radius:50%;border:2px solid var(--border);border-top-color:var(--accent);animation:sk-spin .8s linear infinite}
+@keyframes sk-spin{to{transform:rotate(360deg)}}
+.page>.sk{padding-block:2rem}
+@media(max-width:800px){.sk-player{grid-template-columns:1fr}}
+@media(prefers-reduced-motion:reduce){.sk,.sk-spinner{animation:none}.sk-bar::after,.sk-block::after,.sk-square::after{animation:none;display:none}.sk-ring{animation-duration:2.4s}}
