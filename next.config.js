@@ -1,4 +1,7 @@
 /** @type {import('next').NextConfig} */
+// Em desenvolvimento o servidor só responde HTTP; forçar HTTPS quebra o acesso pelo IP da rede (celular).
+const isProd = process.env.NODE_ENV === "production";
+
 const ContentSecurityPolicy = `
   default-src 'self';
   script-src 'self' 'unsafe-inline' 'unsafe-eval' https://accounts.google.com https://apis.google.com;
@@ -12,10 +15,13 @@ const ContentSecurityPolicy = `
   base-uri 'self';
   form-action 'self';
   frame-ancestors 'none';
-  upgrade-insecure-requests;
+  ${isProd ? "upgrade-insecure-requests;" : ""}
 `.replace(/\s{2,}/g, ' ').trim();
 
 const nextConfig = {
+  // Permite abrir o servidor de desenvolvimento pelo IP da rede local (ex.: celular no mesmo Wi-Fi).
+  // Defina DEV_ORIGINS no .env.local (ex.: DEV_ORIGINS=192.168.0.10), separando vários por vírgula.
+  allowedDevOrigins: (process.env.DEV_ORIGINS || "").split(",").map((s) => s.trim()).filter(Boolean),
   async headers() {
     return [
       {
