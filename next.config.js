@@ -19,6 +19,9 @@ const ContentSecurityPolicy = `
 `.replace(/\s{2,}/g, ' ').trim();
 
 const nextConfig = {
+  // Produção: sem source maps no navegador e sem cabeçalho "X-Powered-By".
+  productionBrowserSourceMaps: false,
+  poweredByHeader: false,
   // Permite abrir o servidor de desenvolvimento pelo IP da rede local (ex.: celular no mesmo Wi-Fi).
   // Defina DEV_ORIGINS no .env.local (ex.: DEV_ORIGINS=192.168.0.10), separando vários por vírgula.
   allowedDevOrigins: (process.env.DEV_ORIGINS || "").split(",").map((s) => s.trim()).filter(Boolean),

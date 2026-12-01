@@ -10,6 +10,8 @@ import { AuthProvider } from '@/components/AuthContext';
 import { UIProvider } from '@/contexts/UIContext';
 
 export const metadata: Metadata = {
+  // Marca de autoria discreta (prova de cópia).
+  other: { 'lmr': 'lmr-pe-4c81d2' },
   title: `${siteConfig.name} | Todas as disciplinas, um novo caminho`,
   description: siteConfig.description,
   metadataBase: new URL(process.env.NEXT_PUBLIC_URL || 'http://localhost:3001'),
@@ -51,7 +53,7 @@ const themeInitScript = `
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
-    <html lang="pt-BR" suppressHydrationWarning data-scroll-behavior="smooth" style={{
+    <html lang="pt-BR" data-lmr="lmr-pe-4c81d2" suppressHydrationWarning data-scroll-behavior="smooth" style={{
       '--brand-primary': siteConfig.colors.primary,
       '--brand-hover': siteConfig.colors.primaryHover,
       '--brand-on-primary': siteConfig.colors.onPrimary,
