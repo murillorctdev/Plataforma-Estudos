@@ -1,0 +1,56 @@
+{
+  "matematica": {
+    "url": "https://www.youtube.com/watch?v=wLlQdu-q6dc",
+    "titulo": "AS PRINCIPAIS FÓRMULAS DE MATEMÁTICA DO ENEM EM 15 MINUTOS | GUIA RÁPIDO [PARTE 1]",
+    "canal": "Escola xequemat enem",
+    "duracao": "15:07"
+  },
+  "portugues": {
+    "url": "https://www.youtube.com/watch?v=XsN0e_xPyNI",
+    "titulo": "Compreensão e Interpretação de Texto – Revisão ENEM [Prof. Noslen]",
+    "canal": "Professor Noslen",
+    "duracao": "33:17"
+  },
+  "redacao": {
+    "url": "https://www.youtube.com/watch?v=MeKHJVPNV30",
+    "titulo": "Como elaborar CADA PARTE da sua redação do ENEM #NoENEMComNoslen | Professor Noslen",
+    "canal": "Professor Noslen",
+    "duracao": "9:43"
+  },
+  "historia": {
+    "url": "https://www.youtube.com/watch?v=QQtYVp--QXo",
+    "titulo": "As HISTÓRIA do BRASIL em 4 minutos",
+    "canal": "Toda Matéria",
+    "duracao": "4:20"
+  },
+  "geografia": {
+    "url": "https://www.youtube.com/watch?v=Z_Pb2hWneog",
+    "titulo": "5 TÓPICOS MAIS IMPORTANTES DE GEOGRAFIA PARA O ENEM | Prof. Leandro Almeida",
+    "canal": "Proenem - Enem 2027",
+    "duracao": "16:06"
+  },
+  "biologia": {
+    "url": "https://www.youtube.com/watch?v=6H_8eFmx-g0",
+    "titulo": "TODA A BIOLOGIA Explicada em 20 minutos.",
+    "canal": "Ciência Mapeada",
+    "duracao": "20:28"
+  },
+  "fisica": {
+    "url": "https://www.youtube.com/watch?v=wlTa_yTElGM",
+    "titulo": "VELOCIDADE MÉDIA - FÍSICA BÁSICA (FÍSICA do ZERO)  - Teoria e Exercícios   AULA 01",
+    "canal": "Professor Boaro",
+    "duracao": "10:46"
+  },
+  "quimica": {
+    "url": "https://www.youtube.com/watch?v=P_BgRse78q8",
+    "titulo": "Como aprender QUÍMICA do ZERO - Guia completo",
+    "canal": "Toda Matéria",
+    "duracao": "10:06"
+  },
+  "outras-materias": {
+    "url": "https://www.youtube.com/watch?v=LQPSZRKq6cg",
+    "titulo": "Filosofia e Sociologia no ENEM: o que mais cai",
+    "canal": "Descomplica",
+    "duracao": "8:29"
+  }
+}

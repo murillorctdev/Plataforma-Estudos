@@ -13,7 +13,9 @@
     "verify:exercicios": "npx tsx scripts/verificar-exercicios.ts",
     "migrate:module-access": "npx tsx scripts/migrate-module-access.ts",
     "seed:curriculo": "npx tsx scripts/seed-curriculo.ts",
-    "sync:duracoes": "npx tsx scripts/sync-duracoes-youtube.ts"
+    "sync:duracoes": "npx tsx scripts/sync-duracoes-youtube.ts",
+    "demo:videos": "npx tsx scripts/buscar-videos-demo.ts",
+    "seed:demo": "npx tsx scripts/seed-modulos-demo.ts"
   },
   "dependencies": {
     "@react-email/render": "^2.1.0",

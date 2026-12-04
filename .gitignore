@@ -41,6 +41,8 @@ scratch/
 /scripts/*
 !/scripts/verificar-exercicios.ts
 !/scripts/seed-curriculo.ts
+!/scripts/buscar-videos-demo.ts
+!/scripts/seed-modulos-demo.ts
 !/scripts/migrate-module-access.ts
 !/scripts/sync-duracoes-youtube.ts
 !/scripts/check-database.cjs
