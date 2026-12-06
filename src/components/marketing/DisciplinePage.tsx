@@ -28,7 +28,7 @@ export default function DisciplinePage({ discipline: d }: { discipline: Discipli
       {status === 'error' && !siteConfig.demo && <div className="sc-empty" role="alert"><p>Não foi possível carregar os cursos agora.</p><button className="btn btn-secondary" onClick={() => setAttempt(a => a + 1)}>Tentar novamente</button></div>}
       {status === 'ready' && courses.length > 0 && <div className="sc-subject-grid">{courses.map(c => <Link className="sc-subject" key={c._id} href={`/cursos/${getModuleSlugByConteudoId(c.nome) || d.slug}/${c._id}`}><span className="sc-eyebrow">{c.totalAulas || 0} AULAS</span><h3>{c.nome}</h3><p>{c.descricao || 'Veja as aulas e os materiais deste curso.'}</p><span className="sc-subject-link">Acessar curso ↗</span></Link>)}</div>}
       {status === 'ready' && courses.length === 0 && <p className="sc-empty">As aulas desta disciplina ainda não foram publicadas. {siteConfig.demo ? 'Abaixo você pode explorar uma amostra da organização do conteúdo.' : 'Volte em breve para conferir as novidades.'}</p>}
-      {siteConfig.demo && <ModulosDemo slug={d.slug} nome={d.name} />}
+      {siteConfig.demo && !(status === 'ready' && courses.length > 0) && <ModulosDemo slug={d.slug} nome={d.name} />}
     </section><div className="sc-bottom-link"><Link href="/cursos">← Explorar outras disciplinas</Link><Link href="/dashboard">Ir para a área do aluno ↗</Link></div>
   </div>;
 }

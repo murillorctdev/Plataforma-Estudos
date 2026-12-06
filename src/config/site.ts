@@ -14,7 +14,7 @@ export const siteConfig = {
   tagline: 'Seu próximo capítulo começa aqui.',
   description: 'Um cursinho multidisciplinar para organizar suas aulas, praticar e acompanhar sua preparação para o ENEM, vestibulares e outras provas.',
   logo: '', // Caminho em /public, por exemplo /images/logo.svg. Vazio = símbolo de livro.
-  demo: true, // Identifica amostras e desativa cobranças na demonstração comercial.
+  demo: false, // Identifica amostras e desativa cobranças na demonstração comercial.
   defaultTheme: 'light' as 'light' | 'dark',
   colors: { primary: '#24675B', primaryHover: '#194F45', onPrimary: '#FFFFFF', darkPrimary: '#8CD5BD', darkOnPrimary: '#132D26', background: '#F8F9F6', ink: '#243831' },
   contacts: { email: '', whatsapp: '', instagram: '', youtube: '' },
