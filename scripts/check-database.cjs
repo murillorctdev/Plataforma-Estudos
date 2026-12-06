@@ -10,8 +10,8 @@ async function main() {
   try {
     const rows = await sql`select tablename from pg_tables where schemaname = 'app_private'`;
     const missing = Object.values(schema).map(s=>s.table).filter(t=>!rows.some(r=>r.tablename===t));
-    if (missing.length) throw new Error('Aplique a migration no SQL Editor do Supabase. Tabelas ausentes: ' + missing.join(', '));
-    console.log('Conexão Supabase OK; todas as 18 tabelas estão disponíveis.');
+    if (missing.length) throw new Error('Aplique a migration (supabase/migrations) no banco. Tabelas ausentes: ' + missing.join(', '));
+    console.log('Conexão com o banco OK; todas as 18 tabelas estão disponíveis.');
   } finally { await sql.end(); }
 }
 main().catch(error => {

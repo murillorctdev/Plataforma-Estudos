@@ -17,6 +17,8 @@ async function main() {
   const { MODULOS_DEMO } = await import("../src/data/modulosDemo");
   const arq = path.join(process.cwd(), "src/data/modulosDemo.videos.json");
   const videos: Record<string, { url: string; duracao: string }> = existsSync(arq) ? JSON.parse(readFileSync(arq, "utf8")) : {};
+  const arqPadrao = path.join(process.cwd(), "src/data/modulosDemo.padrao.json");
+  const padrao: Record<string, { url: string; duracao: string }> = existsSync(arqPadrao) ? JSON.parse(readFileSync(arqPadrao, "utf8")) : {};
   await connectDB();
 
   let modulos = 0, aulas = 0, semVideo = 0;
@@ -24,20 +26,27 @@ async function main() {
     for (const [idx, mod] of d.modulos.entries()) {
       const categoria = mod.categoria || d.categoria;
       const gratuito = idx < 2;
+      const dadosModulo = {
+        tipoAcesso: gratuito ? "free" : "premium",
+        descricao: mod.descricao,
+        icone: d.icone,
+        ordem: idx + 1,
+        totalAulas: 2,
+        aulasGratuitas: gratuito ? 2 : 1,
+      };
       let conteudo = await ConteudoModel.findOne({ categoria, nome: mod.nome });
-      if (!conteudo) conteudo = new (ConteudoModel as any)({ categoria, nome: mod.nome });
-      conteudo.tipoAcesso = gratuito ? "free" : "premium";
-      conteudo.descricao = mod.descricao;
-      conteudo.icone = d.icone;
-      conteudo.ordem = idx + 1;
-      conteudo.totalAulas = 2;
-      conteudo.aulasGratuitas = gratuito ? 2 : 1;
-      await conteudo.save();
+      if (conteudo) {
+        Object.assign(conteudo, dadosModulo);
+        await conteudo.save();
+      } else {
+        conteudo = await ConteudoModel.create({ categoria, nome: mod.nome, ...dadosModulo });
+      }
       modulos++;
 
       for (const [i, aula] of mod.aulas.entries()) {
         const ordem = i + 1;
-        const v = videos[`${categoria}|${mod.nome}|${ordem}`];
+        // Sem vídeo do tema, usa o vídeo geral da matéria.
+        const v = videos[`${categoria}|${mod.nome}|${ordem}`] || padrao[d.slug];
         if (!v) semVideo++;
         const campos = {
           titulo: aula.titulo,

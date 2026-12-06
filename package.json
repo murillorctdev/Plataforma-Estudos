@@ -18,6 +18,8 @@
     "seed:demo": "npx tsx scripts/seed-modulos-demo.ts"
   },
   "dependencies": {
+    "@neon/config": "^1.14.17",
+    "@neon/env": "^2.1.20",
     "@react-email/render": "^2.1.0",
     "@sentry/nextjs": "^11.4.0",
     "@tabler/icons-react": "^3.44.0",
