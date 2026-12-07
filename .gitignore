@@ -48,3 +48,8 @@ scratch/
 # ferramentas de IA (podem conter contexto sensivel)
 /.claude/
 /Claude outputs/
+
+# segredos
+.env
+.dev.vars*
+.neon
