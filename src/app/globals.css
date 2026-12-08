@@ -1,6 +1,184 @@
-/* ── TRANSIÇÕES SUAVES DE TEMA ──────────────────────────── */
+/* ══════════════════════════════════════════════════════════
+   IDENTIDADE SEU CURSINHO — FUNDAÇÃO
+   Fontes: next/font em src/app/layout.tsx (--font-display, --font-body, --font-mono).
+   Temas: <html data-theme="caderno | lousa | madrugada | foco">, aplicado por
+   src/lib/theme.ts (script inline) e src/components/ThemeContext.tsx.
+   ══════════════════════════════════════════════════════════ */
+
+/* ── Base comum a todos os temas ─────────────────────────── */
+:root {
+    /* Cores por área do conhecimento */
+    --area-linguagens: #C2396B;
+    --area-humanas: #A14E22;
+    --area-natureza: #0FA3A8;
+    --area-matematica: #3A43D6;
+    --area-redacao: #8B2FAE;
+
+    /* Forma */
+    --radius-card: 14px;
+    --radius-input: 10px;
+    --radius-pill: 999px;
+    --border-width: 1.5px;
+    --border-line: var(--border-width) solid var(--line);
+    --shadow-hover: 0 2px 0 var(--line);
+
+    /* Movimento */
+    --dur-fast: 150ms;
+    --dur: 220ms;
+    --ease: ease-out;
+
+    /* Marca-texto: opacidade ajustada por tema */
+    --marker-fill: var(--marker);
+    --marker-ink: #0B0F2B; /* texto sobre o marca-texto, sempre escuro */
+
+    /* Pauta de caderno */
+    --pauta-gap: 1.75rem;
+    --pauta-line: color-mix(in srgb, var(--ink) 4%, transparent);
+
+    --nav-h: 80px;
+}
+
+/* ── caderno (padrão, claro) ─────────────────────────────── */
+:root,
+html[data-theme="caderno"] {
+    color-scheme: light;
+    --paper: #F7F4EC;
+    --sheet: #FFFFFF;
+    --ink: #0B0F2B;
+    --ink-soft: #4B5068;
+    --line: #E4DFD2;
+    --pen: #1746A2;
+    --pen-strong: #0D2C8E;
+    --on-pen: #FFFFFF;
+    --marker: #C7F45B;
+    --coral: #E25454;
+    --mint: #2E7D5B;
+    --amber: #F57C00;
+    /* Versões para texto pequeno (AA 4.5:1 sobre --paper/--sheet) */
+    --coral-text: #B93636;
+    --amber-text: #A65400;
+}
+
+/* ── lousa (escuro esverdeado) ───────────────────────────── */
+html[data-theme="lousa"] {
+    color-scheme: dark;
+    --paper: #0E1A17;
+    --sheet: #15241F;
+    --ink: #EAF2EE;
+    --ink-soft: #9DB3AA;
+    --line: #24372F;
+    --pen: #5EBE97;
+    --pen-strong: #82D9B4;
+    --on-pen: #0E1A17;
+    --marker: #C7F45B;
+    --marker-ink: #0E1A17;
+    --coral: #F08A80;
+    --mint: #6FD3A4;
+    --amber: #FFB25C;
+    --coral-text: var(--coral);
+    --amber-text: var(--amber);
+}
+
+/* ── madrugada (escuro neutro) ───────────────────────────── */
+html[data-theme="madrugada"] {
+    color-scheme: dark;
+    --paper: #0F1115;
+    --sheet: #1A1D23;
+    --ink: #E8EAF0;
+    --ink-soft: #9CA3AF;
+    --line: #2A2F36;
+    --pen: #7DB2FF;
+    --pen-strong: #A6CAFF;
+    --on-pen: #0F1115;
+    --marker: #D6F7A0;
+    --marker-fill: color-mix(in srgb, var(--marker) 75%, transparent); /* opacidade menor */
+    --marker-ink: #0F1115;
+    --coral: #F28B82;
+    --mint: #7FD1A8;
+    --amber: #FFB868;
+    --coral-text: var(--coral);
+    --amber-text: var(--amber);
+}
+
+/* ── foco (alto contraste) ───────────────────────────────── */
+html[data-theme="foco"] {
+    color-scheme: light;
+    font-size: 112%;
+    --paper: #FFFFFF;
+    --sheet: #FFFFFF;
+    --ink: #000000;
+    --ink-soft: #000000;
+    --line: #000000;
+    --pen: #0D2C8E;
+    --pen-strong: #000000;
+    --on-pen: #FFFFFF;
+    --marker: #C7F45B;
+    --marker-ink: #000000;
+    --coral: #A11B1B;
+    --mint: #0B5A3A;
+    --amber: #8A3F00;
+    --coral-text: var(--coral);
+    --amber-text: var(--amber);
+    --pauta-line: color-mix(in srgb, var(--ink) 10%, transparent);
+    --dur-fast: 0ms;
+    --dur: 0ms;
+}
+html[data-theme="foco"] a {
+    text-decoration: underline !important;
+    text-underline-offset: 0.18em;
+}
+html[data-theme="foco"] *,
+html[data-theme="foco"] *::before,
+html[data-theme="foco"] *::after {
+    transition: none !important;
+    animation: none !important;
+}
+
+/* ── Apelidos antigos ─────────────────────────────────────
+   legado, remover na etapa final: as telas ainda usam estes nomes.
+   Declarados junto do tema para resolver no próprio <html>. */
+:root,
+html[data-theme] {
+    --bg: var(--paper);                 /* legado, remover na etapa final */
+    --bg2: color-mix(in srgb, var(--ink) 4%, var(--paper));  /* legado, remover na etapa final */
+    --bg3: color-mix(in srgb, var(--ink) 8%, var(--paper));  /* legado, remover na etapa final */
+    --surface: var(--sheet);            /* legado, remover na etapa final */
+    --surface2: color-mix(in srgb, var(--ink) 4%, var(--sheet)); /* legado, remover na etapa final */
+    --card: var(--sheet);               /* legado, remover na etapa final */
+    --card-border: var(--line);         /* legado, remover na etapa final */
+    --border: var(--line);              /* legado, remover na etapa final */
+    --border2: var(--line);             /* legado, remover na etapa final */
+    --text: var(--ink);                 /* legado, remover na etapa final */
+    --text-dim: var(--ink-soft);        /* legado, remover na etapa final */
+    --text2: var(--ink-soft);           /* legado, remover na etapa final */
+    --text3: var(--ink-soft);           /* legado, remover na etapa final */
+    --muted: var(--bg2);                /* legado, remover na etapa final */
+    --muted-foreground: var(--ink-soft); /* legado, remover na etapa final */
+    --accent: var(--pen);               /* legado, remover na etapa final */
+    --accent-2: var(--pen-strong);      /* legado, remover na etapa final */
+    --accent-text: var(--on-pen);       /* legado, remover na etapa final */
+    --primary: var(--pen);              /* legado, remover na etapa final */
+    --primary-foreground: var(--on-pen); /* legado, remover na etapa final */
+    --gold: var(--pen);                 /* legado, remover na etapa final */
+    --green: var(--mint);               /* legado, remover na etapa final */
+    --red: var(--coral);                /* legado, remover na etapa final */
+    --fraco: var(--coral);              /* legado, remover na etapa final */
+    --blue: var(--area-matematica);     /* legado, remover na etapa final */
+    --radius: var(--radius-input);      /* legado, remover na etapa final */
+    --progress-track: var(--line);      /* legado, remover na etapa final */
+    --grid-line: transparent;           /* legado, remover na etapa final */
+    --glow: transparent;                /* legado, remover na etapa final */
+    --sidebar-bg: var(--sheet);         /* legado, remover na etapa final */
+    --sidebar-item: var(--ink-soft);    /* legado, remover na etapa final */
+    --sidebar-item-hover: color-mix(in srgb, var(--ink) 5%, transparent); /* legado, remover na etapa final */
+    --sidebar-item-active-bg: color-mix(in srgb, var(--pen) 12%, transparent); /* legado, remover na etapa final */
+    --sidebar-item-active-text: var(--pen); /* legado, remover na etapa final */
+    --marca-texto: color-mix(in srgb, var(--marker) 45%, transparent); /* legado, remover na etapa final */
+}
+
+/* ── Movimento ────────────────────────────────────────────── */
 html {
-    color-scheme: light dark;
+    scroll-behavior: smooth;
 }
 
 body,
@@ -19,108 +197,60 @@ footer,
 .card,
 .modal-content,
 button {
-    transition: background-color 0.25s ease, color 0.25s ease, border-color 0.25s ease, fill 0.25s ease, stroke 0.25s ease;
+    transition: background-color var(--dur) var(--ease), color var(--dur) var(--ease), border-color var(--dur) var(--ease), fill var(--dur) var(--ease), stroke var(--dur) var(--ease);
 }
 
-/* ── TEMA CLARO: INSTRUMENTO DE PRECISÃO ────────────────── */
-:root,
-html[data-theme="light"] {
-    --bg: #FAFAF7;
-    --surface: #FFFFFF;
-    --border: #E4E3DC;
-    --text: #14151A;
-    --text-dim: #6B6D78;
-    --accent: #A8791A;
-    --accent-2: #C9962B;   /* tom mais claro do acento, para hover/gradiente sutil */
-    --accent-text: #14151A; /* texto em cima do acento nos botões primários */
-    --grid-line: rgba(20, 21, 26, 0.05);
-    --glow: rgba(168, 121, 26, 0.10);
-
-    /* Aliases e compatibilidade */
-    --bg2: #F5F4EF;
-    --bg3: #ECEBE4;
-    --surface2: #F5F4EF;
-    --text2: var(--text-dim);
-    --text3: var(--text-dim);
-    --border2: var(--border);
-    --radius: 10px;
-    --nav-h: 80px;
-    --progress-track: var(--border);
-
-    /* Sidebar */
-    --sidebar-bg: var(--surface);
-    --sidebar-item: var(--text-dim);
-    --sidebar-item-hover: rgba(20, 21, 26, 0.04);
-    --sidebar-item-active-bg: rgba(168, 121, 26, 0.08);
-    --sidebar-item-active-text: var(--accent);
-
-    /* Semânticos de apoio */
-    --green: #1db87a;
-    --gold: var(--accent);
-    --red: #d43055;
-    /* Vermelho de "desempenho fraco" (Mapa de Desempenho) — deliberadamente
-       diferente de --red (erro/perigo): mais suave, para um tópico com
-       acerto baixo não parecer um estado de erro do sistema. */
-    --fraco: #e04b4b;
-    /* Azul de "prática/quiz" — deliberadamente distinto do accent amarelo,
-       para diferenciar conteúdo (aula) de prática (quiz de checagem). */
-    --blue: #2569bf;
-    --card: var(--surface);
-    --card-border: var(--border);
-    --muted: var(--bg2);
-    --muted-foreground: var(--text-dim);
-    --primary: var(--accent);
-    --primary-foreground: var(--accent-text);
+@media (prefers-reduced-motion: reduce) {
+    html {
+        scroll-behavior: auto;
+    }
+    *,
+    *::before,
+    *::after {
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: 0.01ms !important;
+        transition-delay: 0s !important;
+    }
 }
 
-/* ── TEMA ESCURO: INSTRUMENTO DE PRECISÃO ───────────────── */
-html.dark,
-html[data-theme="dark"] {
-    --bg: #10121A;
-    --surface: #171A24;
-    --border: #262A38;
-    --text: #F5F5F2;
-    --text-dim: #9497A6;
-    --accent: #C9A227;
-    --accent-2: #E0B93E;
-    --accent-text: #10121A;
-    --grid-line: rgba(245, 245, 242, 0.045);
-    --glow: rgba(201, 162, 39, 0.14);
+/* ── Utilitários da identidade ────────────────────────────── */
 
-    /* Aliases e compatibilidade */
-    --bg2: #141722;
-    --bg3: #1B1F2D;
-    --surface2: #141722;
-    --text2: var(--text-dim);
-    --text3: var(--text-dim);
-    --border2: var(--border);
-    --radius: 10px;
-    --progress-track: var(--border);
+/* Marca-texto inclinado atrás da palavra */
+.marca-texto {
+    position: relative;
+    isolation: isolate;
+    color: var(--marker-ink);
+    padding-inline: 0.12em;
+    -webkit-box-decoration-break: clone;
+    box-decoration-break: clone;
+}
+.marca-texto::before {
+    content: "";
+    position: absolute;
+    inset: 0.08em -0.06em 0.02em;
+    z-index: -1;
+    background: var(--marker-fill);
+    border-radius: 0.2em;
+    transform: rotate(-1.5deg) skewX(-8deg);
+}
 
-    /* Sidebar */
-    --sidebar-bg: var(--surface);
-    --sidebar-item: var(--text-dim);
-    --sidebar-item-hover: rgba(245, 245, 242, 0.05);
-    --sidebar-item-active-bg: rgba(201, 162, 39, 0.12);
-    --sidebar-item-active-text: var(--accent);
+/* Linhas de caderno ao fundo */
+.pauta {
+    background-image: repeating-linear-gradient(
+        to bottom,
+        transparent 0,
+        transparent calc(var(--pauta-gap) - 1px),
+        var(--pauta-line) calc(var(--pauta-gap) - 1px),
+        var(--pauta-line) var(--pauta-gap)
+    );
+}
 
-    /* Semânticos de apoio */
-    --green: #3fcf8e;
-    --gold: var(--accent);
-    --red: #f74f6e;
-    /* Vermelho de "desempenho fraco" (Mapa de Desempenho) — deliberadamente
-       diferente de --red (erro/perigo): mais suave, para um tópico com
-       acerto baixo não parecer um estado de erro do sistema. */
-    --fraco: #f87171;
-    /* Azul de "prática/quiz" — deliberadamente distinto do accent amarelo,
-       para diferenciar conteúdo (aula) de prática (quiz de checagem). */
-    --blue: #38bdf8;
-    --card: var(--surface);
-    --card-border: var(--border);
-    --muted: var(--bg2);
-    --muted-foreground: var(--text-dim);
-    --primary: var(--accent);
-    --primary-foreground: var(--accent-text);
+/* Números: mono e alinhados */
+.num {
+    font-family: var(--font-mono);
+    font-variant-numeric: tabular-nums;
+    font-feature-settings: "tnum" 1;
 }
 
 /* ── GRADE CARTESIANA SUTIL: INSTRUMENTO DE PRECISÃO ─────── */
@@ -224,9 +354,6 @@ h1 em {
     margin: 0;
     padding: 0;
     box-sizing: border-box;
-}
-html {
-    scroll-behavior: smooth;
 }
 
 body {
@@ -2446,8 +2573,8 @@ footer {
 
 .welcome-left {
     flex: 1;
-    background: var(--brand-ink, #243831);
-    color: #fff;
+    background: var(--ink);
+    color: var(--paper);
     display: flex;
     flex-direction: column;
     justify-content: space-between;
@@ -2481,8 +2608,8 @@ footer {
 
 .auth-modal-left {
     flex: 1;
-    background: var(--brand-ink, #243831);
-    color: #fff;
+    background: var(--ink);
+    color: var(--paper);
     display: flex;
     flex-direction: column;
     justify-content: space-between;

@@ -1,16 +1,3 @@
-/* O novo tema escuro é avaliado primeiro no Início; o tema claro mantém seus tokens. */
-html[data-theme="dark"] .home-canvas {
-  --bg:#171717; --surface:#202020; --surface2:#272727; --bg2:#242424; --bg3:#2c2c2b;
-  --border:#373736; --border2:var(--border); --text:#f1f0eb; --text-dim:#b0afa7;
-  --text2:var(--text-dim); --text3:var(--text-dim);
-  --accent:#c3a66c; --accent-2:#cbb382; --accent-text:#1b1915;
-  --grid-line:rgba(220,217,205,.025); --glow:rgba(195,166,108,.035);
-  --green:#8cc5a8; --blue:#91b3ce; --red:#e29191;
-  --sidebar-bg:var(--surface); --sidebar-item:var(--text-dim); --sidebar-item-active-text:var(--accent);
-  --sidebar-item-active-bg:rgba(195,166,108,.09); --sidebar-item-hover:rgba(230,230,220,.04);
-  --card:var(--surface); --card-border:var(--border); --muted:var(--bg2); --muted-foreground:var(--text-dim);
-  --primary:var(--accent); --primary-foreground:var(--accent-text); --gold:var(--accent);
-}
 .ha{max-width:1260px;margin:0 auto;padding:36px clamp(16px,4vw,56px) 60px;color:var(--text)}
 .ha h1,.ha h2,.ha h3{font-family:var(--font-display);letter-spacing:-.035em;margin:0;line-height:1.25}
 .ha h1{font-size:clamp(1.65rem,3vw,2.15rem);margin:6px 0 9px;font-weight:700}
@@ -45,7 +32,7 @@ html[data-theme="dark"] .home-canvas {
 .ha .ha-banner{position:relative;isolation:isolate;overflow:hidden;display:flex;align-items:center;justify-content:space-between;gap:24px;min-height:180px;margin:32px 0 0;padding:28px 32px;background:var(--bg3);border:1px solid var(--border);border-radius:16px}
 .ha-banner-symbol{position:absolute;right:-30px;top:50%;transform:translateY(-50%);z-index:-1;pointer-events:none;opacity:.85}
 .ha-banner-copy{max-width:min(65%,46ch)}.ha-banner-copy h2{font-size:clamp(1.5rem,2.8vw,2rem);text-wrap:balance}.ha-banner-copy p{font-size:.95rem;margin-top:9px}.ha-banner>.ha-primary{flex-shrink:0}
-html[data-theme="dark"] .ha-banner-symbol{opacity:.22}
+html.dark .ha-banner-symbol{opacity:.22}
 @media(max-width:600px){.ha .ha-banner{padding:24px;flex-direction:column;align-items:flex-start;gap:20px}.ha-banner-copy{max-width:100%}.ha-banner-symbol{width:190px;height:190px;right:-45px;top:auto;bottom:-40px;transform:none;opacity:.15}.ha-banner>.ha-primary{min-width:150px}.ha .ha-section{margin-top:24px}}
 @media(max-width:900px){.ha-lead-grid{grid-template-columns:1.4fr 1fr}.ha-card{padding:20px}.ha-practice{grid-template-columns:1fr}.ha-practice small{font-size:.82rem}.ha-plan-choice{width:100%}.ha-agenda{padding:0 20px}}
 @media(max-width:700px){.ha{padding-top:24px}.ha-lead-grid{grid-template-columns:1fr}.ha-welcome{align-items:flex-start}.ha-summary{gap:18px}.ha-courses{grid-template-columns:1fr}.ha-heading{align-items:flex-start;flex-wrap:wrap;gap:10px}.ha-course .ha-link{align-self:flex-start}.ha-course h3{font-size:1.1rem}.ha-lesson h2{max-width:none}.ha-task{gap:10px}.ha-task-duration{display:none}}

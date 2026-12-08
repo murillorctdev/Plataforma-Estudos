@@ -11,8 +11,7 @@
   --pl-i: #2E9E4F;
   --pl-soft: color-mix(in srgb, var(--accent) 10%, transparent);
 }
-html.dark,
-html[data-theme="dark"] {
+html.dark {
   --pl-a: #D4AA3A;
   --pl-b: #6F93E8;
   --pl-c: #3CC08E;

@@ -3,7 +3,6 @@ import './globals.css';
 import './cursinho.css';
 import './loading-states.css';
 import { siteConfig } from '@/config/site';
-import type { CSSProperties } from 'react';
 import 'katex/dist/katex.min.css';
 import { ThemeProvider } from '@/components/ThemeContext';
 import { AuthProvider } from '@/components/AuthContext';
@@ -74,15 +73,7 @@ const themeInitScript = `
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
-    <html lang="pt-BR" data-lmr="lmr-pe-4c81d2" suppressHydrationWarning data-scroll-behavior="smooth" className={`${fontDisplay.variable} ${fontBody.variable} ${fontMono.variable}`} style={{
-      '--brand-primary': siteConfig.colors.primary,
-      '--brand-hover': siteConfig.colors.primaryHover,
-      '--brand-on-primary': siteConfig.colors.onPrimary,
-      '--brand-dark-primary': siteConfig.colors.darkPrimary,
-      '--brand-dark-on-primary': siteConfig.colors.darkOnPrimary,
-      '--brand-bg': siteConfig.colors.background,
-      '--brand-ink': siteConfig.colors.ink,
-    } as CSSProperties}>
+    <html lang="pt-BR" data-lmr="lmr-pe-4c81d2" suppressHydrationWarning data-scroll-behavior="smooth" className={`${fontDisplay.variable} ${fontBody.variable} ${fontMono.variable}`}>
       <head>
         <script dangerouslySetInnerHTML={{ __html: themeInitScript }} />
       </head>

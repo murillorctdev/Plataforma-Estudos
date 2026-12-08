@@ -36,7 +36,7 @@ export const S = {
       fontWeight: 700,
       background:
         color === "premium"
-          ? "rgba(201,162,39,.18)"
+          ? "color-mix(in srgb, var(--pen) 18%, transparent)"
           : color === "free"
             ? "rgba(148,151,166,.15)"
             : "rgba(63,207,142,.12)",

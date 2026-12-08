@@ -18,7 +18,7 @@ const SIMULADO_CSS = `
 @keyframes simPulse{0%,100%{opacity:1}50%{opacity:0.4}}
 
 .sim-step{width:32px;height:32px;border-radius:6px;display:flex;align-items:center;justify-content:center;font-size:.78rem;font-weight:700;cursor:pointer;transition: color .2s, background-color .2s, border-color .2s, box-shadow .2s, opacity .2s, transform .2s;border:1px solid var(--border);background:var(--surface);color:var(--text-dim);font-family:var(--font-mono)}
-.sim-step.active{border-color:var(--accent);background:rgba(201,162,39,0.18);color:var(--accent);transform:scale(1.08)}
+.sim-step.active{border-color:var(--accent);background:color-mix(in srgb, var(--pen) 18%, transparent);color:var(--accent);transform:scale(1.08)}
 .sim-step.answered{border-color:var(--accent);background:var(--accent);color:var(--accent-text)}
 .sim-step:hover{border-color:var(--accent)}
 
@@ -408,7 +408,7 @@ export default function SimuladoResolutionPage({ simuladoId, onBack }: Props) {
           {phase === "quiz" && (
             <div
               style={{
-                background: isTimeCritical ? "rgba(247,79,110,0.15)" : "rgba(201,162,39,0.10)",
+                background: isTimeCritical ? "rgba(247,79,110,0.15)" : "color-mix(in srgb, var(--pen) 10%, transparent)",
                 border: `1px solid ${isTimeCritical ? "var(--red, #f74f6e)" : "var(--accent)"}`,
                 borderRadius: "8px",
                 padding: "6px 12px",
@@ -532,10 +532,10 @@ export default function SimuladoResolutionPage({ simuladoId, onBack }: Props) {
                   fontSize: ".75rem",
                   fontWeight: 700,
                   color: "var(--accent)",
-                  background: "rgba(201,162,39,0.1)",
+                  background: "color-mix(in srgb, var(--pen) 10%, transparent)",
                   padding: "4px 10px",
                   borderRadius: "6px",
-                  border: "1px solid rgba(201,162,39,0.25)",
+                  border: "1px solid color-mix(in srgb, var(--pen) 25%, transparent)",
                 }}
               >
                 Questão {currentIdx + 1} · {qAtiva.dificuldade || "Médio"}
@@ -962,8 +962,8 @@ export default function SimuladoResolutionPage({ simuladoId, onBack }: Props) {
                   {/* Explicação / Gabarito Comentado */}
                   <div
                     style={{
-                      background: "rgba(201,162,39,0.06)",
-                      border: "1px solid rgba(201,162,39,0.2)",
+                      background: "color-mix(in srgb, var(--pen) 6%, transparent)",
+                      border: "1px solid color-mix(in srgb, var(--pen) 20%, transparent)",
                       borderRadius: "10px",
                       padding: "1.25rem 1.5rem",
                     }}

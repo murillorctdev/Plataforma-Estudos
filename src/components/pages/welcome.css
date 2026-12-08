@@ -15,7 +15,7 @@
   background: var(--login-paper);
 }
 
-html[data-theme="dark"] .login-page {
+html.dark .login-page {
   --login-error: #ff9eac;
   color-scheme: dark;
 }

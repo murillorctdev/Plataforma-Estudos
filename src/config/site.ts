@@ -16,7 +16,6 @@ export const siteConfig = {
   logo: '', // Caminho em /public, por exemplo /images/logo.svg. Vazio = símbolo de livro.
   demo: false, // Identifica amostras e desativa cobranças na demonstração comercial.
   defaultTheme: 'light' as 'light' | 'dark',
-  colors: { primary: '#24675B', primaryHover: '#194F45', onPrimary: '#FFFFFF', darkPrimary: '#8CD5BD', darkOnPrimary: '#132D26', background: '#F8F9F6', ink: '#243831' },
   contacts: { email: '', whatsapp: '', instagram: '', youtube: '' },
   teachers: [
     { id: 'exatas', name: 'Nome do professor', discipline: 'Matemática e Física', photo: '', education: 'Adicione sua formação acadêmica', experience: 'Este espaço é reservado para apresentar sua trajetória e seu currículo' },

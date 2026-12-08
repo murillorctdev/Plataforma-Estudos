@@ -138,7 +138,7 @@ export default function AreaDoAlunoRoute() {
             }}
           >
             <div>
-              <div style={{ width: "42px", height: "42px", borderRadius: "10px", background: "rgba(168, 121, 26, 0.12)", color: "var(--accent)", display: "flex", alignItems: "center", justifyContent: "center", marginBottom: "1rem" }}>
+              <div style={{ width: "42px", height: "42px", borderRadius: "10px", background: "color-mix(in srgb, var(--pen) 12%, transparent)", color: "var(--accent)", display: "flex", alignItems: "center", justifyContent: "center", marginBottom: "1rem" }}>
                 <IconBook2 size={22} />
               </div>
               <h3 style={{ fontFamily: "var(--font-display)", fontSize: "1.1rem", fontWeight: 700, margin: "0 0 0.4rem", color: "var(--text)" }}>

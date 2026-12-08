@@ -406,7 +406,7 @@ function SimuladoCardItem({ simulado, isPremium, onOpenUpgrade, onNavigate }: Si
               fontSize: "13px",
               fontWeight: 500,
               transition: "color 0.2s ease, background-color 0.2s ease, border-color 0.2s ease, box-shadow 0.2s ease, opacity 0.2s ease, transform 0.2s ease",
-              background: !isPremium ? "rgba(201,162,39,0.06)" : "transparent",
+              background: !isPremium ? "color-mix(in srgb, var(--pen) 6%, transparent)" : "transparent",
             }}
           >
             {!isPremium ? (
@@ -738,7 +738,7 @@ export default function ExercisesPage({ onNavigate, onOpenAuth, onOpenUpgrade }:
                 fontSize: "10px",
                 fontWeight: 700,
                 color: "var(--accent)",
-                background: "rgba(201,162,39,0.12)",
+                background: "color-mix(in srgb, var(--pen) 12%, transparent)",
                 padding: "1px 6px",
                 borderRadius: "10px",
                 marginLeft: "4px",

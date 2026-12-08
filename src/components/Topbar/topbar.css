@@ -423,7 +423,7 @@
   font-size: 0.86rem;
   width: 220px;
   transition: color 0.2s ease, background-color 0.2s ease, border-color 0.2s ease, box-shadow 0.2s ease, opacity 0.2s ease, transform 0.2s ease;
-  box-shadow: 0 0 0 2px rgba(168, 121, 26, 0.15);
+  box-shadow: 0 0 0 2px color-mix(in srgb, var(--pen) 15%, transparent);
   height: 38px;
   box-sizing: border-box;
 }
@@ -656,7 +656,7 @@
   font-size: .75rem;
   padding: 2px 7px;
   border-radius: 10px;
-  background: rgba(168, 121, 26, 0.15);
+  background: color-mix(in srgb, var(--pen) 15%, transparent);
   color: var(--accent);
   font-weight: 600;
 }
@@ -864,7 +864,7 @@
 }
 
 .notification-item.unread {
-  background: rgba(168, 121, 26, 0.05);
+  background: color-mix(in srgb, var(--pen) 5%, transparent);
 }
 
 .notification-item-header {
@@ -1074,7 +1074,7 @@
 
 .navbar-drawer-link.active {
   color: var(--accent);
-  background: rgba(168, 121, 26, 0.12);
+  background: color-mix(in srgb, var(--pen) 12%, transparent);
   font-weight: 600;
 }
 

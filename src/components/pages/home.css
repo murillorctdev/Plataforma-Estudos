@@ -215,25 +215,25 @@ a.hm-card:focus-visible, .hm-link:focus-visible, .hm-prow:focus-visible { outlin
 }
 .hm-cta-text h2 { font-family: var(--font-display); font-size: clamp(1.5rem, 3vw, 2.1rem); font-weight: 700; letter-spacing: -.02em; margin: 0; color: var(--text); }
 .hm-cta-text p { margin: .5rem 0 0; color: var(--text-dim); max-width: 46ch; }
-html[data-theme="dark"] .hm-cta {
+html.dark .hm-cta {
   background:
-    linear-gradient(90deg, #0c0d13 0%, #0c0d13 50%, rgba(12, 13, 19, .6) 72%, rgba(12, 13, 19, .35) 100%),
+    linear-gradient(90deg, var(--paper) 0%, var(--paper) 50%, color-mix(in srgb, var(--paper) 60%, transparent) 72%, color-mix(in srgb, var(--paper) 35%, transparent) 100%),
     linear-gradient(135deg, var(--bg2), var(--surface)) center / cover no-repeat,
-    #0c0d13;
+    var(--paper);
   background-blend-mode: normal, normal, normal;
   border: 1px solid rgba(255, 255, 255, .09);
 }
-html[data-theme="dark"] .hm-cta-text h2,
-html[data-theme="dark"] .hm-cta-text p { color: #F5F5F2; }
+html.dark .hm-cta-text h2,
+html.dark .hm-cta-text p { color: var(--ink); }
 @media (max-width: 640px) {
   .hm-cta { padding: 1.6rem 1.3rem; background:
     linear-gradient(90deg, var(--bg3) 0%, var(--bg3) 58%, transparent 100%),
     linear-gradient(135deg, var(--bg2), var(--surface)) right -20px bottom -20px / 130px no-repeat,
     var(--bg3); }
-  html[data-theme="dark"] .hm-cta { background:
-    linear-gradient(90deg, #0c0d13 0%, #0c0d13 30%, rgba(12, 13, 19, 0) 70%),
-    linear-gradient(180deg, rgba(12, 13, 19, .9), rgba(12, 13, 19, .75)),
-    linear-gradient(135deg, var(--bg2), var(--surface)) right center / auto 100% no-repeat, #0c0d13; }
+  html.dark .hm-cta { background:
+    linear-gradient(90deg, var(--paper) 0%, var(--paper) 30%, color-mix(in srgb, var(--paper) 0%, transparent) 70%),
+    linear-gradient(180deg, color-mix(in srgb, var(--paper) 90%, transparent), color-mix(in srgb, var(--paper) 75%, transparent)),
+    linear-gradient(135deg, var(--bg2), var(--surface)) right center / auto 100% no-repeat, var(--paper); }
   .hm-cta .btn { width: 100%; justify-content: center; }
 }
 
