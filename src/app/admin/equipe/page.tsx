@@ -16,7 +16,7 @@ const h2: React.CSSProperties = { margin: 0, fontFamily: "var(--font-display)", 
 const rotulo: React.CSSProperties = { display: "block", fontSize: ".78rem", color: "var(--text-dim)", marginBottom: ".4rem", fontWeight: 600 };
 
 const NIVEL: Record<Nivel, { texto: string; cor: string; fundo: string }> = {
-  t: { texto: "Total", cor: "var(--green)", fundo: "rgba(63,207,142,.13)" },
+  t: { texto: "Total", cor: "var(--green)", fundo: "color-mix(in srgb, var(--mint) 13%, transparent)" },
   v: { texto: "Ver", cor: "var(--accent)", fundo: "color-mix(in srgb, var(--accent) 14%, transparent)" },
   n: { texto: "—", cor: "var(--text-dim)", fundo: "transparent" },
 };

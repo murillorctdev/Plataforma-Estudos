@@ -40,7 +40,7 @@ function DuasEtapas() {
     <section style={{ ...S.card, display: "flex", flexDirection: "column", gap: 14 }}>
       <div style={{ display: "flex", alignItems: "center", gap: 10, flexWrap: "wrap" }}>
         <h2 style={h2}>Verificação em 2 etapas</h2>
-        <span style={{ ...S.badge(sessao.staff.totpAtivo ? "ok" : "free"), background: sessao.staff.totpAtivo ? "rgba(63,207,142,.14)" : "rgba(247,79,110,.14)", color: sessao.staff.totpAtivo ? "var(--green)" : "var(--red)" }}>
+        <span style={{ ...S.badge(sessao.staff.totpAtivo ? "ok" : "free"), background: sessao.staff.totpAtivo ? "color-mix(in srgb, var(--mint) 14%, transparent)" : "color-mix(in srgb, var(--coral) 14%, transparent)", color: sessao.staff.totpAtivo ? "var(--green)" : "var(--red)" }}>
           {sessao.staff.totpAtivo ? "Ativa" : "Desligada"}
         </span>
       </div>

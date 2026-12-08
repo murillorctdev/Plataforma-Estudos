@@ -26,13 +26,13 @@ const GLOBAL_CSS = `
 .ex-hdr-btn{background:var(--surface2);border:1px solid var(--border);border-radius:6px;padding:8px 16px;cursor:pointer;font-family:inherit;font-size:.82rem;font-weight:600;display:flex;align-items:center;gap:6px;transition: color .2s, background-color .2s, border-color .2s, box-shadow .2s, opacity .2s, transform .2s;color:var(--text-dim);box-shadow:none}
 .ex-hdr-btn:hover{border-color:var(--accent);color:var(--accent);background:var(--surface)}
 .ex-hdr-btn.danger{border-color:var(--border);color:var(--red)}
-.ex-hdr-btn.danger:hover{background:rgba(247,79,110,.08);border-color:var(--red)}
+.ex-hdr-btn.danger:hover{background:color-mix(in srgb, var(--coral) 8%, transparent);border-color:var(--red)}
 .ex-alt-btn{display:flex;align-items:flex-start;gap:1rem;padding:1rem 1.2rem;border-radius:8px;border:1px solid var(--border);background:var(--surface);cursor:pointer;text-align:left;transition: color .2s, background-color .2s, border-color .2s, box-shadow .2s, opacity .2s, transform .2s;color:var(--text);font-family:inherit;font-size:.94rem;width:100%;box-shadow:none}
 .ex-alt-btn:not([disabled]):hover{border-color:var(--accent);background:var(--surface2)}
 .ex-alt-btn[disabled]{cursor:default}
 .ex-alt-btn.selected{border-color:var(--accent);background:var(--surface2)}
-.ex-alt-btn.correct-ans{border-color:var(--green)!important;background:rgba(63,207,142,.10)!important;animation:exCorrect .4s ease}
-.ex-alt-btn.wrong-ans{border-color:var(--red)!important;background:rgba(247,79,110,.10)!important;animation:exWrong .4s ease}
+.ex-alt-btn.correct-ans{border-color:var(--green)!important;background:color-mix(in srgb, var(--mint) 10%, transparent)!important;animation:exCorrect .4s ease}
+.ex-alt-btn.wrong-ans{border-color:var(--red)!important;background:color-mix(in srgb, var(--coral) 10%, transparent)!important;animation:exWrong .4s ease}
 .ex-alt-text{flex:1;min-width:0;color:var(--text);line-height:1.6;padding-top:3px}
 .ex-alt-circle{flex-shrink:0;min-width:30px;height:30px;border-radius:6px;display:flex;align-items:center;justify-content:center;background:var(--surface2);border:1px solid var(--border);color:var(--text-dim);font-weight:700;font-size:.78rem;font-family:var(--font-mono);transition: color .2s, background-color .2s, border-color .2s, box-shadow .2s, opacity .2s, transform .2s}
 .ex-alt-circle.selected{background:var(--accent);border-color:var(--accent);color:var(--accent-text)}
@@ -93,7 +93,7 @@ export default function ExerciseResolutionPage({ exerciseId, onBack }: Props) {
   const T = {
     accent: "var(--accent)",
     accent2: "var(--accent-2)",
-    green: isDark ? "#3fcf8e" : "#1db87a",
+    green: "var(--mint)",
     red: isDark ? "#f74f6e" : "#d43055",
     gold: "var(--accent)",
     accentRgb: isDark ? "201,162,39" : "168,121,26",

@@ -39,7 +39,7 @@ export const S = {
           ? "color-mix(in srgb, var(--pen) 18%, transparent)"
           : color === "free"
             ? "rgba(148,151,166,.15)"
-            : "rgba(63,207,142,.12)",
+            : "color-mix(in srgb, var(--mint) 12%, transparent)",
       color:
         color === "premium"
           ? "var(--accent)"
@@ -92,7 +92,7 @@ export const S = {
         variant === "primary"
           ? "var(--accent)"
           : variant === "danger"
-            ? "rgba(247,79,110,.15)"
+            ? "color-mix(in srgb, var(--coral) 15%, transparent)"
             : variant === "green"
               ? "var(--green)"
               : "var(--surface2)",
@@ -106,7 +106,7 @@ export const S = {
               : "#fff",
       outline:
         variant === "danger"
-          ? "1px solid rgba(247,79,110,.3)"
+          ? "1px solid color-mix(in srgb, var(--coral) 30%, transparent)"
           : variant === "ghost"
             ? "1px solid var(--border)"
             : "none",

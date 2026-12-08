@@ -29,8 +29,8 @@ const SIMULADO_CSS = `
 .sim-alt-btn{display:flex;align-items:flex-start;gap:1rem;padding:1.1rem 1.3rem;border-radius:8px;border:1px solid var(--border);background:var(--surface);cursor:pointer;text-align:left;transition: color .2s, background-color .2s, border-color .2s, box-shadow .2s, opacity .2s, transform .2s;color:var(--text);font-family:inherit;font-size:.95rem;width:100%}
 .sim-alt-btn:not([disabled]):hover{border-color:var(--accent);background:var(--surface2)}
 .sim-alt-btn.selected{border-color:var(--accent);background:var(--surface2)}
-.sim-alt-btn.correct-ans{border-color:var(--green, #3fcf8e)!important;background:rgba(63,207,142,.12)!important}
-.sim-alt-btn.wrong-ans{border-color:var(--red, #f74f6e)!important;background:rgba(247,79,110,.12)!important}
+.sim-alt-btn.correct-ans{border-color:var(--green, #3fcf8e)!important;background:color-mix(in srgb, var(--mint) 12%, transparent)!important}
+.sim-alt-btn.wrong-ans{border-color:var(--red, #f74f6e)!important;background:color-mix(in srgb, var(--coral) 12%, transparent)!important}
 
 .sim-alt-text{flex:1;min-width:0;color:var(--text);line-height:1.6;padding-top:4px}
 .sim-alt-circle{flex-shrink:0;min-width:32px;height:32px;border-radius:6px;display:flex;align-items:center;justify-content:center;background:var(--surface2);border:1px solid var(--border);color:var(--text-dim);font-weight:700;font-size:.82rem;font-family:var(--font-mono);transition: color .2s, background-color .2s, border-color .2s, box-shadow .2s, opacity .2s, transform .2s}
@@ -41,7 +41,7 @@ const SIMULADO_CSS = `
 .sim-hdr-btn{background:var(--surface2);border:1px solid var(--border);border-radius:6px;padding:8px 16px;cursor:pointer;font-family:inherit;font-size:.82rem;font-weight:600;display:flex;align-items:center;gap:6px;transition: color .2s, background-color .2s, border-color .2s, box-shadow .2s, opacity .2s, transform .2s;color:var(--text-dim)}
 .sim-hdr-btn:hover{border-color:var(--accent);color:var(--accent);background:var(--surface)}
 .sim-hdr-btn.danger{border-color:var(--border);color:var(--red, #f74f6e)}
-.sim-hdr-btn.danger:hover{background:rgba(247,79,110,.08);border-color:var(--red, #f74f6e)}
+.sim-hdr-btn.danger:hover{background:color-mix(in srgb, var(--coral) 8%, transparent);border-color:var(--red, #f74f6e)}
 `;
 
 interface Props {
@@ -408,7 +408,7 @@ export default function SimuladoResolutionPage({ simuladoId, onBack }: Props) {
           {phase === "quiz" && (
             <div
               style={{
-                background: isTimeCritical ? "rgba(247,79,110,0.15)" : "color-mix(in srgb, var(--pen) 10%, transparent)",
+                background: isTimeCritical ? "color-mix(in srgb, var(--coral) 15%, transparent)" : "color-mix(in srgb, var(--pen) 10%, transparent)",
                 border: `1px solid ${isTimeCritical ? "var(--red, #f74f6e)" : "var(--accent)"}`,
                 borderRadius: "8px",
                 padding: "6px 12px",
@@ -452,7 +452,7 @@ export default function SimuladoResolutionPage({ simuladoId, onBack }: Props) {
           {isTimeCritical && (
             <div
               style={{
-                background: "rgba(247,79,110,0.1)",
+                background: "color-mix(in srgb, var(--coral) 10%, transparent)",
                 border: "1px solid var(--red, #f74f6e)",
                 borderRadius: "8px",
                 padding: "10px 16px",
@@ -755,7 +755,7 @@ export default function SimuladoResolutionPage({ simuladoId, onBack }: Props) {
             {timeExpiredNotice && (
               <div
                 style={{
-                  background: "rgba(247,79,110,0.1)",
+                  background: "color-mix(in srgb, var(--coral) 10%, transparent)",
                   border: "1px solid var(--red, #f74f6e)",
                   borderRadius: "8px",
                   padding: "8px 14px",
@@ -903,7 +903,7 @@ export default function SimuladoResolutionPage({ simuladoId, onBack }: Props) {
                         borderRadius: "6px",
                         fontSize: ".75rem",
                         fontWeight: 700,
-                        background: r.correta ? "rgba(63,207,142,0.15)" : "rgba(247,79,110,0.15)",
+                        background: r.correta ? "color-mix(in srgb, var(--mint) 15%, transparent)" : "color-mix(in srgb, var(--coral) 15%, transparent)",
                         color: r.correta ? "var(--green, #3fcf8e)" : "var(--red, #f74f6e)",
                       }}
                     >

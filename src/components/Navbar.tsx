@@ -475,8 +475,8 @@ export default function Navbar({ onOpenAuth, onNavigate, onSelectConteudo }: Nav
                 }}
                 style={{
                   width: "100%",
-                  background: "rgba(247,79,110,.1)",
-                  border: "1px solid rgba(247,79,110,.2)",
+                  background: "color-mix(in srgb, var(--coral) 10%, transparent)",
+                  border: "1px solid color-mix(in srgb, var(--coral) 20%, transparent)",
                   color: "var(--red)",
                 }}
               >

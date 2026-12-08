@@ -54,8 +54,9 @@ html[data-theme="caderno"] {
     --coral: #E25454;
     --mint: #2E7D5B;
     --amber: #F57C00;
-    /* Versões para texto pequeno (AA 4.5:1 sobre --paper/--sheet) */
+    /* --coral/--amber puros não chegam a 4.5:1 no claro: para texto use estas */
     --coral-text: #B93636;
+    --mint-text: #256A4D;
     --amber-text: #A65400;
 }
 
@@ -72,10 +73,17 @@ html[data-theme="lousa"] {
     --on-pen: #0E1A17;
     --marker: #C7F45B;
     --marker-ink: #0E1A17;
+    /* Áreas clareadas para o escuro (65% da cor + branco, ≥4.5:1 sobre --sheet) */
+    --area-linguagens: #D77E9F;
+    --area-humanas: #C28C6F;
+    --area-natureza: #63C3C6;
+    --area-matematica: #7F85E4;
+    --area-redacao: #B478CA;
     --coral: #F08A80;
     --mint: #6FD3A4;
     --amber: #FFB25C;
     --coral-text: var(--coral);
+    --mint-text: var(--mint);
     --amber-text: var(--amber);
 }
 
@@ -93,10 +101,17 @@ html[data-theme="madrugada"] {
     --marker: #D6F7A0;
     --marker-fill: color-mix(in srgb, var(--marker) 75%, transparent); /* opacidade menor */
     --marker-ink: #0F1115;
+    /* Áreas clareadas para o escuro (65% da cor + branco, ≥4.5:1 sobre --sheet) */
+    --area-linguagens: #D77E9F;
+    --area-humanas: #C28C6F;
+    --area-natureza: #63C3C6;
+    --area-matematica: #7F85E4;
+    --area-redacao: #B478CA;
     --coral: #F28B82;
     --mint: #7FD1A8;
     --amber: #FFB868;
     --coral-text: var(--coral);
+    --mint-text: var(--mint);
     --amber-text: var(--amber);
 }
 
@@ -118,6 +133,7 @@ html[data-theme="foco"] {
     --mint: #0B5A3A;
     --amber: #8A3F00;
     --coral-text: var(--coral);
+    --mint-text: var(--mint);
     --amber-text: var(--amber);
     --pauta-line: color-mix(in srgb, var(--ink) 10%, transparent);
     --dur-fast: 0ms;
@@ -160,9 +176,9 @@ html[data-theme] {
     --primary: var(--pen);              /* legado, remover na etapa final */
     --primary-foreground: var(--on-pen); /* legado, remover na etapa final */
     --gold: var(--pen);                 /* legado, remover na etapa final */
-    --green: var(--mint);               /* legado, remover na etapa final */
-    --red: var(--coral);                /* legado, remover na etapa final */
-    --fraco: var(--coral);              /* legado, remover na etapa final */
+    --green: var(--mint-text);          /* legado, remover na etapa final */
+    --red: var(--coral-text);           /* legado, remover na etapa final */
+    --fraco: var(--coral-text);         /* legado, remover na etapa final */
     --blue: var(--area-matematica);     /* legado, remover na etapa final */
     --radius: var(--radius-input);      /* legado, remover na etapa final */
     --progress-track: var(--line);      /* legado, remover na etapa final */
@@ -580,8 +596,8 @@ button.btn-secondary:hover {
 }
 
 .btn-danger {
-    background: rgba(247, 79, 110, 0.12);
-    border: 1px solid rgba(247, 79, 110, 0.25);
+    background: color-mix(in srgb, var(--coral) 12%, transparent);
+    border: 1px solid color-mix(in srgb, var(--coral) 25%, transparent);
     color: var(--red);
     border-radius: 6px;
     box-shadow: none !important;
@@ -1047,7 +1063,7 @@ h1 em {
     cursor: default;
 }
 .aula-item.concluida {
-    border-color: rgba(63, 207, 142, 0.2);
+    border-color: color-mix(in srgb, var(--mint) 20%, transparent);
 }
 
 .aula-num {
@@ -1064,7 +1080,7 @@ h1 em {
     color: var(--text3);
 }
 .aula-num.done {
-    background: rgba(63, 207, 142, 0.15);
+    background: color-mix(in srgb, var(--mint) 15%, transparent);
     color: var(--green);
 }
 .aula-num.free-badge {
@@ -1095,7 +1111,7 @@ h1 em {
     font-weight: 700;
     padding: 0.15rem 0.5rem;
     border-radius: 4px;
-    background: rgba(63, 207, 142, 0.12);
+    background: color-mix(in srgb, var(--mint) 12%, transparent);
     color: var(--green);
 }
 .aula-tipo-badge.premium {

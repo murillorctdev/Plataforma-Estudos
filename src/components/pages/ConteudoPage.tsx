@@ -454,7 +454,7 @@ function PremiumLockScreen({
             }}
           >
             <span
-              style={{ color: "#3fcf8e", fontWeight: 700, fontSize: ".9rem" }}
+              style={{ color: "var(--mint-text)", fontWeight: 700, fontSize: ".9rem" }}
             >
               ✓
             </span>
@@ -854,7 +854,7 @@ export default function ConteudoPage({
               marginBottom: "1.5rem",
               background:
                 "color-mix(in srgb, var(--green) 8%, var(--surface))",
-              border: "1px solid rgba(63,207,142,.35)",
+              border: "1px solid color-mix(in srgb, var(--mint) 35%, transparent)",
               borderRadius: "var(--radius)",
               flexWrap: "wrap",
             }}
@@ -875,7 +875,7 @@ export default function ConteudoPage({
                   lineHeight: 1.5,
                 }}
               >
-                <strong style={{ color: "#3fcf8e" }}>
+                <strong style={{ color: "var(--mint-text)" }}>
                   Premium ativo — Acesso livre a este conteúdo.
                 </strong>{" "}
                 Todas as aulas estão liberadas para você.
@@ -885,11 +885,11 @@ export default function ConteudoPage({
               style={{
                 fontSize: ".72rem",
                 fontWeight: 700,
-                color: "#3fcf8e",
-                background: "rgba(63,207,142,.15)",
+                color: "var(--mint-text)",
+                background: "color-mix(in srgb, var(--mint) 15%, transparent)",
                 padding: "3px 10px",
                 borderRadius: 20,
-                border: "1px solid rgba(63,207,142,.3)",
+                border: "1px solid color-mix(in srgb, var(--mint) 30%, transparent)",
                 whiteSpace: "nowrap",
                 flexShrink: 0,
                 letterSpacing: ".04em",
@@ -979,9 +979,9 @@ export default function ConteudoPage({
                   borderRadius: 20,
                   fontSize: ".75rem",
                   fontWeight: 700,
-                  background: "rgba(63,207,142,.15)",
-                  color: "#3fcf8e",
-                  border: "1px solid rgba(63,207,142,.3)",
+                  background: "color-mix(in srgb, var(--mint) 15%, transparent)",
+                  color: "var(--mint-text)",
+                  border: "1px solid color-mix(in srgb, var(--mint) 30%, transparent)",
                   letterSpacing: ".03em",
                 }}
               >
@@ -995,9 +995,9 @@ export default function ConteudoPage({
                   borderRadius: 20,
                   fontSize: ".75rem",
                   fontWeight: 700,
-                  background: "rgba(63,207,142,.15)",
-                  color: "#3fcf8e",
-                  border: "1px solid rgba(63,207,142,.35)",
+                  background: "color-mix(in srgb, var(--mint) 15%, transparent)",
+                  color: "var(--mint-text)",
+                  border: "1px solid color-mix(in srgb, var(--mint) 35%, transparent)",
                   letterSpacing: ".03em",
                 }}
               >

@@ -222,7 +222,7 @@ export default function FeedbackSection() {
             fontSize: '0.85rem', 
             color: message.startsWith('Obrigado') ? 'var(--green)' : 'var(--red)',
             textAlign: 'center',
-            background: message.startsWith('Obrigado') ? 'rgba(63,207,142,0.1)' : 'rgba(247,79,110,0.1)',
+            background: message.startsWith('Obrigado') ? 'color-mix(in srgb, var(--mint) 10%, transparent)' : 'color-mix(in srgb, var(--coral) 10%, transparent)',
             padding: '0.75rem',
             borderRadius: '8px'
           }}>
