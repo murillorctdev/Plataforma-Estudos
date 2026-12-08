@@ -22,8 +22,9 @@ export const NAV_PRINCIPAL: NavItem[] = [
 ];
 
 export const NAV_CONTA: NavItem[] = [
-  // Ainda não há tela própria de conquistas: "Meu progresso" reúne ofensiva e progresso.
-  { href: '/dashboard', label: 'Conquistas', icon: IconStar, match: ['/dashboard'] },
+  // Ainda não há tela própria de conquistas: o link leva a /dashboard ("Seu progresso"),
+  // mas o item não acende lá. Quando /conquistas existir, troque href e match.
+  { href: '/dashboard', label: 'Conquistas', icon: IconStar, match: [] },
   { href: '/configuracoes', label: 'Configurações', icon: IconSettings, match: ['/configuracoes'] },
   { href: '/ajuda', label: 'Ajuda', icon: IconHelpCircle, match: ['/ajuda'] },
 ];
@@ -34,7 +35,7 @@ export const NAV_CELULAR: NavItem[] = [
   { href: '/cursos', label: 'Aulas', icon: IconPlayerPlay, match: ['/cursos'] },
   { href: '/exercicios', label: 'Questões', icon: IconPencil, match: ['/exercicios'] },
   { href: '/cursos/plano', label: 'Plano', icon: IconCalendar, match: ['/cursos/plano'] },
-  { href: '/configuracoes', label: 'Perfil', icon: IconUser, match: ['/configuracoes', '/dashboard'] },
+  { href: '/configuracoes', label: 'Perfil', icon: IconUser, match: ['/configuracoes'] },
 ];
 
 const dentro = (pathname: string, prefix: string) => pathname === prefix || pathname.startsWith(prefix + '/');
