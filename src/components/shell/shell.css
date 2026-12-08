@@ -1,0 +1,346 @@
+/* Casca da área do aluno (#home-aluno em docs/redesign/telas-novas.html).
+   Desktop: barra lateral de 232px + topo de 60px. Abaixo de 1024px: topo
+   simples e barra inferior. Modo prova (html[data-modo="prova"]): só o conteúdo. */
+
+.aluno-shell {
+    --aluno-side-w: 232px;
+    --aluno-top-h: 60px;
+    --aluno-bnav-h: 60px;
+    min-height: 100dvh;
+    display: grid;
+    grid-template-columns: var(--aluno-side-w) minmax(0, 1fr);
+    grid-template-rows: var(--aluno-top-h) 1fr;
+    grid-template-areas: "side top" "side main";
+    background: var(--paper);
+    color: var(--ink);
+}
+
+/* Link de pular, visível só com foco do teclado */
+.aluno-pular {
+    position: fixed;
+    top: 8px;
+    left: 8px;
+    z-index: 100;
+    padding: 8px 12px;
+    border-radius: var(--radius-input);
+    background: var(--ink);
+    color: var(--paper);
+    font-size: 14px;
+    font-weight: 500;
+    transform: translateY(-200%);
+}
+.aluno-pular:focus-visible { transform: none; outline: none; box-shadow: var(--ui-focus); }
+
+/* ── Barra lateral ── */
+.aluno-side {
+    grid-area: side;
+    position: sticky;
+    top: 0;
+    height: 100dvh;
+    display: flex;
+    flex-direction: column;
+    padding: 16px 12px 0;
+    background: var(--sheet);
+    border-right: 1px solid var(--line);
+    overflow-y: auto;
+    overscroll-behavior: contain;
+}
+
+.aluno-marca {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 4px 8px 20px;
+    color: var(--ink);
+    font: 600 17px/1.2 var(--font-display);
+    text-decoration: none;
+    border-radius: var(--radius-input);
+}
+.aluno-marca:focus-visible { outline: none; box-shadow: var(--ui-focus); }
+.aluno-marca img,
+.aluno-marca svg { flex: none; border-radius: 8px; }
+
+.aluno-nav { display: flex; flex-direction: column; }
+.aluno-nav-list { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 2px; }
+.aluno-nav-sec {
+    margin: 0;
+    padding: 20px 10px 8px;
+    font: 400 12px/1.3 var(--font-body);
+    color: var(--ink-soft);
+}
+
+.aluno-nav-item {
+    position: relative;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    height: 36px;
+    padding: 0 10px;
+    border-radius: 8px;
+    color: var(--ink-soft);
+    font-size: 14px;
+    font-weight: 500;
+    text-decoration: none;
+    transition: background-color var(--dur-fast) var(--ease), color var(--dur-fast) var(--ease);
+}
+.aluno-nav-item:hover { color: var(--ink); background: var(--ui-sheet-2); }
+.aluno-nav-item:focus-visible { outline: none; box-shadow: var(--ui-focus); }
+.aluno-nav-item[aria-current="page"] { color: var(--ink); background: color-mix(in srgb, var(--ink) 6%, var(--sheet)); }
+/* Traço de marca-texto de 4px na borda esquerda do item ativo */
+.aluno-nav-item[aria-current="page"]::before {
+    content: "";
+    position: absolute;
+    left: -12px;
+    top: 8px;
+    bottom: 8px;
+    width: 4px;
+    border-radius: 0 4px 4px 0;
+    background: var(--marker);
+}
+.aluno-nav-item .ui-icon { flex: none; }
+
+/* ── Aluno no rodapé da barra ── */
+.aluno-me {
+    position: relative;
+    margin-top: auto;
+    padding: 12px 0;
+    border-top: 1px solid var(--line);
+    min-height: 65px;
+}
+.aluno-me-visitante { display: flex; flex-direction: column; gap: 8px; }
+.aluno-me-gatilho {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    width: 100%;
+    min-height: 44px;
+    padding: 6px 8px;
+    border: 0;
+    border-radius: 8px;
+    background: transparent;
+    color: var(--ink-soft);
+    font: inherit;
+    text-align: left;
+    cursor: pointer;
+    transition: background-color var(--dur-fast) var(--ease);
+}
+.aluno-me-gatilho:hover { background: var(--ui-sheet-2); }
+.aluno-me-gatilho:focus-visible { outline: none; box-shadow: var(--ui-focus); }
+.aluno-avatar {
+    width: 32px;
+    height: 32px;
+    flex: none;
+    display: grid;
+    place-items: center;
+    border-radius: 50%;
+    background: var(--ui-pen-soft);
+    color: var(--pen);
+    font: 600 12px/1 var(--font-body);
+}
+.aluno-me-texto { flex: 1; min-width: 0; display: flex; flex-direction: column; }
+.aluno-me-nome { color: var(--ink); font-size: 14px; font-weight: 500; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.aluno-me-plano { font-size: 12px; color: var(--ink-soft); }
+
+.aluno-me-painel {
+    position: absolute;
+    left: 0;
+    right: 0;
+    bottom: calc(100% + 4px);
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+    padding: 8px;
+    background: var(--sheet);
+    border: 1px solid var(--line);
+    border-radius: var(--radius-card);
+    box-shadow: var(--shadow-hover);
+    z-index: 5;
+}
+.aluno-me-tema { margin: 0 0 4px; padding: 0 0 8px; border: 0; border-bottom: 1px solid var(--line); }
+.aluno-me-tema legend { padding: 4px 8px; font-size: 12px; color: var(--ink-soft); }
+.aluno-me-tema label {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    min-height: 36px;
+    padding: 0 8px;
+    border-radius: 8px;
+    font-size: 14px;
+    cursor: pointer;
+}
+.aluno-me-tema label:hover { background: var(--ui-sheet-2); }
+.aluno-me-tema input { width: 16px; height: 16px; margin: 0; accent-color: var(--pen); }
+.aluno-me-tema input:focus-visible { outline: none; box-shadow: var(--ui-focus); border-radius: 50%; }
+.aluno-me-acao {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    min-height: 40px;
+    padding: 0 8px;
+    border: 0;
+    border-radius: 8px;
+    background: transparent;
+    color: var(--ink);
+    font: inherit;
+    font-size: 14px;
+    text-decoration: none;
+    cursor: pointer;
+}
+.aluno-me-acao:hover { background: var(--ui-sheet-2); }
+.aluno-me-acao:focus-visible { outline: none; box-shadow: var(--ui-focus); }
+
+/* ── Topo ── */
+.aluno-top {
+    grid-area: top;
+    position: sticky;
+    top: 0;
+    z-index: 20;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    height: var(--aluno-top-h);
+    padding: 0 28px;
+    background: var(--paper);
+    border-bottom: 1px solid var(--line);
+}
+.aluno-marca-topo { display: none; padding: 0; }
+
+.aluno-busca {
+    flex: 1;
+    max-width: 420px;
+    height: 40px;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    padding: 0 8px 0 12px;
+    border: 1px solid var(--line);
+    border-radius: 10px;
+    background: var(--sheet);
+    color: var(--ink-soft);
+    font: inherit;
+    font-size: 14px;
+    cursor: text;
+    transition: border-color var(--dur-fast) var(--ease);
+}
+.aluno-busca:hover { border-color: color-mix(in srgb, var(--ink) 30%, var(--line)); }
+.aluno-busca:focus-visible { outline: none; box-shadow: var(--ui-focus); }
+.aluno-busca-texto { flex: 1; text-align: left; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.aluno-busca-kbd { margin-left: auto; }
+
+.aluno-status { margin-left: auto; display: flex; align-items: center; gap: 12px; }
+.aluno-status-avisos { display: flex; }
+/* O sino vem do componente antigo de avisos: garante o mesmo anel de foco dos componentes novos. */
+.aluno-status-avisos button:focus-visible { outline: none; box-shadow: var(--ui-focus); }
+
+/* ── Conteúdo ── */
+.aluno-conteudo { grid-area: main; min-width: 0; outline: none; }
+
+/* ── Busca (janela) ── */
+.ui-modal.aluno-busca-modal {
+    width: min(560px, 100%);
+    align-self: start;
+    margin-top: 12vh;
+    padding: 8px;
+    gap: 0;
+}
+.aluno-busca-campo {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 0 8px 0 12px;
+    border-bottom: 1px solid var(--line);
+    color: var(--ink-soft);
+}
+.aluno-busca-campo input {
+    flex: 1;
+    min-width: 0;
+    height: 48px;
+    border: 0;
+    background: transparent;
+    color: var(--ink);
+    font: inherit;
+    font-size: 16px;
+    outline: none;
+}
+.aluno-busca-campo input::-webkit-search-cancel-button { display: none; }
+.aluno-busca-campo:focus-within { box-shadow: inset 0 -2px 0 var(--pen); }
+.aluno-busca-status { margin: 0; padding: 10px 12px 6px; font-size: 13px; color: var(--ink-soft); }
+.aluno-busca-lista { list-style: none; margin: 0; padding: 0 0 4px; max-height: min(50vh, 420px); overflow-y: auto; overscroll-behavior: contain; }
+.aluno-busca-item {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    min-height: 44px;
+    padding: 8px 12px;
+    border-radius: 8px;
+    cursor: pointer;
+}
+.aluno-busca-item[aria-selected="true"] { background: var(--ui-pen-soft); }
+.aluno-busca-titulo { min-width: 0; color: var(--ink); font-size: 14px; overflow-wrap: anywhere; }
+.aluno-busca-tipo { flex: none; font-size: 12px; color: var(--ink-soft); }
+
+/* ── Barra inferior (celular e tablet) ── */
+.aluno-bnav { display: none; }
+
+@media (max-width: 1023px) {
+    .aluno-shell {
+        grid-template-columns: minmax(0, 1fr);
+        grid-template-rows: var(--aluno-top-h) 1fr;
+        grid-template-areas: "top" "main";
+    }
+    .aluno-side { display: none; }
+    .aluno-top { padding: 0 16px; }
+    .aluno-marca-topo { display: flex; font-size: 16px; }
+    .aluno-conteudo { padding-bottom: calc(var(--aluno-bnav-h) + env(safe-area-inset-bottom)); }
+
+    .aluno-bnav {
+        display: block;
+        position: fixed;
+        left: 0;
+        right: 0;
+        bottom: 0;
+        z-index: 30;
+        background: var(--sheet);
+        border-top: 1px solid var(--line);
+        padding-bottom: env(safe-area-inset-bottom);
+        padding-left: env(safe-area-inset-left);
+        padding-right: env(safe-area-inset-right);
+    }
+    .aluno-bnav ul { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(5, 1fr); }
+    .aluno-bnav a {
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+        gap: 2px;
+        height: var(--aluno-bnav-h);
+        color: var(--ink-soft);
+        font-size: 12px;
+        text-decoration: none;
+        -webkit-tap-highlight-color: transparent;
+        touch-action: manipulation;
+    }
+    .aluno-bnav a[aria-current="page"] { color: var(--ink); font-weight: 500; }
+    .aluno-bnav a[aria-current="page"] .ui-icon { color: var(--pen); }
+    .aluno-bnav a:focus-visible { outline: none; box-shadow: inset 0 0 0 2px var(--pen); border-radius: 8px; }
+}
+
+/* Celular: topo simples, só logo e ofensiva */
+@media (max-width: 639px) {
+    .aluno-top .aluno-busca,
+    .aluno-status-xp,
+    .aluno-status-avisos { display: none; }
+}
+
+/* ── Modo prova: sem menu, sem topo, sem gamificação ── */
+html[data-modo="prova"] .aluno-shell { grid-template-columns: minmax(0, 1fr); grid-template-rows: 1fr; grid-template-areas: "main"; }
+html[data-modo="prova"] .aluno-side,
+html[data-modo="prova"] .aluno-top,
+html[data-modo="prova"] .aluno-bnav { display: none; }
+html[data-modo="prova"] .aluno-conteudo { padding-bottom: 0; }
+
+/* Com a barra lateral à vista, "Entrar" fica só no rodapé dela. */
+@media (min-width: 1024px) {
+    .aluno-status-entrar { display: none; }
+}

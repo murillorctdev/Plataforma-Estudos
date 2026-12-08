@@ -1,4 +1,4 @@
-import type { Metadata } from 'next';
+import type { Metadata, Viewport } from 'next';
 import './globals.css';
 import './cursinho.css';
 import './loading-states.css';
@@ -30,6 +30,11 @@ const fontMono = JetBrains_Mono({
   display: 'swap',
   variable: '--font-mono',
 });
+
+export const viewport: Viewport = {
+  // Deixa a barra inferior da área do aluno usar env(safe-area-inset-*).
+  viewportFit: "cover",
+};
 
 export const metadata: Metadata = {
   // Marca de autoria discreta (prova de cópia).

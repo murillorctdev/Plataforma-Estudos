@@ -6,13 +6,13 @@ import { useAuth } from "./AuthContext";
 import { useUI } from "@/contexts/UIContext";
 import Navbar from "./Navbar";
 import Footer from "./Footer";
-import { siteConfig } from '@/config/site';
 import AuthModal from "./AuthModal";
 import UpgradeModal from "./UpgradeModal";
 import AuthCallbackHandler from "./AuthCallbackHandler";
 import type { Page } from "@/types";
 import { useRouter } from "next/navigation";
 import { getModuleSlugByConteudoId } from "@/data/modules";
+import { useDentroDaCasca } from "./shell/contexto";
 
 interface SiteShellProps {
   children: ReactNode;
@@ -32,6 +32,8 @@ export default function SiteShell({ children }: SiteShellProps) {
   } = useUI();
 
   const mainRef = useRef<HTMLElement>(null);
+  // Dentro da área do aluno a casca (src/app/(aluno)/layout.tsx) já tem menu, topo e modais.
+  const dentroDaCasca = useDentroDaCasca();
 
   // Reset scroll no mount inicial (F5, link direto)
   useEffect(() => {
@@ -57,6 +59,8 @@ export default function SiteShell({ children }: SiteShellProps) {
     router.push(`/cursos/${slug}/${id}`);
   };
 
+  if (dentroDaCasca) return <>{children}</>;
+
   return (
     <>
       <div className={`app-layout app-canvas${pathname === "/" ? " home-canvas" : ""}`}>
@@ -68,7 +72,6 @@ export default function SiteShell({ children }: SiteShellProps) {
 
         <div className="main-content-container">
           <main className="app-main" ref={mainRef}>
-            {siteConfig.demo && <div className="sc-demo-banner">Demonstração do {siteConfig.name} · trilhas e perfis de exemplo identificados nas páginas</div>}
             {children}
 
             <Footer onNavigate={handleNavigate} />

@@ -8,6 +8,7 @@ import { useAuth } from "../AuthContext";
 import { useTheme } from "../ThemeContext";
 import { IconSun, IconMoon, IconClock, IconAlertCircle, IconCheck, IconX, IconRotate, IconBulb } from "@tabler/icons-react";
 import MathText from "../MathText";
+import { useModoProva } from "../shell/contexto";
 import { Skeleton } from "@/components/Loading";
 
 const SIMULADO_CSS = `
@@ -60,6 +61,8 @@ export default function SimuladoResolutionPage({ simuladoId, onBack }: Props) {
   const [phase, setPhase] = useState<"quiz" | "result">("quiz");
 
   const [currentIdx, setCurrentIdx] = useState(0);
+  // Modo prova: enquanto a prova corre, a casca some (sem menu, topo nem gamificação).
+  useModoProva(!loading && phase === "quiz" && simulado !== null);
   const [respostas, setRespostas] = useState<Record<number, string>>({});
   const [isSubmitting, setIsSubmitting] = useState(false);
   const [showConfirmModal, setShowConfirmModal] = useState(false);

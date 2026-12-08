@@ -14,7 +14,6 @@ import {
   IconInfoCircle,
   IconLayoutDashboard,
   IconX,
-  IconLock,
 } from "@tabler/icons-react";
 
 import { useStreak } from "@/hooks/useStreak";
@@ -375,16 +374,6 @@ export default function Navbar({ onOpenAuth, onNavigate, onSelectConteudo }: Nav
         </div>
       )}
 
-      {/* Aviso do plano gratuito (some para premium e na própria página de planos) */}
-      {isLoggedIn && !isPremium && pathname !== "/planos" && (
-        <div className="free-plan-banner" role="note">
-          <span className="free-plan-banner-text">
-            <IconLock size={16} stroke={2} aria-hidden="true" />
-            Você está no plano gratuito. Assine e desbloqueie o acesso completo.
-          </span>
-          <Link href="/planos" className="free-plan-banner-btn">Ver planos disponíveis</Link>
-        </div>
-      )}
 
 
       {/* ── 4. DRAWER E SCRIM LATERAL PARA MOBILE / TABLET ── */}

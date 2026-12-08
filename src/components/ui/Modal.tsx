@@ -133,10 +133,10 @@ function ModalHeader({ children }: { children: ReactNode }) {
   return <div className="ui-modal-header">{children}</div>;
 }
 
-function ModalTitle({ children }: { children: ReactNode }) {
+function ModalTitle({ children, className }: { children: ReactNode; className?: string }) {
   const { meta } = useModal();
   return (
-    <h2 id={meta.titleId} className="ui-modal-title">
+    <h2 id={meta.titleId} className={cx('ui-modal-title', className)}>
       {children}
     </h2>
   );
