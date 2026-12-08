@@ -32,7 +32,8 @@ function load(file) {
 before(async()=>{
   db=new PGlite();
   await db.exec('CREATE ROLE anon; CREATE ROLE authenticated;');
-  await db.exec(fs.readFileSync('supabase/migrations/202611120001_initial_schema.sql','utf8'));
+  for (const file of fs.readdirSync('supabase/migrations').filter(f=>f.endsWith('.sql')).sort())
+    await db.exec(fs.readFileSync('supabase/migrations/'+file,'utf8'));
   models=load('src/lib/models.ts');
   reports=load('src/lib/db/reports.ts');
 });
@@ -137,4 +138,11 @@ test('increments, bulk operations and unknown fields fail safely',async()=>{
   const op={updateOne:{filter:{userId:user._id,notificationId:notice._id},update:{$setOnInsert:{dismissedAt:new Date()}},upsert:true}};
   await models.NotificationDismissedModel.bulkWrite([op,op]);
   assert.equal(await models.NotificationDismissedModel.countDocuments(),1);
+});
+
+test('users.theme: aceita os temas da identidade e recusa valores desconhecidos', async()=>{
+  const user=await models.UserModel.create({nome:'Tema',email:'tema@example.com',senha:'hash'});
+  const set=(t)=>db.query('update app_private.users set theme=$1 where "_id"=$2',[t,user._id]);
+  for (const t of ['caderno','lousa','madrugada','foco','sistema',null]) await set(t);
+  await assert.rejects(set('dark'),/users_theme_check/);
 });

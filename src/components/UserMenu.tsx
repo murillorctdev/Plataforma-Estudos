@@ -6,6 +6,7 @@ import { useAuth } from "./AuthContext";
 import { useProgress } from "@/hooks/useProgress";
 import { useStreak } from "@/hooks/useStreak";
 import { useTheme } from "./ThemeContext";
+import { THEME_LABELS, THEME_PREFERENCES, type ThemePreference } from "@/lib/theme";
 import {
   IconUser,
   IconLayoutDashboard,
@@ -19,6 +20,9 @@ import {
   IconChevronRight,
   IconSun,
   IconMoon,
+  IconChalkboard,
+  IconContrast,
+  IconDeviceDesktop,
 } from "@tabler/icons-react";
 
 /** Extrai as iniciais do nome (até 2 letras). */
@@ -33,9 +37,17 @@ interface UserMenuProps {
   className?: string;
 }
 
+const THEME_ICONS: Record<ThemePreference, typeof IconSun> = {
+  caderno: IconSun,
+  lousa: IconChalkboard,
+  madrugada: IconMoon,
+  foco: IconContrast,
+  sistema: IconDeviceDesktop,
+};
+
 export default function UserMenu({ className = "" }: UserMenuProps) {
   const { user, logout, isLoggedIn, isPremium } = useAuth();
-  const { isDark, setTheme } = useTheme();
+  const { preference, setPreference } = useTheme();
   const { totalConcluidas: totalAulasConcluidas, totalPct: progressoPct, cursosAtivos } = useProgress();
   const { streak } = useStreak();
   const router = useRouter();
@@ -217,28 +229,24 @@ export default function UserMenu({ className = "" }: UserMenuProps) {
           </div>
 
           <div className="ud-theme-submenu" role="menu" aria-label="Escolher tema">
-            <button
-              type="button"
-              className="ud-theme-option"
-              onClick={() => setTheme("light")}
-              role="menuitemradio"
-              aria-checked={!isDark}
-            >
-              <IconSun size={16} stroke={1.8} />
-              <span>Claro</span>
-              {!isDark && <span className="ud-theme-check" aria-hidden="true">✓</span>}
-            </button>
-            <button
-              type="button"
-              className="ud-theme-option"
-              onClick={() => setTheme("dark")}
-              role="menuitemradio"
-              aria-checked={isDark}
-            >
-              <IconMoon size={16} stroke={1.8} />
-              <span>Escuro</span>
-              {isDark && <span className="ud-theme-check" aria-hidden="true">✓</span>}
-            </button>
+            {THEME_PREFERENCES.map((pref) => {
+              const Icone = THEME_ICONS[pref];
+              const ativo = preference === pref;
+              return (
+                <button
+                  key={pref}
+                  type="button"
+                  className="ud-theme-option"
+                  onClick={() => setPreference(pref)}
+                  role="menuitemradio"
+                  aria-checked={ativo}
+                >
+                  <Icone size={16} stroke={1.8} />
+                  <span>{THEME_LABELS[pref]}</span>
+                  {ativo && <span className="ud-theme-check" aria-hidden="true">✓</span>}
+                </button>
+              );
+            })}
           </div>
         </div>
 

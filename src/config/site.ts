@@ -15,7 +15,6 @@ export const siteConfig = {
   description: 'Um cursinho multidisciplinar para organizar suas aulas, praticar e acompanhar sua preparação para o ENEM, vestibulares e outras provas.',
   logo: '', // Caminho em /public, por exemplo /images/logo.svg. Vazio = símbolo de livro.
   demo: false, // Identifica amostras e desativa cobranças na demonstração comercial.
-  defaultTheme: 'light' as 'light' | 'dark',
   contacts: { email: '', whatsapp: '', instagram: '', youtube: '' },
   teachers: [
     { id: 'exatas', name: 'Nome do professor', discipline: 'Matemática e Física', photo: '', education: 'Adicione sua formação acadêmica', experience: 'Este espaço é reservado para apresentar sua trajetória e seu currículo' },

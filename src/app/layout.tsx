@@ -8,6 +8,7 @@ import { ThemeProvider } from '@/components/ThemeContext';
 import { AuthProvider } from '@/components/AuthContext';
 import { UIProvider } from '@/contexts/UIContext';
 import { Bricolage_Grotesque, Instrument_Sans, JetBrains_Mono } from 'next/font/google';
+import { themeInitScript, DEFAULT_THEME, THEME_PAPER } from '@/lib/theme';
 
 // Fontes variáveis: um arquivo cobre todos os pesos (este Turbopack recusa intervalos como '600 800').
 // Títulos 600–800
@@ -50,41 +51,28 @@ export const metadata: Metadata = {
   },
 };
 
-const themeInitScript = `
-(function() {
-  try {
-    var saved = localStorage.getItem('cursinho_theme') || localStorage.getItem('theme');
-    var theme;
-    if (saved === 'dark' || saved === 'light') {
-      theme = saved;
-    } else {
-      theme = '${siteConfig.defaultTheme}';
-    }
-    var docEl = document.documentElement;
-    docEl.setAttribute('data-theme', theme);
-    if (theme === 'dark') {
-      docEl.classList.add('dark');
-    } else {
-      docEl.classList.remove('dark');
-    }
-  } catch (e) {}
-})();
-`;
-
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
-    <html lang="pt-BR" data-lmr="lmr-pe-4c81d2" suppressHydrationWarning data-scroll-behavior="smooth" className={`${fontDisplay.variable} ${fontBody.variable} ${fontMono.variable}`}>
+    <html
+      lang="pt-BR"
+      data-lmr="lmr-pe-4c81d2"
+      data-theme={DEFAULT_THEME}
+      suppressHydrationWarning
+      data-scroll-behavior="smooth"
+      className={`${fontDisplay.variable} ${fontBody.variable} ${fontMono.variable}`}
+    >
       <head>
+        <meta name="theme-color" content={THEME_PAPER[DEFAULT_THEME]} />
         <script dangerouslySetInnerHTML={{ __html: themeInitScript }} />
       </head>
       <body>
-        <ThemeProvider>
-          <AuthProvider>
+        <AuthProvider>
+          <ThemeProvider>
             <UIProvider>
               {children}
             </UIProvider>
-          </AuthProvider>
-        </ThemeProvider>
+          </ThemeProvider>
+        </AuthProvider>
       </body>
     </html>
   );
