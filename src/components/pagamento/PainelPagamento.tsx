@@ -8,6 +8,7 @@ import { useUI } from "@/contexts/UIContext";
 import { PRECOS, PRECO_ANUAL_CHEIO, formatBRL, type PlanoPago } from "@/lib/precos";
 import { Spinner } from "@/components/Loading";
 
+import { Button } from '@/components/ui';
 type Metodo = "PIX" | "BOLETO" | "CREDIT_CARD";
 
 const METODOS: { id: Metodo; nome: string }[] = [
@@ -276,7 +277,7 @@ export default function PainelPagamento({ plano, onGerado }: { plano: PlanoPago;
               <img className="pay-qr" src={`data:image/png;base64,${pix.encodedImage}`} alt="QR Code Pix" />
               <div className="pay-copy">
                 <input className="form-input" readOnly value={pix.payload} aria-label="Código Pix copia-e-cola" />
-                <button className="btn btn-primary" onClick={handleCopyPix}>{copied ? "Copiado" : "Copiar"}</button>
+                <Button variant="primary" onClick={handleCopyPix}>{copied ? "Copiado" : "Copiar"}</Button>
               </div>
             </>
           ) : (

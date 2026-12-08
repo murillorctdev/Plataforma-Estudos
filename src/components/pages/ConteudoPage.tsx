@@ -7,6 +7,7 @@ import { CONTEUDOS_SEED, CATEGORIA_CORES } from "@/data/conteudos";
 import { Skeleton } from "@/components/Loading";
 import { IconCircleCheck, IconFileDownload } from "@tabler/icons-react";
 
+import { Button } from '@/components/ui';
 interface Props {
   conteudoId: string;
   conteudoNome?: string;
@@ -464,8 +465,8 @@ function PremiumLockScreen({
       </div>
 
       {/* Botão CTA principal */}
-      <button
-        className="btn btn-primary"
+      <Button
+        variant="primary"
         onClick={() => {
           if (isLoggedIn) {
             onOpenUpgrade?.();
@@ -473,20 +474,10 @@ function PremiumLockScreen({
             onOpenAuth("login");
           }
         }}
-        style={{
-          background: "var(--accent)",
-          border: "none",
-          padding: ".75rem 2rem",
-          fontSize: ".95rem",
-          fontWeight: 700,
-          borderRadius: 10,
-          cursor: "pointer",
-          color: "var(--accent-text)",
-          marginBottom: ".75rem",
-        }}
+        style={{ marginBottom: ".75rem" }}
       >
-        ⭐ Assinar agora — R$39/mês
-      </button>
+        Assinar agora — R$39/mês
+      </Button>
 
       {/* Link login */}
       {!isLoggedIn ? (
@@ -936,8 +927,8 @@ export default function ConteudoPage({
                 Consulte os planos para conhecer os conteúdos incluídos.
               </span>
             </div>
-            <button
-              className="btn btn-primary btn-sm"
+            <Button
+              variant="primary" size="sm"
               onClick={() => {
                 if (isLoggedIn) {
                   onOpenUpgrade?.();
@@ -947,8 +938,8 @@ export default function ConteudoPage({
               }}
               style={{ whiteSpace: "nowrap", flexShrink: 0 }}
             >
-              ⭐ Assinar Premium
-            </button>
+              Assinar Premium
+            </Button>
           </div>
         ) : null}
 
@@ -1126,22 +1117,22 @@ export default function ConteudoPage({
               >
                 <div>
                   {aulaAnterior && (
-                    <button
-                      className="btn btn-ghost btn-md"
+                    <Button
+                      variant="ghost"
                       onClick={() => irParaAula(aulaAnterior)}
                     >
                       ← Anterior
-                    </button>
+                    </Button>
                   )}
                 </div>
                 <div>
                   {aulaProxima && (
-                    <button
-                      className="btn btn-primary btn-md"
+                    <Button
+                      variant="primary"
                       onClick={() => irParaAula(aulaProxima)}
                     >
                       Próximo →
-                    </button>
+                    </Button>
                   )}
                 </div>
               </div>
@@ -1218,8 +1209,8 @@ export default function ConteudoPage({
                     style={{ display: "flex", gap: ".75rem", flexWrap: "wrap" }}
                   >
                     {isPremiumLocked ? (
-                      <button
-                        className="btn btn-primary btn-md"
+                      <Button
+                        variant="primary"
                         onClick={() => {
                           if (isLoggedIn) {
                             onOpenUpgrade?.();
@@ -1229,16 +1220,16 @@ export default function ConteudoPage({
                         }}
                       >
                         Desbloquear acesso
-                      </button>
+                      </Button>
                     ) : (
                       <>
                         {!isLoggedIn && (
-                          <button
-                            className="btn btn-ghost btn-md"
+                          <Button
+                            variant="ghost"
                             onClick={() => onOpenAuth("register")}
                           >
                             Criar conta para salvar progresso
-                          </button>
+                          </Button>
                         )}
                       </>
                     )}

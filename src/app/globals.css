@@ -809,13 +809,6 @@ h1 em {
     z-index: 1;
     width: 400px;
 }
-.dashboard-card {
-    background: var(--surface);
-    border: 1px solid var(--border);
-    border-radius: 10px;
-    padding: 1.5rem;
-    box-shadow: none !important;
-}
 .dc-header {
     display: flex;
     justify-content: space-between;
@@ -827,15 +820,6 @@ h1 em {
     font-size: 0.95rem;
     font-weight: 600;
     color: var(--text);
-}
-.dc-badge {
-    background: transparent;
-    border: 1px solid var(--accent);
-    color: var(--accent);
-    padding: 0.2rem 0.65rem;
-    border-radius: 6px;
-    font-size: 0.72rem;
-    font-weight: 600;
 }
 .dc-pi {
     margin-bottom: 0.9rem;
@@ -2414,13 +2398,6 @@ footer {
 }
 .ud-badge {
     margin-left: auto;
-    font-family: var(--font-mono);
-    font-size: .75rem;
-    font-weight: 700;
-    padding: 2px 7px;
-    border-radius: 5px;
-    background: var(--accent);
-    color: var(--accent-text);
 }
 
 /* Logout */

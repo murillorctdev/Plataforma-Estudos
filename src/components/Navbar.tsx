@@ -27,6 +27,7 @@ import "./Topbar/topbar.css";
 import type { Page } from "@/types";
 import { getModuleSlugByConteudoId } from "@/data/modules";
 
+import { Button } from '@/components/ui';
 interface TopbarData {
   nome: string;
   streak: number;
@@ -356,12 +357,12 @@ export default function Navbar({ onOpenAuth, onNavigate, onSelectConteudo }: Nav
             {isUserLoggedIn ? (
               <UserMenu className="navbar-user-menu" />
             ) : (
-              <button
-                className="btn btn-ghost btn-secondary btn-sm navbar-login-btn"
+              <Button
+                variant="secondary" size="sm" className="navbar-login-btn"
                 onClick={() => onOpenAuth("login")}
               >
                 Entrar
-              </button>
+              </Button>
             )}
           </div>
         </div>
@@ -456,55 +457,50 @@ export default function Navbar({ onOpenAuth, onNavigate, onSelectConteudo }: Nav
                 </div>
               </div>
               {!isPremium && (
-                <button
-                  className="btn btn-primary btn-sm"
+                <Button
+                  variant="primary" size="sm" width="full"
                   onClick={() => {
                     router.push("/planos");
                     setMobileMenuOpen(false);
                   }}
-                  style={{ width: "100%", marginBottom: "0.5rem" }}
+                  style={{ marginBottom: "0.5rem" }}
                 >
-                  ⭐ Upgrade Premium
-                </button>
+                  Upgrade Premium
+                </Button>
               )}
-              <button
-                className="btn btn-danger btn-sm"
+              <Button
+                variant="danger" size="sm" width="full"
                 onClick={() => {
                   logout();
                   setMobileMenuOpen(false);
                 }}
-                style={{
-                  width: "100%",
-                  background: "color-mix(in srgb, var(--coral) 10%, transparent)",
-                  border: "1px solid color-mix(in srgb, var(--coral) 20%, transparent)",
-                  color: "var(--red)",
-                }}
+               
               >
                 Sair
-              </button>
+              </Button>
             </>
           ) : (
             <div style={{ display: "flex", flexDirection: "column", gap: "0.5rem" }}>
-              <button
-                className="btn btn-ghost btn-secondary btn-sm"
+              <Button
+                variant="secondary" size="sm" width="full"
                 onClick={() => {
                   onOpenAuth("login");
                   setMobileMenuOpen(false);
                 }}
-                style={{ width: "100%" }}
+               
               >
                 Entrar
-              </button>
-              <button
-                className="btn btn-primary btn-sm"
+              </Button>
+              <Button
+                variant="primary" size="sm" width="full"
                 onClick={() => {
                   router.push("/planos");
                   setMobileMenuOpen(false);
                 }}
-                style={{ width: "100%" }}
+               
               >
                 Assinar agora
-              </button>
+              </Button>
             </div>
           )}
 

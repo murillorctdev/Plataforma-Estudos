@@ -25,6 +25,7 @@ import {
   IconDeviceDesktop,
 } from "@tabler/icons-react";
 
+import { Tag } from '@/components/ui';
 /** Extrai as iniciais do nome (até 2 letras). */
 function getInitials(nome?: string): string {
   if (!nome) return "U";
@@ -165,7 +166,7 @@ export default function UserMenu({ className = "" }: UserMenuProps) {
         >
           <IconCreditCard size={16} stroke={1.8} />
           Planos
-          {!isPremium && <span className="ud-badge">Upgrade</span>}
+          {!isPremium && <Tag className="ud-badge">Upgrade</Tag>}
         </div>
 
         {/* ── Bloco de Aprendizado & Aluno ── */}

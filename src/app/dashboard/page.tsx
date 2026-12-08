@@ -9,6 +9,7 @@ import { getModuleSlugByCategory, getModuleSlugByConteudoId } from "@/data/modul
 import type { Page } from "@/types";
 import { IconLock } from "@tabler/icons-react";
 
+import { Button } from '@/components/ui';
 export default function DashboardRoute() {
   const router = useRouter();
   const { isLoggedIn, isInitialized } = useAuth();
@@ -56,12 +57,12 @@ export default function DashboardRoute() {
           >
             Faça login para continuar
           </div>
-          <button
-            className="btn btn-primary btn-md"
+          <Button
+            variant="primary"
             onClick={() => openAuth("login")}
           >
             Entrar
-          </button>
+          </Button>
         </div>
       ) : (
         <DashboardPage

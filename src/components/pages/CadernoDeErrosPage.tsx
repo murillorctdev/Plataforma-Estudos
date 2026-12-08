@@ -8,6 +8,7 @@ import { useAuth } from "../AuthContext";
 import MathText from "../MathText";
 import { Skeleton } from "@/components/Loading";
 
+import { Button, ButtonLink } from '@/components/ui';
 interface ItemCaderno {
   exercicioId: string;
   questaoIndex: number;
@@ -92,7 +93,7 @@ function CadernoDeErros() {
       <div className="page"><section style={{ maxWidth: 760, margin: "0 auto", textAlign: "center", padding: "4rem 1rem" }}>
         <h1 style={{ fontFamily: "var(--font-display)", fontSize: "1.6rem" }}>Entre para ver seu caderno de erros</h1>
         <p style={{ color: "var(--text-dim)" }}>O caderno guarda as questões que você errou para você refazer.</p>
-        <Link className="btn btn-primary" href="/login">Entrar</Link>
+        <ButtonLink variant="primary" href="/login">Entrar</ButtonLink>
       </section></div>
     );
   }
@@ -112,12 +113,12 @@ function CadernoDeErros() {
             </p>
           </div>
           {dados && dados.resumo.noCaderno > 0 && (
-            <button
-              className="btn btn-primary"
+            <Button
+              variant="primary"
               onClick={() => router.push(`/exercicios/caderno/sessao?n=12${area ? `&area=${area}` : ""}`)}
             >
               Refazer {Math.min(12, area ? dados.total : dados.resumo.noCaderno)} {Math.min(12, area ? dados.total : dados.resumo.noCaderno) === 1 ? "questão" : "questões"}
-            </button>
+            </Button>
           )}
         </div>
 
@@ -146,7 +147,7 @@ function CadernoDeErros() {
                 <p style={{ color: "var(--text-dim)", margin: "8px 0 18px" }}>
                   {dados.resumo.recuperadas > 0 ? "Você recuperou todas as questões que errou. Continue praticando." : "Quando você errar uma questão, ela aparece aqui para refazer depois."}
                 </p>
-                <Link className="btn btn-primary" href="/exercicios">Praticar exercícios</Link>
+                <ButtonLink variant="primary" href="/exercicios">Praticar exercícios</ButtonLink>
               </div>
             ) : (
               <>
@@ -183,8 +184,8 @@ function CadernoDeErros() {
                             <div style={{ fontSize: ".74rem", color: "var(--text-dim)" }}>Último erro: {quandoTexto(q.quando)}</div>
                           </div>
                           <div style={{ display: "flex", gap: 8 }}>
-                            <button className="btn btn-secondary" onClick={() => verExplicacao(q)} aria-expanded={!!det}>{det ? "Esconder" : "Ver explicação"}</button>
-                            <button className="btn btn-primary" onClick={() => router.push(`/exercicios/caderno/sessao?exercicioId=${q.exercicioId}&q=${q.questaoIndex}`)}>Refazer</button>
+                            <Button variant="secondary" onClick={() => verExplicacao(q)} aria-expanded={!!det}>{det ? "Esconder" : "Ver explicação"}</Button>
+                            <Button variant="primary" onClick={() => router.push(`/exercicios/caderno/sessao?exercicioId=${q.exercicioId}&q=${q.questaoIndex}`)}>Refazer</Button>
                           </div>
                         </div>
                         {det === "carregando" && <Skeleton variant="panel" count={2} label="Carregando detalhes" />}
@@ -207,9 +208,9 @@ function CadernoDeErros() {
 
                 {dados.paginas > 1 && (
                   <div style={{ display: "flex", gap: 12, alignItems: "center", justifyContent: "center", fontSize: ".82rem", color: "var(--text-dim)" }}>
-                    <button className="btn btn-secondary" disabled={pagina <= 1} onClick={() => setPagina((p) => p - 1)}>Anterior</button>
+                    <Button variant="secondary" disabled={pagina <= 1} onClick={() => setPagina((p) => p - 1)}>Anterior</Button>
                     <span>Página {pagina} de {dados.paginas}</span>
-                    <button className="btn btn-secondary" disabled={pagina >= dados.paginas} onClick={() => setPagina((p) => p + 1)}>Próxima</button>
+                    <Button variant="secondary" disabled={pagina >= dados.paginas} onClick={() => setPagina((p) => p + 1)}>Próxima</Button>
                   </div>
                 )}
               </>

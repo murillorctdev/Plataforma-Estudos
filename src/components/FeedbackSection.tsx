@@ -6,6 +6,7 @@ import { useState, useEffect } from 'react';
 import { useAuth } from './AuthContext';
 import { IconCircleCheck } from "@tabler/icons-react";
 
+import { Button, Card, Tag } from '@/components/ui';
 export default function FeedbackSection() {
   const { token } = useAuth();
   const [rating, setRating] = useState(0);
@@ -86,10 +87,10 @@ export default function FeedbackSection() {
 
   if (submitted && !isEditing) {
     return (
-      <div className="dashboard-card" style={{ marginTop: '2rem' }}>
+      <Card style={{ marginTop: '2rem' }}>
         <div className="dc-header">
           <span className="dc-title">Sua Avaliação</span>
-          <span className="dc-badge">Enviado</span>
+          <Tag>Enviado</Tag>
         </div>
         <div style={{ textAlign: 'center', padding: '1rem 0' }}>
           <div style={{ color: 'var(--accent)', marginBottom: '0.5rem' }}><IconCircleCheck size={32} stroke={1.5} aria-hidden="true" /></div>
@@ -102,23 +103,23 @@ export default function FeedbackSection() {
               <span key={star} style={{ opacity: rating >= star ? 1 : 0.2 }}>★</span>
             ))}
           </div>
-          <button 
-            className="btn btn-ghost btn-secondary btn-sm" 
+          <Button 
+            variant="secondary" size="sm" 
             style={{ marginTop: '0.5rem' }}
             onClick={() => setIsEditing(true)}
           >
             Editar minha avaliação
-          </button>
+          </Button>
         </div>
-      </div>
+      </Card>
     );
   }
 
   return (
-    <div className="dashboard-card" style={{ marginTop: '2rem' }}>
+    <Card style={{ marginTop: '2rem' }}>
       <div className="dc-header">
         <span className="dc-title">Avaliações e Sugestões</span>
-        <span className="dc-badge">Feedback</span>
+        <Tag>Feedback</Tag>
       </div>
       
       <p style={{ fontSize: '0.85rem', color: 'var(--text2)', marginBottom: '1.5rem' }}>
@@ -239,6 +240,6 @@ export default function FeedbackSection() {
           {loading ? 'Enviando...' : (submitted ? 'Atualizar minha avaliação' : 'Enviar avaliação')}
         </button>
       </form>
-    </div>
+    </Card>
   );
 }

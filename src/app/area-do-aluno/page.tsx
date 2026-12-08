@@ -7,9 +7,10 @@ import { useAuth } from "@/components/AuthContext";
 import { useProgress } from "@/hooks/useProgress";
 import { useStreak } from "@/hooks/useStreak";
 import { useUI } from "@/contexts/UIContext";
-import { IconBook2, IconPencil, IconLayoutDashboard, IconChartBar, IconPlayerPlay, IconFlame, IconAward, IconArrowRight, IconNotebook, IconSchool } from "@tabler/icons-react";
+import { IconBook2, IconPencil, IconLayoutDashboard, IconChartBar, IconPlayerPlay, IconFlame, IconAward, IconArrowRight, IconNotebook, IconSchool, IconClock } from "@tabler/icons-react";
 import type { Page } from "@/types";
 
+import { Button, ButtonLink } from '@/components/ui';
 export default function AreaDoAlunoRoute() {
   const router = useRouter();
   const { user, isLoggedIn, isInitialized } = useAuth();
@@ -46,9 +47,9 @@ export default function AreaDoAlunoRoute() {
           <p style={{ color: "var(--text-dim)", maxWidth: "420px", fontSize: "0.92rem", margin: 0 }}>
             Acesse seus cursos, caderno de questões, simulados e metas de estudo personalizadas.
           </p>
-          <button className="btn btn-primary btn-md" onClick={() => openAuth("login")}>
+          <Button variant="primary" onClick={() => openAuth("login")}>
             Entrar na minha conta
-          </button>
+          </Button>
         </div>
       </SiteShell>
     );
@@ -89,27 +90,27 @@ export default function AreaDoAlunoRoute() {
           </div>
 
           <div style={{ display: "flex", gap: "0.75rem", flexWrap: "wrap" }}>
-            <Link
+            <ButtonLink
               href="/cursos"
-              className="btn btn-primary btn-md"
-              style={{ display: "inline-flex", alignItems: "center", gap: "8px" }}
+              variant="primary"
+             
             >
               <IconPlayerPlay size={18} /> Continuar Estudando
-            </Link>
-            <Link
+            </ButtonLink>
+            <ButtonLink
               href="/exercicios"
-              className="btn btn-ghost btn-secondary btn-md"
-              style={{ display: "inline-flex", alignItems: "center", gap: "8px" }}
+              variant="secondary"
+             
             >
               <IconPencil size={18} /> Questões
-            </Link>
-            <Link
+            </ButtonLink>
+            <ButtonLink
               href="/exercicios?tab=simulados"
-              className="btn btn-ghost btn-secondary btn-md"
-              style={{ display: "inline-flex", alignItems: "center", gap: "8px", border: "1px solid var(--accent)", color: "var(--accent)" }}
+              variant="secondary"
+             
             >
-              ⏱ Simulados
-            </Link>
+              <IconClock size={18} stroke={1.6} aria-hidden="true" /> Simulados
+            </ButtonLink>
           </div>
         </div>
 

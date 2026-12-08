@@ -11,6 +11,7 @@ import { formatBRL } from "@/lib/precos";
 import type { Page } from "@/types";
 import { IconCamera } from "@tabler/icons-react";
 
+import { Button } from '@/components/ui';
 interface Props {
   onNavigate: (p: Page) => void;
   onOpenUpgrade?: () => void;
@@ -473,14 +474,14 @@ export default function SettingsPage({ onNavigate, onOpenUpgrade }: Props) {
               {nomeMsg.text}
             </div>
           )}
-          <button
+          <Button
             type="submit"
             disabled={savingNome}
-            className="btn btn-primary btn-sm"
+            variant="primary" size="sm"
             style={{ alignSelf: "flex-start", marginTop: "4px" }}
           >
             {savingNome ? "Salvando..." : "Salvar Alterações"}
-          </button>
+          </Button>
         </form>
       </div>
 
@@ -638,26 +639,15 @@ export default function SettingsPage({ onNavigate, onOpenUpgrade }: Props) {
             </p>
           </div>
           {!isPremium && (
-            <button
+            <Button
               onClick={() => {
                 if (onOpenUpgrade) onOpenUpgrade();
                 else onNavigate("planos");
               }}
-              className="btn"
-              style={{
-                background: "var(--accent)",
-                color: "#fff",
-                border: "none",
-                fontWeight: 600,
-                fontSize: "0.9rem",
-                padding: "10px 20px",
-                borderRadius: "8px",
-                boxShadow: "0 4px 15px rgba(124,58,237,0.25)",
-                cursor: "pointer",
-              }}
+              variant="primary"
             >
               Fazer upgrade
-            </button>
+            </Button>
           )}
         </div>
 

@@ -3,6 +3,7 @@
 import { useState } from 'react';
 import { IconPlayerPlay, IconPercentage } from '@tabler/icons-react';
 
+import { Button } from '@/components/ui';
 export default function StudentPreview() {
   const [expanded, setExpanded] = useState(false);
 
@@ -14,10 +15,10 @@ export default function StudentPreview() {
     </div>
     <div className="sc-demo-lesson-body">
       <h2 id="demo-lesson-title">Porcentagem na prática</h2>
-      <button type="button" className="sc-button" aria-expanded={expanded} aria-controls="demo-lesson-example" onClick={() => setExpanded(!expanded)}>
+      <Button type="button" variant="primary" aria-expanded={expanded} aria-controls="demo-lesson-example" onClick={() => setExpanded(!expanded)}>
         <IconPlayerPlay size={18} aria-hidden="true" />
         {expanded ? 'Recolher exemplo' : 'Experimentar uma aula'}
-      </button>
+      </Button>
       {expanded && <div id="demo-lesson-example" className="sc-lesson-example">
         <p>Um produto custa <strong>R$ 150</strong> e está com <strong>20% de desconto</strong>.</p>
         <dl>

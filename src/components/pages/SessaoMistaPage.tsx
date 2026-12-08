@@ -6,6 +6,7 @@ import { useAuth } from "../AuthContext";
 import MathText from "../MathText";
 import { IconSearch } from "@tabler/icons-react";
 
+import { Button } from '@/components/ui';
 interface QuestaoMista {
   exercicioId: string;
   questaoIndex: number;
@@ -147,13 +148,13 @@ export default function SessaoMistaPage({ areaId, voltarHref, revisaoKey, cadern
                 : aviso || (doCaderno ? "Seu caderno de erros está vazio" : revisaoKey ? "Esta revisão ainda não tem questões" : "Ainda não há questões suficientes nesta área")}
             </h3>
             {soPremium && (
-              <button className="btn btn-primary" onClick={() => router.push("/planos")} style={{ marginTop: "1rem", marginRight: ".5rem" }}>
+              <Button variant="primary" onClick={() => router.push("/planos")} style={{ marginTop: "1rem", marginRight: ".5rem" }}>
                 Ver planos
-              </button>
+              </Button>
             )}
-            <button className="btn btn-secondary" onClick={() => router.push(backHref)} style={{ marginTop: "1rem" }}>
+            <Button variant="secondary" onClick={() => router.push(backHref)} style={{ marginTop: "1rem" }}>
               ← Voltar
-            </button>
+            </Button>
           </div>
         </section>
       </div>
@@ -174,17 +175,17 @@ export default function SessaoMistaPage({ areaId, voltarHref, revisaoKey, cadern
             </p>
             <div style={{ display: "flex", gap: ".75rem", justifyContent: "center" }}>
               {revisaoKey || doCaderno ? (
-                <button className="btn btn-primary" onClick={() => router.push(backHref)}>
+                <Button variant="primary" onClick={() => router.push(backHref)}>
                   {doCaderno ? "Voltar ao caderno" : "Voltar ao plano"}
-                </button>
+                </Button>
               ) : (
                 <>
-                  <button className="btn btn-secondary" onClick={() => router.push(backHref)}>
+                  <Button variant="secondary" onClick={() => router.push(backHref)}>
                     Voltar para {areaTitulo}
-                  </button>
-                  <button className="btn btn-primary" onClick={() => window.location.reload()}>
+                  </Button>
+                  <Button variant="primary" onClick={() => window.location.reload()}>
                     Praticar mais 10
-                  </button>
+                  </Button>
                 </>
               )}
             </div>
@@ -246,13 +247,13 @@ export default function SessaoMistaPage({ areaId, voltarHref, revisaoKey, cadern
 
           <div className="sm-acoes">
             {!showFeedback ? (
-              <button className="btn btn-primary" disabled={!selecionada || verificando} onClick={handleVerificar}>
+              <Button variant="primary" disabled={!selecionada || verificando} onClick={handleVerificar}>
                 {verificando ? "Verificando..." : "Verificar resposta"}
-              </button>
+              </Button>
             ) : (
-              <button className="btn btn-primary" onClick={handleProxima}>
+              <Button variant="primary" onClick={handleProxima}>
                 {idx < questoes.length - 1 ? "Próxima questão →" : "Ver resultado →"}
-              </button>
+              </Button>
             )}
           </div>
         </div>

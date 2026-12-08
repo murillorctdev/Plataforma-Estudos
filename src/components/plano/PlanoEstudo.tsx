@@ -34,6 +34,7 @@ import RitmoDoPlano from "./RitmoDoPlano";
 import "./plano.css";
 import { Skeleton } from "@/components/Loading";
 
+import { Tag } from '@/components/ui';
 type Aba = "semana" | "plano";
 
 export default function PlanoEstudo() {
@@ -645,10 +646,10 @@ function LinhaSemana({ s, atual, passou }: { s: SemanaPlanoUI; atual: boolean; p
         <div className="nums">{temas} {temas === 1 ? "tema" : "temas"} · {aulas} aulas{revisoes ? ` · ${revisoes} ${revisoes === 1 ? "revisão" : "revisões"}` : ""} · {feitos}/{conta.length} feitos</div>
       </div>
       <div className="badges">
-        {atual && <span className="pl-badge now">Esta semana</span>}
-        {completa && <span className="pl-badge ok">Concluída</span>}
-        {reta && <span className="pl-badge sim">Simulado</span>}
-        {s.final && <span className="pl-badge fin">Semana da prova</span>}
+        {atual && <Tag>Esta semana</Tag>}
+        {completa && <Tag tone="ok">Concluída</Tag>}
+        {reta && <Tag>Simulado</Tag>}
+        {s.final && <Tag tone="warning">Semana da prova</Tag>}
       </div>
     </div>
   );

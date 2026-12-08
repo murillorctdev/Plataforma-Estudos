@@ -4,6 +4,7 @@ import { MODULOS_DEMO } from '@/data/modulosDemo';
 import videos from '@/data/modulosDemo.videos.json';
 import padrao from '@/data/modulosDemo.padrao.json';
 
+import { Tag } from '@/components/ui';
 type Video = { url: string; titulo: string; canal: string; duracao: string };
 const VIDEOS = videos as Record<string, Video>;
 /** Vídeo geral da matéria, usado enquanto a aula não tem um vídeo específico. */
@@ -27,7 +28,7 @@ export default function ModulosDemo({ slug, nome }: { slug: string; nome: string
   const d = MODULOS_DEMO.find(x => x.slug === slug);
   if (!d) return null;
   return <div className="sc-demo-curriculum">
-    <span className="sc-pill">Conteúdo demonstrativo</span>
+    <Tag>Conteúdo demonstrativo</Tag>
     <h3>10 módulos para começar {nome.toLowerCase()}</h3>
     <p>Aulas de amostra com vídeos públicos do YouTube, para mostrar como o curso fica organizado.</p>
     {d.modulos.map((mod, i) => <details key={mod.nome}>

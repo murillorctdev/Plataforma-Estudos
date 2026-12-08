@@ -4,6 +4,7 @@ import React, { useState } from "react";
 import type { ExercicioComProgresso, Page } from "@/types";
 import { IconLock } from "@tabler/icons-react";
 
+import { Button } from '@/components/ui';
 export interface ExerciseCardProps {
   ex: ExercicioComProgresso;
   cor?: string;
@@ -195,25 +196,16 @@ export default function ExerciseCard({
         </div>
 
         {/* Botão */}
-        <button
-          className="btn btn-primary"
-          style={{
-            width: "100%",
-            marginTop: "12px",
-            padding: "8px 12px",
-            fontSize: "0.875rem",
-            fontWeight: 600,
-            borderRadius: "6px",
-            cursor: "pointer",
-            boxShadow: "none",
-          }}
+        <Button
+          variant="primary" width="full"
+          style={{ marginTop: "12px" }}
         >
           {ex.status === "Não iniciado"
             ? "Iniciar exercício"
             : ex.status === "Em andamento"
             ? "Continuar exercício"
             : "Refazer exercício"}
-        </button>
+        </Button>
       </div>
     </div>
   );

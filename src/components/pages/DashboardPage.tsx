@@ -8,6 +8,7 @@ import type { Categoria, Page } from "@/types";
 import { CONTEUDOS_SEED, CATEGORIA_CORES } from "@/data/conteudos";
 import FeedbackSection from "../FeedbackSection";
 
+import { Card, Tag } from '@/components/ui';
 /**
  * Safe helper to get categoria color with proper type checking
  * @param cat - Category value (any type)
@@ -147,8 +148,8 @@ export default function DashboardPage({ onNavigate, onSelectConteudo, onSelectAu
           </div>
 
           {sugestao?.proximaAula && (
-            <div
-              className="dashboard-card progress-card"
+            <Card
+              className="progress-card"
               style={{
                 maxWidth: 380,
                 margin: 0,
@@ -160,7 +161,7 @@ export default function DashboardPage({ onNavigate, onSelectConteudo, onSelectAu
                 <span className="dc-title" style={{ fontSize: "0.85rem" }}>
                   Próxima aula
                 </span>
-                <span className="dc-badge">Continuar</span>
+                <Tag>Continuar</Tag>
               </div>
               <div
                 className="dc-lesson next-lesson-card"
@@ -178,7 +179,7 @@ export default function DashboardPage({ onNavigate, onSelectConteudo, onSelectAu
                 </div>
                 <div className="dc-lesson-play" />
               </div>
-            </div>
+            </Card>
           )}
         </div>
 

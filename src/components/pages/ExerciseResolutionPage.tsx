@@ -8,6 +8,7 @@ import { IconSun, IconMoon, IconBulb } from "@tabler/icons-react";
 import MathText from "../MathText";
 import { Skeleton } from "@/components/Loading";
 
+import { Button } from '@/components/ui';
 /* ── Animações ─────────────────────────────────────────── */
 const GLOBAL_CSS = `
 @keyframes exPulse{0%,100%{transform:scale(1)}50%{transform:scale(1.03)}}
@@ -430,8 +431,8 @@ export default function ExerciseResolutionPage({ exerciseId, onBack }: Props) {
             {bloqueio.totalQuestoes ? `São ${bloqueio.totalQuestoes} questões comentadas` : "As questões comentadas"}{bloqueio.conteudo?.nome ? ` de ${bloqueio.conteudo.nome}` : ""}, liberadas para quem assina o Premium.
           </p>
           <div style={{ display: "flex", flexDirection: "column", gap: ".6rem" }}>
-            <button className="btn btn-primary btn-lg" onClick={() => router.push("/planos")}>Ver planos</button>
-            <button className="btn btn-ghost btn-secondary btn-lg" onClick={() => { stopTimer(); onBack(); }}>Voltar</button>
+            <Button variant="primary" size="lg" onClick={() => router.push("/planos")}>Ver planos</Button>
+            <Button variant="secondary" size="lg" onClick={() => { stopTimer(); onBack(); }}>Voltar</Button>
           </div>
         </div>
       </div>

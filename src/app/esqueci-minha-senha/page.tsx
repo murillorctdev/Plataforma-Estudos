@@ -5,6 +5,7 @@ import { IconMail, IconArrowLeft, IconCheck } from '@tabler/icons-react';
 import Link from 'next/link';
 import './forgotPassword.css';
 
+import { Button } from '@/components/ui';
 export default function EsqueciMinhaSenha() {
   const [email, setEmail] = useState('');
   const [loading, setLoading] = useState(false);
@@ -71,9 +72,9 @@ export default function EsqueciMinhaSenha() {
               />
             </div>
 
-            <button type="submit" disabled={loading} className="submit-btn primary-btn">
+            <Button type="submit" disabled={loading} variant="primary">
               {loading ? 'Enviando...' : 'Enviar link de redefinição'}
-            </button>
+            </Button>
           </form>
         )}
       </div>

@@ -4,6 +4,7 @@ import React, { useState } from "react";
 import type { ConteudoComProgresso, Page } from "@/types";
 import { IconLock } from "@tabler/icons-react";
 
+import { Button } from '@/components/ui';
 export interface ConteudoCard extends ConteudoComProgresso {
   totalmenteGratuito?: boolean;
 }
@@ -52,8 +53,6 @@ export default function CourseCard({
 
   // Determinar texto, ação e estilo do botão
   let buttonText = "Começar agora";
-  let buttonBg = "var(--accent)";
-  let buttonColor = "var(--accent-text)";
   let handleAction = () => onSelectConteudo(c._id, c.nome);
 
   if (hasUnlimitedAccess) {
@@ -241,24 +240,12 @@ export default function CourseCard({
         </div>
 
         {/* 4. Botão */}
-        <button
-          className="btn btn-primary"
-          style={{
-            width: "100%",
-            marginTop: "12px",
-            background: buttonBg,
-            color: buttonColor,
-            border: "1px solid transparent",
-            fontSize: "0.875rem",
-            fontWeight: 600,
-            padding: "8px 12px",
-            borderRadius: "6px",
-            cursor: "pointer",
-            boxShadow: "none",
-          }}
+        <Button
+          variant="primary" width="full"
+          style={{ marginTop: "12px" }}
         >
           {buttonText}
-        </button>
+        </Button>
       </div>
     </div>
   );

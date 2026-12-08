@@ -208,11 +208,6 @@ html.dark {
 .pl-wk .subs span { display: inline-flex; align-items: center; gap: .35rem; }
 .pl-wk .nums { font-family: var(--font-mono); font-size: .75rem; color: var(--text-dim); }
 .pl-wk .badges { display: flex; gap: .35rem; justify-content: flex-end; flex-wrap: wrap; }
-.pl-badge { font-size: .75rem; font-weight: 600; padding: .15rem .5rem; border-radius: 6px; white-space: nowrap; }
-.pl-badge.now { background: var(--accent); color: var(--accent-text); }
-.pl-badge.sim { background: var(--bg3); color: var(--text); border: 1px solid var(--border); }
-.pl-badge.ok { background: color-mix(in srgb, var(--green) 14%, transparent); color: var(--green); }
-.pl-badge.fin { background: color-mix(in srgb, var(--green) 14%, transparent); color: var(--green); }
 .pl-wk.cur { background: var(--pl-soft); }
 .pl-wk.pass { opacity: .7; }
 @media (max-width: 560px) {

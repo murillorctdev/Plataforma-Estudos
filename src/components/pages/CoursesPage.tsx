@@ -10,6 +10,7 @@ import type { ConteudoCard } from "../CourseCard";
 import { Skeleton } from "@/components/Loading";
 import { IconLock, IconFolders, IconBooks, IconPlayerPlay, IconBulb } from "@tabler/icons-react";
 
+import { Button } from '@/components/ui';
 interface Props {
   onNavigate: (p: Page) => void;
   onOpenAuth: (tab: "login" | "register") => void;
@@ -497,18 +498,13 @@ export default function CoursesPage({ onNavigate, onOpenAuth, onOpenUpgrade }: P
                 Acesse conteúdos gratuitos ou faça upgrade para liberar todas as aulas de todos os módulos.
               </span>
             </div>
-            <button
-              className="btn btn-secondary"
+            <Button
+              variant="secondary"
               onClick={() => onNavigate("planos")}
-              style={{
-                marginLeft: "auto",
-                flexShrink: 0,
-                fontSize: "0.82rem",
-                padding: "6px 12px",
-              }}
+              style={{ marginLeft: "auto", flexShrink: 0 }}
             >
               Ver planos
-            </button>
+            </Button>
           </div>
         )}
 

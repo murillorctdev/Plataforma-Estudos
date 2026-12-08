@@ -1,6 +1,7 @@
 ﻿"use client";
 import { useState } from "react";
 
+import { Button } from '@/components/ui';
 interface Props {
   onConfirm: () => void;
   onClose: () => void;
@@ -36,20 +37,20 @@ export function DeleteAccountModal({ onConfirm, onClose, loading }: Props) {
           spellCheck={false}
         />
         <div className="modal-actions">
-          <button
+          <Button
             onClick={onClose}
             disabled={loading}
-            className="btn btn-ghost btn-sm"
+            variant="ghost" size="sm"
           >
             Cancelar
-          </button>
-          <button
+          </Button>
+          <Button
             disabled={!isValid || loading}
             onClick={onConfirm}
-            className="btn-danger"
+            variant="danger"
           >
             {loading ? "Excluindo..." : "Excluir permanentemente"}
-          </button>
+          </Button>
         </div>
       </div>
     </div>

@@ -11,6 +11,7 @@ import { EXERCICIOS_SEED } from "@/data/exercicios";
 import { SIMULADOS_SEED } from "@/data/simulados";
 import { IconClock, IconSparkles, IconLock, IconCheck, IconRotate, IconBooks, IconBulb } from "@tabler/icons-react";
 
+import { Button } from '@/components/ui';
 interface Props {
   onNavigate: (p: Page) => void;
   onOpenAuth: (tab: "login" | "register") => void;
@@ -774,18 +775,13 @@ export default function ExercisesPage({ onNavigate, onOpenAuth, onOpenUpgrade }:
                   : "Os simulados cronometrados são exclusivos para alunos do plano Premium."}
               </span>
             </div>
-            <button
-              className="btn btn-secondary"
+            <Button
+              variant="secondary"
               onClick={() => (onOpenUpgrade ? onOpenUpgrade() : onNavigate("planos"))}
-              style={{
-                marginLeft: "auto",
-                flexShrink: 0,
-                fontSize: "0.82rem",
-                padding: "6px 12px",
-              }}
+              style={{ marginLeft: "auto", flexShrink: 0 }}
             >
               Ver planos
-            </button>
+            </Button>
           </div>
         )}
 

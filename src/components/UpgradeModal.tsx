@@ -4,6 +4,7 @@ import React from "react";
 import { siteConfig } from '@/config/site';
 import type { PlanType } from "@/types";
 
+import { Button, Tag } from '@/components/ui';
 interface Props {
   isOpen: boolean;
   onClose: () => void;
@@ -12,7 +13,7 @@ interface Props {
 
 export default function UpgradeModal({ isOpen, onClose, onSelectPlan }: Props) {
   if (!isOpen) return null;
-  if (siteConfig.demo) return <div className="sc-modal-backdrop" onClick={e=>{if(e.target===e.currentTarget)onClose()}}><div role="dialog" aria-modal="true" aria-labelledby="demo-plan-title" className="sc-demo-dialog"><button onClick={onClose} aria-label="Fechar" className="sc-dialog-close">×</button><span className="sc-pill">Demonstração comercial</span><h2 id="demo-plan-title">Conheça os planos do cursinho</h2><p>Os planos apresentados são exemplos. A equipe definirá os valores e os conteúdos incluídos. Nenhuma cobrança será criada nesta demonstração.</p><button className="sc-button" onClick={()=>onSelectPlan('mensal')}>Explorar os planos →</button></div></div>;
+  if (siteConfig.demo) return <div className="sc-modal-backdrop" onClick={e=>{if(e.target===e.currentTarget)onClose()}}><div role="dialog" aria-modal="true" aria-labelledby="demo-plan-title" className="sc-demo-dialog"><button onClick={onClose} aria-label="Fechar" className="sc-dialog-close">×</button><Tag>Demonstração comercial</Tag><h2 id="demo-plan-title">Conheça os planos do cursinho</h2><p>Os planos apresentados são exemplos. A equipe definirá os valores e os conteúdos incluídos. Nenhuma cobrança será criada nesta demonstração.</p><Button variant="primary" onClick={()=>onSelectPlan('mensal')}>Explorar os planos →</Button></div></div>;
 
   return (
     <div
@@ -167,27 +168,16 @@ export default function UpgradeModal({ isOpen, onClose, onSelectPlan }: Props) {
               </ul>
             </div>
 
-            <button
-              className="btn btn-secondary"
-              style={{
-                width: "100%",
-                padding: "12px",
-                borderRadius: "6px",
-                border: "1px solid var(--border)",
-                background: "transparent",
-                color: "var(--text)",
-                fontWeight: 600,
-                fontSize: "0.9rem",
-                cursor: "pointer",
-                transition: "color 0.15s ease, background-color 0.15s ease, border-color 0.15s ease, box-shadow 0.15s ease, opacity 0.15s ease, transform 0.15s ease",
-              }}
+            <Button
+              variant="secondary" width="full"
+             
               onClick={(e) => {
                 e.stopPropagation();
                 onSelectPlan("mensal");
               }}
             >
               Assinar Plano Mensal
-            </button>
+            </Button>
           </div>
 
           {/* Plano Anual */}
@@ -293,28 +283,16 @@ export default function UpgradeModal({ isOpen, onClose, onSelectPlan }: Props) {
               </ul>
             </div>
 
-            <button
-              className="btn btn-primary"
-              style={{
-                width: "100%",
-                padding: "12px",
-                borderRadius: "6px",
-                border: "none",
-                background: "var(--accent)",
-                color: "var(--accent-text)",
-                fontWeight: 600,
-                fontSize: "0.9rem",
-                cursor: "pointer",
-                boxShadow: "none",
-                transition: "opacity 0.15s ease",
-              }}
+            <Button
+              variant="primary" width="full"
+             
               onClick={(e) => {
                 e.stopPropagation();
                 onSelectPlan("anual");
               }}
             >
               Assinar Plano Anual
-            </button>
+            </Button>
           </div>
         </div>
       </div>

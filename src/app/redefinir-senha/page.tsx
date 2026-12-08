@@ -7,6 +7,7 @@ import Link from 'next/link';
 import './resetPassword.css';
 import { Spinner } from "@/components/Loading";
 
+import { Button } from '@/components/ui';
 function RedefinirSenhaContent() {
   const searchParams = useSearchParams();
   const router = useRouter();
@@ -126,13 +127,13 @@ function RedefinirSenhaContent() {
             />
           </div>
 
-          <button 
+          <Button 
             type="submit" 
             disabled={loading || !token} 
-            className="submit-btn primary-btn"
+            variant="primary"
           >
             {loading ? 'Salvando...' : 'Salvar Nova Senha'}
-          </button>
+          </Button>
         </form>
       )}
     </div>
