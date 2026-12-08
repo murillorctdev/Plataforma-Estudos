@@ -1,0 +1,23 @@
+/* Só a moldura da galeria /dev/ui; os componentes usam ui.css. */
+.gal { min-height: 100vh; }
+.gal-top { padding: 24px 32px; display: flex; flex-wrap: wrap; align-items: baseline; gap: 8px 24px; border-bottom: var(--border-line); }
+.gal-top h1 { margin: 0; font: 600 24px/1.2 var(--font-display); }
+.gal-top p { margin: 0; color: var(--ink-soft); font-size: 14px; }
+.gal-top nav { display: flex; gap: 16px; margin-left: auto; font-size: 14px; }
+.gal-top nav a { color: var(--pen); }
+.gal-tema { padding: 32px; border-bottom: var(--border-line); scroll-margin-top: 0; }
+.gal-tema-titulo { margin: 0 0 20px; font: 600 28px/1.15 var(--font-display); letter-spacing: -0.02em; }
+.gal-grade { display: grid; grid-template-columns: repeat(auto-fill, minmax(340px, 1fr)); gap: 20px; align-items: start; }
+.gal-bloco { display: flex; flex-direction: column; gap: 12px; min-width: 0; }
+.gal-bloco[data-largo] { grid-column: 1 / -1; }
+.gal-bloco-titulo { margin: 0; font: 500 13px/1.3 var(--font-body); color: var(--ink-soft); }
+.gal-linha { display: flex; flex-wrap: wrap; align-items: center; gap: 12px; }
+.gal-linha-justa { gap: 8px; }
+.gal-suave { color: var(--ink-soft); font-size: 14px; margin: 0; }
+.gal-grande { font-size: 32px; line-height: 1; }
+.gal-pauta { line-height: 1.75rem; padding: 4px 0; }
+.gal-esqueleto { display: flex; flex-direction: column; gap: 10px; padding: 16px; border: var(--border-line); border-radius: var(--radius-card); background: var(--sheet); }
+@media (max-width: 640px) {
+    .gal-top, .gal-tema { padding: 20px 16px; }
+    .gal-grade { grid-template-columns: minmax(0, 1fr); }
+}

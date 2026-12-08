@@ -1,12 +1,14 @@
 /* ══════════════════════════════════════════════════════════
    IDENTIDADE SEU CURSINHO — FUNDAÇÃO
    Fontes: next/font em src/app/layout.tsx (--font-display, --font-body, --font-mono).
-   Temas: <html data-theme="caderno | lousa | madrugada | foco">, aplicado por
-   src/lib/theme.ts (script inline) e src/components/ThemeContext.tsx.
+   Temas: data-theme="caderno | lousa | madrugada | foco" no <html>, aplicado por
+   src/lib/theme.ts (script inline) e src/components/ThemeContext.tsx. Os seletores
+   valem em qualquer elemento, para prévias com outro tema (ex.: /dev/ui).
    ══════════════════════════════════════════════════════════ */
 
 /* ── Base comum a todos os temas ─────────────────────────── */
-:root {
+:root,
+[data-theme] {
     /* Cores por área do conhecimento */
     --area-linguagens: #C2396B;
     --area-humanas: #A14E22;
@@ -40,7 +42,7 @@
 
 /* ── caderno (padrão, claro) ─────────────────────────────── */
 :root,
-html[data-theme="caderno"] {
+[data-theme="caderno"] {
     color-scheme: light;
     --paper: #F7F4EC;
     --sheet: #FFFFFF;
@@ -61,7 +63,7 @@ html[data-theme="caderno"] {
 }
 
 /* ── lousa (escuro esverdeado) ───────────────────────────── */
-html[data-theme="lousa"] {
+[data-theme="lousa"] {
     color-scheme: dark;
     --paper: #0E1A17;
     --sheet: #15241F;
@@ -88,7 +90,7 @@ html[data-theme="lousa"] {
 }
 
 /* ── madrugada (escuro neutro) ───────────────────────────── */
-html[data-theme="madrugada"] {
+[data-theme="madrugada"] {
     color-scheme: dark;
     --paper: #0F1115;
     --sheet: #1A1D23;
@@ -116,7 +118,7 @@ html[data-theme="madrugada"] {
 }
 
 /* ── foco (alto contraste) ───────────────────────────────── */
-html[data-theme="foco"] {
+[data-theme="foco"] {
     color-scheme: light;
     font-size: 112%;
     --paper: #FFFFFF;
@@ -139,22 +141,22 @@ html[data-theme="foco"] {
     --dur-fast: 0ms;
     --dur: 0ms;
 }
-html[data-theme="foco"] a {
+[data-theme="foco"] a {
     text-decoration: underline !important;
     text-underline-offset: 0.18em;
 }
-html[data-theme="foco"] *,
-html[data-theme="foco"] *::before,
-html[data-theme="foco"] *::after {
+[data-theme="foco"] *,
+[data-theme="foco"] *::before,
+[data-theme="foco"] *::after {
     transition: none !important;
     animation: none !important;
 }
 
 /* ── Apelidos antigos ─────────────────────────────────────
    legado, remover na etapa final: as telas ainda usam estes nomes.
-   Declarados junto do tema para resolver no próprio <html>. */
+   Declarados junto do tema para resolver no mesmo elemento que o define. */
 :root,
-html[data-theme] {
+[data-theme] {
     --bg: var(--paper);                 /* legado, remover na etapa final */
     --bg2: color-mix(in srgb, var(--ink) 4%, var(--paper));  /* legado, remover na etapa final */
     --bg3: color-mix(in srgb, var(--ink) 8%, var(--paper));  /* legado, remover na etapa final */
@@ -232,23 +234,16 @@ button {
 
 /* ── Utilitários da identidade ────────────────────────────── */
 
-/* Marca-texto inclinado atrás da palavra */
+/* Marca-texto inclinado atrás da palavra. Faixa em gradiente (acompanha a
+   quebra de linha); cobre quase toda a altura da letra para o texto escuro
+   (--marker-ink) nunca ficar sobre o fundo escuro dos temas lousa/madrugada. */
 .marca-texto {
-    position: relative;
-    isolation: isolate;
     color: var(--marker-ink);
-    padding-inline: 0.12em;
+    background-image: linear-gradient(176deg, transparent 6%, var(--marker-fill) 6%, var(--marker-fill) 96%, transparent 96%);
+    border-radius: 0.25em 0.15em 0.3em 0.2em;
+    padding-inline: 0.15em;
     -webkit-box-decoration-break: clone;
     box-decoration-break: clone;
-}
-.marca-texto::before {
-    content: "";
-    position: absolute;
-    inset: 0.08em -0.06em 0.02em;
-    z-index: -1;
-    background: var(--marker-fill);
-    border-radius: 0.2em;
-    transform: rotate(-1.5deg) skewX(-8deg);
 }
 
 /* Linhas de caderno ao fundo */

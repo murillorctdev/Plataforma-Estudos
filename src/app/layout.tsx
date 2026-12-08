@@ -2,6 +2,7 @@ import type { Metadata } from 'next';
 import './globals.css';
 import './cursinho.css';
 import './loading-states.css';
+import '@/components/ui/ui.css';
 import { siteConfig } from '@/config/site';
 import 'katex/dist/katex.min.css';
 import { ThemeProvider } from '@/components/ThemeContext';
