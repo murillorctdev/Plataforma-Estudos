@@ -149,3 +149,21 @@ test('progresso distingue aula visitada de aula concluída e retorna última vis
   assert.equal(result.data[0].ultimaAula.concluida, false);
   assert.equal(result.data[0].proximaAula.id, 'a2');
 });
+
+test('XP: aula 20, questão certa 5, simulado entregue 100, contado só para o aluno do token', async () => {
+  const filtros = [];
+  const modelo = (n) => ({ countDocuments: async (f) => { filtros.push(f); return n; } });
+  const { calcularXP, somarXP, XP_POR } = load('src/lib/xp.ts', {
+    '@/lib/models': { ProgressoModel: modelo(3), ExercicioRespostaModel: modelo(14), SimuladoTentativaModel: modelo(2) },
+  });
+  assert.deepEqual({ ...XP_POR }, { aulaConcluida: 20, questaoCerta: 5, simuladoEntregue: 100 });
+  assert.equal(somarXP({ aulasConcluidas: 0, questoesCertas: 0, simuladosEntregues: 0 }), 0);
+  const r = await calcularXP('aluno-1');
+  assert.equal(r.xp, 3 * 20 + 14 * 5 + 2 * 100);
+  assert.deepEqual({ ...r }, { xp: 330, aulasConcluidas: 3, questoesCertas: 14, simuladosEntregues: 2 });
+  assert.deepEqual(filtros.map((f) => ({ ...f })), [
+    { user_id: 'aluno-1', concluido: true },
+    { user_id: 'aluno-1', correta: true },
+    { user_id: 'aluno-1' },
+  ]);
+});

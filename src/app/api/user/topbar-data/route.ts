@@ -2,6 +2,7 @@ import { NextResponse } from 'next/server';
 import { connectDB } from '@/lib/database';
 import { UserModel, AppNotificationModel, NotificationReadModel, NotificationDismissedModel } from '@/lib/models';
 import { verifyToken } from '@/lib/auth';
+import { calcularXP } from '@/lib/xp';
 
 export async function GET(req: Request) {
   try {
@@ -23,6 +24,16 @@ export async function GET(req: Request) {
     if (!user) {
       return NextResponse.json({ error: 'Usuário não encontrado' }, { status: 404 });
     }
+
+    // XP em paralelo com as consultas de avisos; id sempre do token verificado.
+    // Se falhar, o topo segue sem o número em vez de quebrar.
+    const xpPromise = calcularXP(String(user._id)).then(
+      (r) => r.xp,
+      (err) => {
+        console.error('Erro ao calcular XP:', err);
+        return null;
+      },
+    );
 
     // Calcula e ajusta o streak no momento da visualização se necessário
     const agora = new Date();
@@ -112,9 +123,12 @@ export async function GET(req: Request) {
       };
     });
 
+    const xp = await xpPromise;
+
     return NextResponse.json({
       nome: user.nome,
       streak: streakDisplay,
+      ...(xp === null ? {} : { xp }),
       notifications,
       unreadCount,
     });

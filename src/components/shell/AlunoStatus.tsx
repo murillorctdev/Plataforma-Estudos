@@ -10,7 +10,7 @@ import { Button } from '@/components/ui/Button';
 
 type TopbarData = {
   streak: number;
-  /** Só aparece quando a API passar a calcular XP. */
+  /** Calculado no servidor (src/lib/xp.ts); ausente se o cálculo falhar. */
   xp?: number;
   unreadCount: number;
   notifications: [];
