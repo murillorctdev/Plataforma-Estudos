@@ -1,5 +1,3 @@
-@import url("https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600;700&family=Inter:wght@300;400;500;600;700&family=Space+Grotesk:wght@500;600;700&family=Syne:wght@600;700;800&family=DM+Sans:wght@400;500;600;700&display=swap");
-
 /* ── TRANSIÇÕES SUAVES DE TEMA ──────────────────────────── */
 html {
     color-scheme: light dark;
@@ -169,9 +167,9 @@ h1, h2, h3, h4,
 .dc-title,
 .logo,
 .plan-name {
-    font-family: 'Space Grotesk', sans-serif;
+    font-family: var(--font-display);
     font-weight: 600;
-    letter-spacing: -0.5px;
+    letter-spacing: -0.02em;
 }
 
 h1 em {
@@ -193,7 +191,7 @@ h1 em {
 .ex-timer,
 .ex-count,
 .number-mono {
-    font-family: 'IBM Plex Mono', monospace !important;
+    font-family: var(--font-mono) !important;
     font-variant-numeric: tabular-nums;
 }
 
@@ -232,7 +230,7 @@ html {
 }
 
 body {
-    font-family: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+    font-family: var(--font-body);
     background: var(--bg);
     color: var(--text);
     overflow-x: hidden;
@@ -246,12 +244,6 @@ select {
     font-family: inherit;
 }
 
-h1,
-h2,
-h3,
-h4,
-h5,
-h6,
 p,
 a,
 button,
@@ -259,7 +251,7 @@ input,
 textarea,
 select,
 label {
-    font-family: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif !important;
+    font-family: var(--font-body);
 }
 
 .tabular-nums,
@@ -350,7 +342,7 @@ input:-webkit-autofill:active {
 }
 
 .logo {
-    font-family: "Space Grotesk", sans-serif;
+    font-family: var(--font-display);
     font-size: 1.15rem;
     font-weight: 700;
     color: var(--text);
@@ -484,7 +476,7 @@ section {
     margin-bottom: 0.75rem;
 }
 .section-title {
-    font-family: "Syne", sans-serif;
+    font-family: var(--font-display);
     font-size: 2.2rem;
     font-weight: 600;
     line-height: 1.2;
@@ -569,7 +561,7 @@ section {
     border-radius: 999px;
     font-size: 0.75rem;
     font-weight: 600;
-    font-family: "IBM Plex Mono", monospace;
+    font-family: var(--font-mono);
     letter-spacing: 0.06em;
     margin-bottom: 1.75rem;
 }
@@ -599,7 +591,7 @@ section {
     }
 }
 h1 {
-    font-family: "Space Grotesk", sans-serif;
+    font-family: var(--font-display);
     font-size: 3.8rem;
     font-weight: 700;
     line-height: 1.1;
@@ -652,7 +644,7 @@ h1 em {
     line-height: 1;
 }
 .stat-num {
-    font-family: "IBM Plex Mono", monospace;
+    font-family: var(--font-mono);
     font-size: 1.75rem;
     font-weight: 700;
     letter-spacing: -0.5px;
@@ -693,7 +685,7 @@ h1 em {
     margin-bottom: 1.25rem;
 }
 .dc-title {
-    font-family: "Space Grotesk", sans-serif;
+    font-family: var(--font-display);
     font-size: 0.95rem;
     font-weight: 600;
     color: var(--text);
@@ -720,7 +712,7 @@ h1 em {
     color: var(--text2);
 }
 .dc-pi-pct {
-    font-family: "IBM Plex Mono", monospace;
+    font-family: var(--font-mono);
     color: var(--text);
     font-weight: 600;
 }
@@ -834,7 +826,7 @@ h1 em {
     background: var(--surface);
 }
 .category-name {
-    font-family: "Space Grotesk", sans-serif;
+    font-family: var(--font-display);
     font-size: 1.1rem;
     font-weight: 600;
 }
@@ -875,7 +867,7 @@ h1 em {
     font-size: 1.6rem;
 }
 .cc-name {
-    font-family: "Space Grotesk", sans-serif;
+    font-family: var(--font-display);
     font-size: 0.95rem;
     font-weight: 600;
 }
@@ -1099,7 +1091,7 @@ h1 em {
     color: var(--green);
 }
 .plan-name {
-    font-family: "Space Grotesk", sans-serif;
+    font-family: var(--font-display);
     font-size: 1.1rem;
     font-weight: 600;
     margin-bottom: 0.25rem;
@@ -1115,7 +1107,7 @@ h1 em {
     color: var(--text-dim);
 }
 .plan-amount {
-    font-family: "IBM Plex Mono", monospace;
+    font-family: var(--font-mono);
     font-size: 2.75rem;
     font-weight: 700;
     line-height: 1;
@@ -1326,7 +1318,7 @@ h1 em {
     font-weight: 700;
 }
 .pay-summary-total b {
-    font-family: "IBM Plex Mono", monospace;
+    font-family: var(--font-mono);
     font-size: 1.25rem;
     color: var(--accent-2);
     font-variant-numeric: tabular-nums;
@@ -1343,7 +1335,7 @@ h1 em {
 }
 .pay-state h3 {
     margin: 0;
-    font-family: "Space Grotesk", sans-serif !important;
+    font-family: var(--font-display) !important;
     font-size: 1.15rem;
     color: var(--text);
 }
@@ -1365,7 +1357,7 @@ h1 em {
 .pay-anchor { display: block; text-align: center; text-decoration: none; }
 .pay-loading { height: 220px; }
 .plan-selector-title {
-    font-family: "Space Grotesk", sans-serif !important; /* vence a regra global que força Inter em h1–h6 */
+    font-family: var(--font-display) !important; 
     font-size: 1.75rem;
     font-weight: 700;
     letter-spacing: -0.02em;
@@ -1453,7 +1445,7 @@ h1 em {
     min-width: 0;
 }
 .plan-option-name {
-    font-family: "Space Grotesk", sans-serif;
+    font-family: var(--font-display);
     font-weight: 700;
     font-size: 1.05rem;
     color: var(--text);
@@ -1463,7 +1455,7 @@ h1 em {
     color: var(--text-dim);
 }
 .plan-option-price {
-    font-family: "IBM Plex Mono", monospace;
+    font-family: var(--font-mono);
     font-weight: 700;
     font-size: 1.3rem;
     color: var(--text);
@@ -1495,7 +1487,7 @@ h1 em {
     border: 1px solid var(--border);
     border-radius: 6px;
     padding: 0.75rem 0.9rem;
-    font-family: "IBM Plex Mono", monospace !important; /* idem para inputs */
+    font-family: var(--font-mono) !important; /* idem para inputs */
     font-size: 0.85rem;
     letter-spacing: 0.08em;
     color: var(--text);
@@ -1575,7 +1567,7 @@ h1 em {
     box-shadow: none !important;
 }
 .dash-stat-num {
-    font-family: "IBM Plex Mono", monospace;
+    font-family: var(--font-mono);
     font-size: 1.85rem;
     font-weight: 700;
     color: var(--text);
@@ -1588,7 +1580,7 @@ h1 em {
 }
 
 .dash-section-title {
-    font-family: "Space Grotesk", sans-serif;
+    font-family: var(--font-display);
     font-size: 1.1rem;
     font-weight: 600;
     margin-bottom: 1rem;
@@ -1624,7 +1616,7 @@ h1 em {
     font-size: 1.4rem;
 }
 .eac-name {
-    font-family: "Space Grotesk", sans-serif;
+    font-family: var(--font-display);
     font-size: 0.9rem;
     font-weight: 600;
 }
@@ -1641,7 +1633,7 @@ h1 em {
     line-height: 1.4;
 }
 .eac-pct {
-    font-family: "IBM Plex Mono", monospace;
+    font-family: var(--font-mono);
     font-size: 0.72rem;
     color: var(--text-dim);
 }
@@ -1686,7 +1678,7 @@ h1 em {
     color: var(--text);
 }
 .modal-logo {
-    font-family: "Syne", sans-serif;
+    font-family: var(--font-display);
     font-size: 1.4rem;
     font-weight: 600;
     background: var(--accent);
@@ -1720,7 +1712,7 @@ h1 em {
     transition: 0.2s;
     border: none;
     background: none;
-    font-family: "DM Sans", sans-serif;
+    font-family: var(--font-body);
 }
 .mtab.active {
     background: var(--surface2);
@@ -1743,7 +1735,7 @@ h1 em {
     color: var(--text);
     padding: 0.7rem 0.95rem;
     border-radius: 10px;
-    font-family: "DM Sans", sans-serif;
+    font-family: var(--font-body);
     font-size: 0.88rem;
     outline: none;
     transition: 0.2s;
@@ -1767,7 +1759,7 @@ h1 em {
     border: none;
     color: #fff;
     border-radius: 10px;
-    font-family: "DM Sans", sans-serif;
+    font-family: var(--font-body);
     font-size: 0.95rem;
     font-weight: 600;
     cursor: pointer;
@@ -1818,7 +1810,7 @@ footer {
     transition: transform 0.2s ease;
 }
 .footer-brand-text {
-    font-family: "Space Grotesk", sans-serif;
+    font-family: var(--font-display);
     font-size: 22px;
     font-weight: 700;
     letter-spacing: -0.04em;
@@ -1836,7 +1828,7 @@ footer {
     border-radius: 10px;
 }
 .footer-exams {
-    font-family: "IBM Plex Mono", monospace;
+    font-family: var(--font-mono);
     font-size: 0.72rem;
     font-weight: 600;
     letter-spacing: 0.14em;
@@ -1890,7 +1882,7 @@ footer {
     text-align: center;
 }
 .about-initial {
-    font-family: "Syne", sans-serif;
+    font-family: var(--font-display);
     font-size: 4.5rem;
     font-weight: 600;
     background: var(--accent);
@@ -1900,7 +1892,7 @@ footer {
     line-height: 1;
 }
 .about-name {
-    font-family: "Syne", sans-serif;
+    font-family: var(--font-display);
     font-size: 1.2rem;
     font-weight: 700;
     margin-top: 0.4rem;
@@ -1951,7 +1943,7 @@ footer {
     text-align: center;
 }
 .as-num {
-    font-family: "Syne", sans-serif;
+    font-family: var(--font-display);
     font-size: 1.6rem;
     font-weight: 600;
     color: var(--accent);
@@ -1999,7 +1991,7 @@ footer {
     display: flex;
     align-items: center;
     justify-content: center;
-    font-family: "Syne", sans-serif;
+    font-family: var(--font-display);
     font-size: 0.82rem;
     font-weight: 700;
     cursor: pointer;
@@ -2059,7 +2051,7 @@ footer {
     display: flex;
     align-items: center;
     justify-content: center;
-    font-family: "Syne", sans-serif;
+    font-family: var(--font-display);
     font-size: 0.95rem;
     font-weight: 600;
     letter-spacing: 0.5px;
@@ -2284,7 +2276,7 @@ footer {
 }
 .ud-badge {
     margin-left: auto;
-    font-family: "IBM Plex Mono", monospace;
+    font-family: var(--font-mono);
     font-size: .75rem;
     font-weight: 700;
     padding: 2px 7px;
@@ -2409,7 +2401,7 @@ footer {
     text-decoration: none;
     font-size: 1.1rem;
     font-weight: 600;
-    font-family: "Syne", sans-serif;
+    font-family: var(--font-display);
     cursor: pointer;
     transition: color 0.2s;
     display: block;
@@ -2779,14 +2771,14 @@ div:hover > .avatar-overlay {
     justify-content: center;
     flex-shrink: 0;
     color: var(--accent);
-    font-family: 'Space Grotesk', sans-serif;
+    font-family: var(--font-display);
     font-weight: 700;
     font-size: 13px;
     line-height: 1;
   }
 
   .mobile-topbar-logo-text {
-    font-family: 'Space Grotesk', sans-serif;
+    font-family: var(--font-display);
     font-size: 15px;
     font-weight: 600;
     letter-spacing: -0.4px;
@@ -2938,7 +2930,7 @@ div:hover > .avatar-overlay {
 .sidebar-label {
   font-size: 12px;
   font-weight: 500;
-  font-family: 'DM Sans', sans-serif;
+  font-family: var(--font-body);
   color: var(--sidebar-item);
   text-decoration: none;
   text-align: center;
@@ -3059,7 +3051,7 @@ div:hover > .avatar-overlay {
   font-weight: 600;
   cursor: pointer;
   transition: opacity 0.2s;
-  font-family: "DM Sans", sans-serif;
+  font-family: var(--font-body);
 }
 .btn-danger:hover:not(:disabled) {
   opacity: 0.88;

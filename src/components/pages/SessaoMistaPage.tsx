@@ -269,7 +269,7 @@ export default function SessaoMistaPage({ areaId, voltarHref, revisaoKey, cadern
           color: var(--text-dim);
         }
         .sm-resultado-pct {
-          font-family: 'IBM Plex Mono', monospace;
+          font-family: var(--font-mono);
           font-size: 2.5rem;
           font-weight: 700;
           color: var(--accent);
@@ -283,7 +283,7 @@ export default function SessaoMistaPage({ areaId, voltarHref, revisaoKey, cadern
           margin-bottom: .75rem;
         }
         .sm-header a:hover { color: var(--accent); }
-        .sm-header-contador { font-family: 'IBM Plex Mono', monospace; }
+        .sm-header-contador { font-family: var(--font-mono); }
         .sm-progress-track { height: 5px; margin-bottom: 1.5rem; }
         .sm-card {
           background: var(--surface);
@@ -296,7 +296,7 @@ export default function SessaoMistaPage({ areaId, voltarHref, revisaoKey, cadern
           margin-bottom: .8rem;
           padding: 3px 9px;
           border-radius: 6px;
-          font-family: 'IBM Plex Mono', monospace;
+          font-family: var(--font-mono);
           font-size: .75rem;
           font-weight: 600;
           color: var(--accent);

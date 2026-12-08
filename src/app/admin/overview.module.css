@@ -12,7 +12,7 @@
 }
 .heading h2 {
   margin: 3px 0 0;
-  font: 700 clamp(1.4rem, 4cqi, 2rem)/1.2 "Space Grotesk", sans-serif;
+  font: 700 clamp(1.4rem, 4cqi, 2rem)/1.2 var(--font-display);
 }
 .date, .label {
   color: var(--text-dim);
@@ -62,7 +62,7 @@ a.kpi:hover, .shortcutGrid a:hover {
   align-items: baseline;
   gap: 6px;
   flex-wrap: wrap;
-  font: 700 1.8rem/1.15 "Space Grotesk", sans-serif;
+  font: 700 1.8rem/1.15 var(--font-display);
 }
 .value small { font-size: .73rem; }
 .note {
@@ -76,7 +76,7 @@ a.kpi:hover, .shortcutGrid a:hover {
   align-items: center;
   gap: 8px;
   margin: 0 0 14px;
-  font: 700 1.1rem/1.2 "Space Grotesk", sans-serif;
+  font: 700 1.1rem/1.2 var(--font-display);
 }
 .card h3 svg { color: var(--accent); flex-shrink: 0; }
 .card .heading h3 { margin: 0; }

@@ -64,7 +64,7 @@ export const S = {
     fontSize: ".85rem",
     outline: "none",
     width: "100%",
-    fontFamily: "'DM Sans', sans-serif",
+    fontFamily: "var(--font-body)",
   } as React.CSSProperties,
 
   select: {
@@ -75,7 +75,7 @@ export const S = {
     padding: ".55rem .85rem",
     fontSize: ".85rem",
     outline: "none",
-    fontFamily: "'DM Sans', sans-serif",
+    fontFamily: "var(--font-body)",
   } as React.CSSProperties,
 
   btn: (variant: "primary" | "danger" | "ghost" | "green") =>
@@ -86,7 +86,7 @@ export const S = {
       cursor: "pointer",
       fontWeight: 600,
       fontSize: ".82rem",
-      fontFamily: "'DM Sans', sans-serif",
+      fontFamily: "var(--font-body)",
       transition: ".15s",
       background:
         variant === "primary"
@@ -192,8 +192,8 @@ export function AdminSidebar({ activeId, aberto, onFechar }: { activeId: string;
       <aside className={`adm-menu${aberto ? " aberto" : ""}`}>
         <div style={{ display: "flex", alignItems: "center", gap: 10, padding: "0 6px" }}>
           <div style={{ width: 28, height: 28, borderRadius: "50%", border: "3px solid var(--accent)", boxSizing: "border-box" }} />
-          <div style={{ fontFamily: "'Space Grotesk', sans-serif", fontWeight: 700, fontSize: "1.08rem", color: "var(--text)" }}>{siteConfig.name}</div>
-          <div style={{ marginLeft: "auto", fontFamily: "'IBM Plex Mono', monospace", fontSize: ".75rem", letterSpacing: ".1em", color: "var(--accent-text)", background: "var(--accent)", padding: "2px 6px", borderRadius: 5, fontWeight: 600 }}>ADMIN</div>
+          <div style={{ fontFamily: "var(--font-display)", fontWeight: 700, fontSize: "1.08rem", color: "var(--text)" }}>{siteConfig.name}</div>
+          <div style={{ marginLeft: "auto", fontFamily: "var(--font-mono)", fontSize: ".75rem", letterSpacing: ".1em", color: "var(--accent-text)", background: "var(--accent)", padding: "2px 6px", borderRadius: 5, fontWeight: 600 }}>ADMIN</div>
           <button className="adm-fechar" onClick={onFechar} aria-label="Fechar menu"><IconX size={18} /></button>
         </div>
 
@@ -203,7 +203,7 @@ export function AdminSidebar({ activeId, aberto, onFechar }: { activeId: string;
             if (!itens.length) return null;
             return (
               <div key={g.titulo} style={{ display: "flex", flexDirection: "column", gap: 2 }}>
-                <div style={{ fontFamily: "'IBM Plex Mono', monospace", fontSize: ".75rem", color: "var(--text-dim)", padding: "0 10px 6px", opacity: 0.8 }}>{g.titulo}</div>
+                <div style={{ fontFamily: "var(--font-mono)", fontSize: ".75rem", color: "var(--text-dim)", padding: "0 10px 6px", opacity: 0.8 }}>{g.titulo}</div>
                 {itens.map((item) => {
                   const ativo = activeId === item.id;
                   const travado = bloqueado && item.id !== "seguranca";
@@ -231,7 +231,7 @@ export function AdminSidebar({ activeId, aberto, onFechar }: { activeId: string;
           </div>
           <div style={{ minWidth: 0, flex: 1 }}>
             <div style={{ fontSize: ".82rem", fontWeight: 600, color: "var(--text)", whiteSpace: "nowrap", overflow: "hidden", textOverflow: "ellipsis" }}>{sessao?.staff.nome}</div>
-            <div style={{ fontFamily: "'IBM Plex Mono', monospace", fontSize: ".75rem", color: "var(--accent)", }}>
+            <div style={{ fontFamily: "var(--font-mono)", fontSize: ".75rem", color: "var(--accent)", }}>
               Cargo · {sessao ? ROTULO_CARGO[sessao.staff.cargo] : ""}
             </div>
           </div>
@@ -256,7 +256,7 @@ export function AdminTopbar({ title, backHref, onMenu }: { title: string; backHr
           <IconChevronLeft size={14} /> Voltar
         </button>
       )}
-      <h1 style={{ fontSize: "1rem", fontWeight: 700, color: "var(--text)", fontFamily: "'Space Grotesk', sans-serif", margin: 0, letterSpacing: "-.01em" }}>{title}</h1>
+      <h1 style={{ fontSize: "1rem", fontWeight: 700, color: "var(--text)", fontFamily: "var(--font-display)", margin: 0, letterSpacing: "-.01em" }}>{title}</h1>
       <button className="theme-toggle" onClick={toggleTheme} title={isDark ? "Mudar para claro" : "Mudar para escuro"} style={{ marginLeft: "auto", flexShrink: 0 }}>
         {isDark ? <IconSun size={18} /> : <IconMoon size={18} />}
       </button>
@@ -294,7 +294,7 @@ function ConfirmarSenha() {
   return (
     <div role="dialog" aria-modal="true" aria-label="Confirmar senha" style={{ position: "fixed", inset: 0, zIndex: 400, background: "rgba(0,0,0,.55)", display: "grid", placeItems: "center", padding: 16 }}>
       <form onSubmit={confirmar} style={{ ...S.card, width: "100%", maxWidth: 380, display: "flex", flexDirection: "column", gap: 14, padding: "1.5rem" }}>
-        <h2 style={{ margin: 0, fontFamily: "'Space Grotesk', sans-serif", fontSize: "1.1rem", color: "var(--text)" }}>Confirme sua senha</h2>
+        <h2 style={{ margin: 0, fontFamily: "var(--font-display)", fontSize: "1.1rem", color: "var(--text)" }}>Confirme sua senha</h2>
         {ok ? (
           <>
             <p style={{ margin: 0, fontSize: ".86rem", color: "var(--text-dim)" }}>Confirmado por 5 minutos. Agora é só repetir a ação que você tinha pedido.</p>
@@ -322,7 +322,7 @@ const CSS = `
 .finance-filters select,.finance-filters input{width:100%;min-height:42px;box-sizing:border-box;}
 .finance-filters :focus-visible{box-shadow:0 0 0 3px color-mix(in srgb,var(--accent) 40%,transparent);}
 .adm-menu{width:232px;flex-shrink:0;background:var(--sidebar-bg);border-right:1px solid var(--border);display:flex;flex-direction:column;gap:20px;padding:18px 12px;height:100%;box-sizing:border-box;}
-.adm-item{display:flex;align-items:center;gap:10px;width:100%;padding:8px 10px;border-radius:9px;border:none;background:transparent;color:var(--text-dim);font-size:.86rem;font-weight:500;font-family:'DM Sans',sans-serif;cursor:pointer;transition:background .15s,color .15s;}
+.adm-item{display:flex;align-items:center;gap:10px;width:100%;padding:8px 10px;border-radius:9px;border:none;background:transparent;color:var(--text-dim);font-size:.86rem;font-weight:500;font-family:var(--font-body);cursor:pointer;transition:background .15s,color .15s;}
 .adm-item:hover:not(:disabled){background:var(--sidebar-item-hover);color:var(--text);}
 .adm-item.ativo{background:var(--sidebar-item-active-bg);color:var(--text);}
 .adm-item.ativo .adm-item-icone{color:var(--accent);}
@@ -398,7 +398,7 @@ export function AdminPageShell({
   if (!sessao) {
     return (
       <div style={{ minHeight: "100vh", background: "var(--bg)", display: "flex", alignItems: "center", justifyContent: "center" }}>
-        <div style={{ color: "var(--text-dim)", fontFamily: "'DM Sans', sans-serif" }}>Verificando acesso...</div>
+        <div style={{ color: "var(--text-dim)", fontFamily: "var(--font-body)" }}>Verificando acesso...</div>
       </div>
     );
   }
@@ -409,7 +409,7 @@ export function AdminPageShell({
   return (
     <SessaoCtx.Provider value={sessao}>
       <style>{CSS}</style>
-      <div style={{ display: "flex", flexDirection: "row", width: "100%", height: "100vh", overflow: "hidden", background: "var(--bg)", color: "var(--text)", fontFamily: "'DM Sans', sans-serif" }}>
+      <div style={{ display: "flex", flexDirection: "row", width: "100%", height: "100vh", overflow: "hidden", background: "var(--bg)", color: "var(--text)", fontFamily: "var(--font-body)" }}>
         <AdminSidebar activeId={activeId} aberto={menuAberto} onFechar={fechar} />
         <div style={{ flex: 1, display: "flex", flexDirection: "column", overflow: "hidden", minWidth: 0 }}>
           <AdminTopbar title={title} backHref={backHref} onMenu={() => setMenuAberto(true)} />
@@ -417,7 +417,7 @@ export function AdminPageShell({
             <div style={{ maxWidth: 1200, margin: "0 auto" }}>
               {semAcesso ? (
                 <div style={{ ...S.card, textAlign: "center", padding: "2.5rem 1.5rem" }}>
-                  <h2 style={{ margin: 0, fontFamily: "'Space Grotesk', sans-serif", color: "var(--text)" }}>Sem acesso a esta área</h2>
+                  <h2 style={{ margin: 0, fontFamily: "var(--font-display)", color: "var(--text)" }}>Sem acesso a esta área</h2>
                   <p style={{ color: "var(--text-dim)", fontSize: ".9rem", margin: "8px 0 0" }}>O seu cargo ({ROTULO_CARGO[sessao.staff.cargo]}) não inclui esta tela. Fale com o Dono se precisar de acesso.</p>
                 </div>
               ) : <>

@@ -84,7 +84,7 @@ function ConteudoAulasPanel({ conteudo, onReloadConteudos }: { conteudo: Conteud
 
   return (
     <div style={{ marginTop: ".5rem", border: "1px solid color-mix(in srgb, var(--accent) 22%, transparent)", borderRadius: 12, padding: "1.25rem", background: "var(--bg2)" }}>
-      <h4 style={{ fontFamily: "'Syne',sans-serif", fontWeight: 700, fontSize: ".88rem", marginBottom: "1rem", color: "var(--accent)" }}>
+      <h4 style={{ fontFamily: "var(--font-display)", fontWeight: 700, fontSize: ".88rem", marginBottom: "1rem", color: "var(--accent)" }}>
         Aulas de &ldquo;{conteudo.nome}&rdquo;
         <span style={{ fontWeight: 400, color: "var(--text-dim)", marginLeft: ".5rem" }}>({aulas.length} cadastradas)</span>
       </h4>
@@ -210,7 +210,7 @@ export default function AulasPage() {
   return (
     <AdminPageShell activeId="conteudos" title="Conteúdos & Aulas" backHref="/admin">
       <div style={{ ...S.card, marginBottom: "1.5rem" }}>
-        <h3 style={{ fontFamily: "'Syne',sans-serif", fontWeight: 700, fontSize: ".9rem", marginBottom: "1rem" }}>{editando ? `Editando: ${editando.nome}` : "Novo conteúdo"}</h3>
+        <h3 style={{ fontFamily: "var(--font-display)", fontWeight: 700, fontSize: ".9rem", marginBottom: "1rem" }}>{editando ? `Editando: ${editando.nome}` : "Novo conteúdo"}</h3>
         <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fill,minmax(200px,1fr))", gap: ".75rem", marginBottom: ".75rem" }}>
           <div>
             <label style={{ fontSize: ".72rem", color: "var(--text-dim)", display: "block", marginBottom: ".3rem" }}>Nome *</label>

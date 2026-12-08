@@ -23,8 +23,8 @@ interface Ficha {
   assinaturas: { id: string; plano: string; status: string; valor: number; inicio: string; expira: string; canceladaEm: string | null }[];
 }
 
-const mono: React.CSSProperties = { fontFamily: "'IBM Plex Mono', monospace" };
-const h2: React.CSSProperties = { margin: 0, fontFamily: "'Space Grotesk', sans-serif", fontSize: "1rem", fontWeight: 600, color: "var(--text)" };
+const mono: React.CSSProperties = { fontFamily: "var(--font-mono)" };
+const h2: React.CSSProperties = { margin: 0, fontFamily: "var(--font-display)", fontSize: "1rem", fontWeight: 600, color: "var(--text)" };
 const data = (d: string | null) => (d ? new Date(d).toLocaleDateString("pt-BR") : "—");
 const dataHora = (d: string | null) => (d ? new Date(d).toLocaleString("pt-BR", { day: "2-digit", month: "2-digit", year: "2-digit", hour: "2-digit", minute: "2-digit" }) : "—");
 const brl = (v: number) => v.toLocaleString("pt-BR", { style: "currency", currency: "BRL" });
@@ -42,7 +42,7 @@ function Numero({ rotulo, valor, nota }: { rotulo: string; valor: React.ReactNod
   return (
     <div style={{ ...S.card, display: "flex", flexDirection: "column", gap: 6 }}>
       <span style={{ ...mono, fontSize: ".75rem", color: "var(--text-dim)" }}>{rotulo}</span>
-      <span style={{ fontFamily: "'Space Grotesk', sans-serif", fontSize: "1.6rem", fontWeight: 700, color: "var(--text)", letterSpacing: "-.02em" }}>{valor}</span>
+      <span style={{ fontFamily: "var(--font-display)", fontSize: "1.6rem", fontWeight: 700, color: "var(--text)", letterSpacing: "-.02em" }}>{valor}</span>
       {nota && <span style={{ fontSize: ".74rem", color: "var(--text-dim)" }}>{nota}</span>}
     </div>
   );
@@ -98,7 +98,7 @@ function Conteudo({ id }: { id: string }) {
           {a.avatar ? /* eslint-disable-next-line @next/next/no-img-element */ <img src={a.avatar} alt="" width={54} height={54} style={{ objectFit: "cover" }} /> : a.nome.slice(0, 1).toUpperCase()}
         </div>
         <div style={{ flex: "1 1 240px", minWidth: 0 }}>
-          <h2 style={{ margin: 0, fontFamily: "'Space Grotesk', sans-serif", fontSize: "1.45rem", letterSpacing: "-.02em", color: "var(--text)" }}>{a.nome}</h2>
+          <h2 style={{ margin: 0, fontFamily: "var(--font-display)", fontSize: "1.45rem", letterSpacing: "-.02em", color: "var(--text)" }}>{a.nome}</h2>
           <div style={{ fontSize: ".84rem", color: "var(--text-dim)", wordBreak: "break-all" }}>{a.email}</div>
         </div>
         <div style={{ display: "flex", gap: 8, flexWrap: "wrap" }}>

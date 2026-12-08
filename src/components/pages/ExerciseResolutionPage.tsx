@@ -18,7 +18,7 @@ const GLOBAL_CSS = `
 @keyframes exSpin{to{transform:rotate(360deg)}}
 @keyframes exPop{0%{transform:scale(.85);opacity:0}60%{transform:scale(1.04)}100%{transform:scale(1);opacity:1}}
 @keyframes exShine{0%{left:-100%}100%{left:200%}}
-.ex-step{width:28px;height:28px;border-radius:6px;display:flex;align-items:center;justify-content:center;font-size:.75rem;font-weight:700;cursor:pointer;transition: color .2s, background-color .2s, border-color .2s, box-shadow .2s, opacity .2s, transform .2s;border:1px solid var(--border);background:var(--surface);color:var(--text-dim);font-family:'IBM Plex Mono',monospace}
+.ex-step{width:28px;height:28px;border-radius:6px;display:flex;align-items:center;justify-content:center;font-size:.75rem;font-weight:700;cursor:pointer;transition: color .2s, background-color .2s, border-color .2s, box-shadow .2s, opacity .2s, transform .2s;border:1px solid var(--border);background:var(--surface);color:var(--text-dim);font-family:var(--font-mono)}
 .ex-step.active{border-color:var(--accent);background:var(--accent);color:var(--accent-text);transform:scale(1.1);box-shadow:none}
 .ex-step.correct{border-color:var(--green);background:var(--green);color:#fff}
 .ex-step.wrong{border-color:var(--red);background:var(--red);color:#fff}
@@ -34,7 +34,7 @@ const GLOBAL_CSS = `
 .ex-alt-btn.correct-ans{border-color:var(--green)!important;background:rgba(63,207,142,.10)!important;animation:exCorrect .4s ease}
 .ex-alt-btn.wrong-ans{border-color:var(--red)!important;background:rgba(247,79,110,.10)!important;animation:exWrong .4s ease}
 .ex-alt-text{flex:1;min-width:0;color:var(--text);line-height:1.6;padding-top:3px}
-.ex-alt-circle{flex-shrink:0;min-width:30px;height:30px;border-radius:6px;display:flex;align-items:center;justify-content:center;background:var(--surface2);border:1px solid var(--border);color:var(--text-dim);font-weight:700;font-size:.78rem;font-family:'IBM Plex Mono',monospace;transition: color .2s, background-color .2s, border-color .2s, box-shadow .2s, opacity .2s, transform .2s}
+.ex-alt-circle{flex-shrink:0;min-width:30px;height:30px;border-radius:6px;display:flex;align-items:center;justify-content:center;background:var(--surface2);border:1px solid var(--border);color:var(--text-dim);font-weight:700;font-size:.78rem;font-family:var(--font-mono);transition: color .2s, background-color .2s, border-color .2s, box-shadow .2s, opacity .2s, transform .2s}
 .ex-alt-circle.selected{background:var(--accent);border-color:var(--accent);color:var(--accent-text)}
 .ex-alt-circle.correct-c{background:var(--green);border-color:var(--green);color:#fff}
 .ex-alt-circle.wrong-c{background:var(--red);border-color:var(--red);color:#fff}
@@ -424,8 +424,8 @@ export default function ExerciseResolutionPage({ exerciseId, onBack }: Props) {
           <div style={{ width: 52, height: 52, margin: "0 auto 1rem", borderRadius: 14, display: "grid", placeItems: "center", background: "color-mix(in srgb, var(--accent) 14%, transparent)", color: "var(--accent)" }}>
             <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><rect x="5" y="11" width="14" height="10" rx="2" /><path d="M8 11V7a4 4 0 0 1 8 0v4" /></svg>
           </div>
-          <div style={{ fontFamily: "'IBM Plex Mono', monospace", fontSize: ".75rem", color: "var(--accent)", fontWeight: 600 }}>Exclusivo do Premium</div>
-          <h2 style={{ fontFamily: "'Space Grotesk', sans-serif", fontSize: "1.3rem", margin: ".5rem 0 .4rem", color: "var(--text)" }}>{bloqueio.titulo || "Este exercício"}</h2>
+          <div style={{ fontFamily: "var(--font-mono)", fontSize: ".75rem", color: "var(--accent)", fontWeight: 600 }}>Exclusivo do Premium</div>
+          <h2 style={{ fontFamily: "var(--font-display)", fontSize: "1.3rem", margin: ".5rem 0 .4rem", color: "var(--text)" }}>{bloqueio.titulo || "Este exercício"}</h2>
           <p style={{ margin: "0 0 1.4rem", fontSize: ".9rem", lineHeight: 1.6, color: "var(--text-dim)" }}>
             {bloqueio.totalQuestoes ? `São ${bloqueio.totalQuestoes} questões comentadas` : "As questões comentadas"}{bloqueio.conteudo?.nome ? ` de ${bloqueio.conteudo.nome}` : ""}, liberadas para quem assina o Premium.
           </p>
@@ -440,7 +440,7 @@ export default function ExerciseResolutionPage({ exerciseId, onBack }: Props) {
 
   /* ── RENDER ── */
   return (
-    <div style={{ position: "fixed", inset: 0, zIndex: 10000, background: "var(--bg)", overflowY: "auto", color: "var(--text)", fontFamily: "'DM Sans','Inter',sans-serif" }}>
+    <div style={{ position: "fixed", inset: 0, zIndex: 10000, background: "var(--bg)", overflowY: "auto", color: "var(--text)", fontFamily: "var(--font-body)" }}>
       <style>{GLOBAL_CSS}</style>
 
       {/* TOP BAR */}
@@ -454,7 +454,7 @@ export default function ExerciseResolutionPage({ exerciseId, onBack }: Props) {
           Voltar
         </button>
         <div style={{ textAlign: "center" }}>
-          <span style={{ fontWeight: 600, fontSize: ".95rem", fontFamily: "'Syne',sans-serif" }}>Exercícios</span>
+          <span style={{ fontWeight: 600, fontSize: ".95rem", fontFamily: "var(--font-display)" }}>Exercícios</span>
           {moduleName && phase === "quiz" && <div style={{ fontSize: ".75rem", color: "var(--text3)", fontWeight: 600 }}>{moduleName}</div>}
         </div>
         <div style={{ display: "flex", alignItems: "center", gap: ".5rem" }}>
@@ -476,7 +476,7 @@ export default function ExerciseResolutionPage({ exerciseId, onBack }: Props) {
         <div style={{ maxWidth: 900, margin: "0 auto", padding: "3rem 2rem", animation: "exFadeIn .4s ease" }}>
           <div style={{ textAlign: "center", marginBottom: "2.5rem" }}>
             <div style={{ fontSize: ".72rem", fontWeight: 700, color: "var(--accent)", marginBottom: 6 }}>Escolha um módulo</div>
-            <h2 style={{ fontFamily: "'Syne',sans-serif", fontSize: "1.8rem", fontWeight: 600, color: "var(--text)" }}>Praticar Exercícios</h2>
+            <h2 style={{ fontFamily: "var(--font-display)", fontSize: "1.8rem", fontWeight: 600, color: "var(--text)" }}>Praticar Exercícios</h2>
             <p style={{ color: "var(--text2)", marginTop: 6 }}>Selecione o módulo para ver os exercícios disponíveis</p>
           </div>
           <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fill,minmax(260px,1fr))", gap: "1.25rem" }}>
@@ -498,7 +498,7 @@ export default function ExerciseResolutionPage({ exerciseId, onBack }: Props) {
         <div style={{ maxWidth: 700, margin: "0 auto", padding: "3rem 2rem", animation: "exFadeIn .4s ease" }}>
           <div style={{ textAlign: "center", marginBottom: "2rem" }}>
             <span style={{ fontSize: "2rem" }}>{selectedModule.icone}</span>
-            <h2 style={{ fontFamily: "'Syne',sans-serif", fontSize: "1.5rem", fontWeight: 600, marginTop: 6, color: "var(--text)" }}>{selectedModule.nome}</h2>
+            <h2 style={{ fontFamily: "var(--font-display)", fontSize: "1.5rem", fontWeight: 600, marginTop: 6, color: "var(--text)" }}>{selectedModule.nome}</h2>
             <p style={{ color: "var(--text2)", fontSize: ".88rem" }}>{selectedModule.count} exercício(s) disponível(is)</p>
           </div>
           <div style={{ display: "flex", flexDirection: "column", gap: ".75rem" }}>
@@ -538,7 +538,7 @@ export default function ExerciseResolutionPage({ exerciseId, onBack }: Props) {
           <div style={{ background: "var(--surface)", borderRadius: 16, border: "1px solid var(--border2)", padding: "1.25rem 1.5rem", marginBottom: "1.5rem", boxShadow: isDark ? "0 2px 12px rgba(0,0,0,.3)" : "0 2px 12px rgba(0,0,0,.03)" }}>
             {/* Título */}
             <div style={{ marginBottom: "1rem" }}>
-              <div style={{ fontWeight: 600, fontSize: "1.05rem", fontFamily: "'Syne',sans-serif", color: "var(--text)" }}>{exercise.titulo}</div>
+              <div style={{ fontWeight: 600, fontSize: "1.05rem", fontFamily: "var(--font-display)", color: "var(--text)" }}>{exercise.titulo}</div>
               {moduleName && <div style={{ fontSize: ".75rem", color: "var(--text3)", marginTop: 2 }}>{moduleName}</div>}
             </div>
             {/* Barra de progresso */}
@@ -731,7 +731,7 @@ export default function ExerciseResolutionPage({ exerciseId, onBack }: Props) {
         return (
           <div style={{ maxWidth: 560, margin: "0 auto", padding: "4rem 2rem", animation: "exPop .5s ease" }}>
             <div className="ex-result-card">
-              <h2 style={{ fontFamily: "'Syne',sans-serif", fontSize: "1.8rem", fontWeight: 600, marginBottom: ".4rem", color: "var(--text)" }}>
+              <h2 style={{ fontFamily: "var(--font-display)", fontSize: "1.8rem", fontWeight: 600, marginBottom: ".4rem", color: "var(--text)" }}>
                 {perc >= 70 ? "Excelente resultado" : perc >= 40 ? "Bom caminho" : "Vale revisar este tema"}
               </h2>
               <p style={{ color: "var(--text2)", marginBottom: "2rem" }}>Você completou <strong style={{ color: "var(--text)" }}>{exercise.titulo}</strong></p>

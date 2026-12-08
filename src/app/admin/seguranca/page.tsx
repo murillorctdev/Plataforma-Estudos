@@ -4,7 +4,7 @@ import React, { useState } from "react";
 import { AdminPageShell, S, useAdminSession } from "@/components/AdminShell";
 
 const rotulo: React.CSSProperties = { display: "block", fontSize: ".78rem", color: "var(--text-dim)", marginBottom: ".4rem", fontWeight: 600 };
-const h2: React.CSSProperties = { margin: 0, fontFamily: "'Space Grotesk', sans-serif", fontSize: "1.05rem", fontWeight: 600, color: "var(--text)" };
+const h2: React.CSSProperties = { margin: 0, fontFamily: "var(--font-display)", fontSize: "1.05rem", fontWeight: 600, color: "var(--text)" };
 
 async function chamar(url: string, corpo: object) {
   const r = await fetch(url, { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify(corpo) });
@@ -72,11 +72,11 @@ function DuasEtapas() {
               <div style={{ flex: "1 1 240px", display: "flex", flexDirection: "column", gap: 12, minWidth: 0 }}>
                 <div style={{ fontSize: ".8rem", color: "var(--text-dim)", lineHeight: 1.6 }}>
                   Sem câmera? Digite esta chave no app:<br />
-                  <code style={{ fontFamily: "'IBM Plex Mono', monospace", color: "var(--text)", wordBreak: "break-all", fontSize: ".82rem" }}>{qr.segredo}</code>
+                  <code style={{ fontFamily: "var(--font-mono)", color: "var(--text)", wordBreak: "break-all", fontSize: ".82rem" }}>{qr.segredo}</code>
                 </div>
                 <div>
                   <label style={rotulo} htmlFor="codigo2fa">Código de 6 dígitos</label>
-                  <input id="codigo2fa" style={{ ...S.input, maxWidth: 200, fontFamily: "'IBM Plex Mono', monospace", fontSize: "1.1rem", letterSpacing: ".25em", textAlign: "center" }} inputMode="numeric" autoComplete="one-time-code" maxLength={7} value={codigo} onChange={(e) => setCodigo(e.target.value)} required autoFocus />
+                  <input id="codigo2fa" style={{ ...S.input, maxWidth: 200, fontFamily: "var(--font-mono)", fontSize: "1.1rem", letterSpacing: ".25em", textAlign: "center" }} inputMode="numeric" autoComplete="one-time-code" maxLength={7} value={codigo} onChange={(e) => setCodigo(e.target.value)} required autoFocus />
                 </div>
                 <div><button type="submit" style={{ ...S.btn("primary"), opacity: busy ? 0.6 : 1 }} disabled={busy}>{busy ? "Confirmando..." : "Ativar verificação"}</button></div>
               </div>

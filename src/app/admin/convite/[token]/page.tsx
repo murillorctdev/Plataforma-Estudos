@@ -41,11 +41,11 @@ export default function ConvitePage() {
       <div style={{ width: "100%", maxWidth: 400, background: "var(--surface)", border: "1px solid var(--border)", borderRadius: 18, padding: "2rem 1.75rem" }}>
         <div style={{ display: "flex", alignItems: "center", gap: 10, marginBottom: "1.25rem" }}>
           <div style={{ width: 28, height: 28, borderRadius: "50%", border: "3px solid var(--accent)", boxSizing: "border-box" }} />
-          <div style={{ fontFamily: "'Space Grotesk', sans-serif", fontWeight: 700, fontSize: "1.05rem", color: "var(--text)" }}>{siteConfig.name}</div>
+          <div style={{ fontFamily: "var(--font-display)", fontWeight: 700, fontSize: "1.05rem", color: "var(--text)" }}>{siteConfig.name}</div>
         </div>
         {invalido ? (
           <>
-            <h1 style={{ margin: 0, fontFamily: "'Space Grotesk', sans-serif", fontSize: "1.3rem", color: "var(--text)" }}>Convite indisponível</h1>
+            <h1 style={{ margin: 0, fontFamily: "var(--font-display)", fontSize: "1.3rem", color: "var(--text)" }}>Convite indisponível</h1>
             <p style={{ color: "var(--text-dim)", fontSize: ".88rem", lineHeight: 1.6 }}>{invalido}</p>
           </>
         ) : !quem ? (
@@ -53,7 +53,7 @@ export default function ConvitePage() {
         ) : (
           <form onSubmit={enviar} style={{ display: "flex", flexDirection: "column", gap: "1rem" }}>
             <div>
-              <h1 style={{ margin: 0, fontFamily: "'Space Grotesk', sans-serif", fontSize: "1.4rem", letterSpacing: "-.02em", color: "var(--text)" }}>Olá, {quem.nome.split(" ")[0]}</h1>
+              <h1 style={{ margin: 0, fontFamily: "var(--font-display)", fontSize: "1.4rem", letterSpacing: "-.02em", color: "var(--text)" }}>Olá, {quem.nome.split(" ")[0]}</h1>
               <p style={{ margin: "6px 0 0", fontSize: ".84rem", color: "var(--text-dim)" }}>Crie a senha da sua conta ({quem.email}). Depois você vai ligar a verificação em 2 etapas.</p>
             </div>
             <div>

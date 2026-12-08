@@ -381,7 +381,7 @@ function PremiumLockScreen({
       )}
       <div
         style={{
-          fontFamily: "'Syne', sans-serif",
+          fontFamily: "var(--font-display)",
           fontSize: aulaAtiva ? "1.1rem" : "1.35rem",
           fontWeight: 600,
           color: "var(--text)",

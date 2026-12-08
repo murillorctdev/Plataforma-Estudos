@@ -12,18 +12,18 @@
 a.hm-card { color: inherit; text-decoration: none; transition: border-color .15s, transform .15s; }
 a.hm-card:hover { border-color: color-mix(in srgb, var(--accent) 60%, var(--border)); }
 a.hm-card:focus-visible, .hm-link:focus-visible, .hm-prow:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
-.hm-eyebrow, .hm-label, .hm-badge, .hm-chip { font-family: "IBM Plex Mono", monospace; font-weight: 600; }
+.hm-eyebrow, .hm-label, .hm-badge, .hm-chip { font-family: var(--font-mono); font-weight: 600; }
 .hm-eyebrow { font-size: .75rem; color: var(--accent); }
 .hm-label { font-size: .75rem; color: var(--hm-faint); display: block; }
 .hm-chip { display: inline-flex; align-self: flex-start; font-size: .75rem; padding: 3px 8px; border-radius: 6px; background: var(--bg3); color: var(--text-dim); }
 .hm-chip.gold { background: var(--hm-gold-soft); color: var(--accent); }
-.hm-h2 { font-family: "Space Grotesk", sans-serif; font-size: clamp(1.45rem, 2.6vw, 1.9rem); font-weight: 700; letter-spacing: -.02em; line-height: 1.15; margin: .35rem 0 0; color: var(--text); text-wrap: balance; }
+.hm-h2 { font-family: var(--font-display); font-size: clamp(1.45rem, 2.6vw, 1.9rem); font-weight: 700; letter-spacing: -.02em; line-height: 1.15; margin: .35rem 0 0; color: var(--text); text-wrap: balance; }
 .hm-sub { margin: .45rem 0 0; color: var(--text-dim); font-size: .92rem; max-width: 58ch; }
 .hm-link { display: inline-flex; align-items: center; gap: .3rem; color: var(--accent); font-weight: 600; font-size: .85rem; text-decoration: none; white-space: nowrap; }
 .hm-link:hover { text-decoration: underline; }
 .hm-bar { height: 5px; border-radius: 3px; background: var(--border); overflow: hidden; flex: 1; min-width: 0; }
 .hm-bar i { display: block; height: 100%; background: var(--accent); border-radius: 3px; transition: width .5s ease; }
-.hm-pct { font-family: "IBM Plex Mono", monospace; font-size: .76rem; font-weight: 600; color: var(--hm-faint); font-variant-numeric: tabular-nums; }
+.hm-pct { font-family: var(--font-mono); font-size: .76rem; font-weight: 600; color: var(--hm-faint); font-variant-numeric: tabular-nums; }
 .hm-pct.on { color: var(--accent); }
 .hm-divider { height: 1px; background: var(--border); margin: 1.1rem 0; }
 
@@ -65,14 +65,14 @@ a.hm-card:focus-visible, .hm-link:focus-visible, .hm-prow:focus-visible { outlin
 .hm-hero-grid { display: grid; grid-template-columns: minmax(0, 1.25fr) minmax(0, .85fr); gap: clamp(2.5rem, 6vw, 7rem); align-items: center; }
 .hm-badge { display: inline-flex; align-items: center; gap: .5rem; font-size: .75rem; color: var(--accent); border: 1px solid color-mix(in srgb, var(--accent) 35%, var(--border)); background: var(--hm-gold-soft); padding: 5px 11px; border-radius: 999px; }
 .hm-badge::before { content: ""; width: 6px; height: 6px; border-radius: 50%; background: var(--accent); }
-.hm-title { font-family: "Space Grotesk", sans-serif; font-size: clamp(2.4rem, 4.8vw, 4.9rem); font-weight: 700; line-height: 1.04; letter-spacing: -.035em; margin: 1.1rem 0 1rem; color: var(--text); text-wrap: balance; }
+.hm-title { font-family: var(--font-display); font-size: clamp(2.4rem, 4.8vw, 4.9rem); font-weight: 700; line-height: 1.04; letter-spacing: -.035em; margin: 1.1rem 0 1rem; color: var(--text); text-wrap: balance; }
 .hm-title span { color: var(--accent); display: block; }
 .hm-lead { color: var(--text-dim); font-size: clamp(1rem, .9rem + .3vw, 1.22rem); line-height: 1.65; max-width: 52ch; margin: 0; }
 .hm-actions { display: flex; gap: .75rem; flex-wrap: wrap; margin-top: 1.8rem; }
 
 .hm-progress { padding: 1.3rem 1.35rem 1.4rem; }
 .hm-card-head { display: flex; align-items: center; justify-content: space-between; gap: .6rem; margin-bottom: 1.1rem; }
-.hm-card-head h2 { font-family: "Space Grotesk", sans-serif; font-size: 1.05rem; font-weight: 700; margin: 0; color: var(--text); }
+.hm-card-head h2 { font-family: var(--font-display); font-size: 1.05rem; font-weight: 700; margin: 0; color: var(--text); }
 .hm-plist { list-style: none; margin: .7rem 0 0; padding: 0; display: flex; flex-direction: column; gap: .15rem; }
 .hm-prow { display: flex; flex-direction: column; gap: .4rem; padding: .5rem .55rem; margin: 0 -.55rem; border-radius: 8px; text-decoration: none; color: inherit; }
 .hm-prow:hover { background: var(--bg3); }
@@ -81,7 +81,7 @@ a.hm-card:focus-visible, .hm-link:focus-visible, .hm-prow:focus-visible { outlin
 .hm-prow-name { font-size: .87rem; font-weight: 500; color: var(--text); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 .hm-ex { display: flex; flex-direction: column; gap: .6rem; margin-top: .7rem; }
 .hm-ex-num { display: flex; align-items: baseline; gap: .5rem; flex-wrap: wrap; }
-.hm-ex-num b { font-family: "Space Grotesk", sans-serif; font-size: 2rem; line-height: 1; color: var(--text); font-variant-numeric: tabular-nums; }
+.hm-ex-num b { font-family: var(--font-display); font-size: 2rem; line-height: 1; color: var(--text); font-variant-numeric: tabular-nums; }
 .hm-ex-num span { font-size: .85rem; color: var(--text-dim); }
 .hm-ex .hm-bar { flex: none; }
 .hm-ex .hm-link { align-self: flex-end; }
@@ -89,14 +89,14 @@ a.hm-card:focus-visible, .hm-link:focus-visible, .hm-prow:focus-visible { outlin
 /* Faixa do slogan */
 .hm-strip { background: transparent; }
 .hm-strip-in { display: flex; align-items: center; justify-content: space-between; gap: .6rem 2rem; flex-wrap: wrap; padding-block: 1rem; }
-.hm-strip-slogan { font-family: "Space Grotesk", sans-serif; font-weight: 600; font-size: 1.05rem; color: var(--text); }
-.hm-strip-exams { font-family: "IBM Plex Mono", monospace; font-size: .74rem; letter-spacing: .14em; color: var(--accent); font-weight: 600; }
+.hm-strip-slogan { font-family: var(--font-display); font-weight: 600; font-size: 1.05rem; color: var(--text); }
+.hm-strip-exams { font-family: var(--font-mono); font-size: .74rem; letter-spacing: .14em; color: var(--accent); font-weight: 600; }
 
 /* ── Continuar de onde parou ── */
 .hm-resume { margin-top: 1.6rem; display: flex; align-items: center; gap: 1.1rem; padding: 1rem 1.2rem; }
 .hm-play { width: 46px; height: 46px; flex-shrink: 0; border-radius: 12px; display: grid; place-items: center; background: var(--accent); color: var(--accent-text); }
 .hm-resume-info { display: flex; flex-direction: column; gap: .15rem; min-width: 0; flex: 1 1 auto; }
-.hm-resume-name { font-family: "Space Grotesk", sans-serif; font-weight: 700; font-size: 1.05rem; color: var(--text); }
+.hm-resume-name { font-family: var(--font-display); font-weight: 700; font-size: 1.05rem; color: var(--text); }
 .hm-resume-sub { font-size: .8rem; color: var(--text-dim); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 .hm-resume-prog { display: flex; align-items: center; gap: .7rem; width: min(260px, 30%); flex-shrink: 0; }
 .hm-resume-prog .hm-pct { order: 2; }
@@ -111,9 +111,9 @@ a.hm-card:focus-visible, .hm-link:focus-visible, .hm-prow:focus-visible { outlin
 /* ── Escolha sua prova ── */
 .hm-exams { display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)); gap: .75rem; }
 .hm-exam { display: flex; flex-direction: column; gap: .3rem; padding: 1.1rem 1.1rem 1rem; min-height: 132px; }
-.hm-exam-name { font-family: "Space Grotesk", sans-serif; font-weight: 700; font-size: 1.3rem; letter-spacing: -.01em; color: var(--text); }
+.hm-exam-name { font-family: var(--font-display); font-weight: 700; font-size: 1.3rem; letter-spacing: -.01em; color: var(--text); }
 .hm-exam-desc { font-size: .78rem; color: var(--text-dim); }
-.hm-exam-date { margin-top: auto; display: flex; align-items: center; justify-content: space-between; font-family: "IBM Plex Mono", monospace; font-size: .72rem; color: var(--hm-faint); padding-top: .6rem; }
+.hm-exam-date { margin-top: auto; display: flex; align-items: center; justify-content: space-between; font-family: var(--font-mono); font-size: .72rem; color: var(--hm-faint); padding-top: .6rem; }
 .hm-exam:hover .hm-exam-date { color: var(--accent); }
 .hm-exam-tag { margin-top: .35rem; }
 @media (max-width: 1199px) { .hm-exams { grid-template-columns: repeat(4, minmax(0, 1fr)); } }
@@ -131,8 +131,8 @@ a.hm-card:focus-visible, .hm-link:focus-visible, .hm-prow:focus-visible { outlin
   border-color: color-mix(in srgb, var(--accent) 45%, var(--border)); }
 .hm-course-icon { width: 40px; height: 40px; border-radius: 10px; background: var(--bg3); display: grid; place-items: center; flex-shrink: 0; }
 .hm-course-main .hm-course-icon { width: 52px; height: 52px; border-radius: 13px; background: var(--hm-gold-soft); margin-top: .6rem; }
-.hm-course-mod { font-family: "IBM Plex Mono", monospace; font-size: .75rem; color: var(--hm-faint); margin-top: .4rem; }
-.hm-course-name { font-family: "Space Grotesk", sans-serif; font-weight: 700; font-size: 1.6rem; letter-spacing: -.02em; line-height: 1.15; color: var(--text); display: block; }
+.hm-course-mod { font-family: var(--font-mono); font-size: .75rem; color: var(--hm-faint); margin-top: .4rem; }
+.hm-course-name { font-family: var(--font-display); font-weight: 700; font-size: 1.6rem; letter-spacing: -.02em; line-height: 1.15; color: var(--text); display: block; }
 .hm-course-name.sm { font-size: .98rem; letter-spacing: -.01em; }
 .hm-course-meta { font-size: .8rem; color: var(--text-dim); display: block; margin-top: .1rem; }
 .hm-course-row { display: flex; align-items: center; gap: .8rem; }
@@ -156,12 +156,12 @@ a.hm-card:focus-visible, .hm-link:focus-visible, .hm-prow:focus-visible { outlin
 .hm-step-link { display: flex; flex-direction: column; align-items: center; text-align: center; gap: .35rem; text-decoration: none; color: inherit; border-radius: 12px; }
 .hm-step-link:focus-visible { outline: 2px solid var(--accent); outline-offset: 4px; }
 .hm-step-body { display: flex; flex-direction: column; align-items: center; gap: .3rem; }
-.hm-step { width: 44px; height: 44px; border-radius: 50%; display: grid; place-items: center; background: var(--surface); border: 1px solid var(--border); color: var(--text); font-family: "IBM Plex Mono", monospace; font-weight: 700; font-size: .9rem; position: relative; margin-bottom: .4rem; transition: border-color .15s; }
+.hm-step { width: 44px; height: 44px; border-radius: 50%; display: grid; place-items: center; background: var(--surface); border: 1px solid var(--border); color: var(--text); font-family: var(--font-mono); font-weight: 700; font-size: .9rem; position: relative; margin-bottom: .4rem; transition: border-color .15s; }
 .hm-step-link:hover .hm-step { border-color: var(--accent); }
-.hm-step-name { font-family: "Space Grotesk", sans-serif; font-weight: 700; font-size: 1rem; color: var(--text); }
+.hm-step-name { font-family: var(--font-display); font-weight: 700; font-size: 1rem; color: var(--text); }
 .hm-step-desc { font-size: .78rem; color: var(--text-dim); max-width: 20ch; }
 .hm-step-meta { display: flex; flex-direction: column; align-items: center; gap: .4rem; margin-top: .25rem; }
-.hm-step-pct { font-family: "IBM Plex Mono", monospace; font-size: .75rem; color: var(--hm-faint); font-variant-numeric: tabular-nums; }
+.hm-step-pct { font-family: var(--font-mono); font-size: .75rem; color: var(--hm-faint); font-variant-numeric: tabular-nums; }
 .hm-sub b { color: var(--text); font-weight: 600; }
 /* estados */
 .hm-timeline li.feita .hm-step { background: var(--accent); border-color: var(--accent); color: var(--accent-text); }
@@ -183,15 +183,15 @@ a.hm-card:focus-visible, .hm-link:focus-visible, .hm-prow:focus-visible { outlin
 /* ── Professor ── */
 .hm-prof { padding: 1.6rem; display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.2fr); gap: 1.2rem 2.2rem; align-items: center; }
 .hm-prof-id { display: flex; align-items: center; gap: 1.1rem; }
-.hm-avatar { width: 76px; height: 76px; border-radius: 20px; flex-shrink: 0; display: grid; place-items: center; background: var(--hm-gold-soft); border: 1px solid color-mix(in srgb, var(--accent) 45%, var(--border)); color: var(--accent); font-family: "Space Grotesk", sans-serif; font-weight: 700; font-size: 2rem; }
+.hm-avatar { width: 76px; height: 76px; border-radius: 20px; flex-shrink: 0; display: grid; place-items: center; background: var(--hm-gold-soft); border: 1px solid color-mix(in srgb, var(--accent) 45%, var(--border)); color: var(--accent); font-family: var(--font-display); font-weight: 700; font-size: 2rem; }
 .hm-prof-id > div { display: flex; flex-direction: column; gap: .35rem; }
-.hm-prof-name { font-family: "Space Grotesk", sans-serif; font-size: 1.5rem; font-weight: 700; letter-spacing: -.02em; margin: 0; color: var(--text); }
+.hm-prof-name { font-family: var(--font-display); font-size: 1.5rem; font-weight: 700; letter-spacing: -.02em; margin: 0; color: var(--text); }
 .hm-prof-role { font-size: .8rem; color: var(--text-dim); }
 .hm-prof-bio { margin: 0; color: var(--text-dim); font-size: .93rem; line-height: 1.65; }
 .hm-prof-stats { grid-column: 1 / -1; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); border-top: 1px solid var(--border); padding-top: 1.1rem; }
 .hm-prof-stats div { display: flex; flex-direction: column; gap: .15rem; padding-inline: 1rem; border-left: 1px solid var(--border); }
 .hm-prof-stats div:first-child { border-left: 0; padding-left: 0; }
-.hm-prof-stats b { font-family: "Space Grotesk", sans-serif; font-size: 1.6rem; color: var(--accent); line-height: 1.1; font-variant-numeric: tabular-nums; }
+.hm-prof-stats b { font-family: var(--font-display); font-size: 1.6rem; color: var(--accent); line-height: 1.1; font-variant-numeric: tabular-nums; }
 .hm-prof-stats span { font-size: .78rem; color: var(--text-dim); }
 .hm-prof > .hm-link { grid-column: 1 / -1; justify-self: start; }
 @media (max-width: 760px) {
@@ -213,7 +213,7 @@ a.hm-card:focus-visible, .hm-link:focus-visible, .hm-prow:focus-visible { outlin
     var(--bg3);
   border: 1px solid var(--border);
 }
-.hm-cta-text h2 { font-family: "Space Grotesk", sans-serif; font-size: clamp(1.5rem, 3vw, 2.1rem); font-weight: 700; letter-spacing: -.02em; margin: 0; color: var(--text); }
+.hm-cta-text h2 { font-family: var(--font-display); font-size: clamp(1.5rem, 3vw, 2.1rem); font-weight: 700; letter-spacing: -.02em; margin: 0; color: var(--text); }
 .hm-cta-text p { margin: .5rem 0 0; color: var(--text-dim); max-width: 46ch; }
 html[data-theme="dark"] .hm-cta {
   background:

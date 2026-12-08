@@ -79,11 +79,11 @@ function LoginScreen({ primeiroAcesso, onLogin }: { primeiroAcesso: boolean; onL
       <div style={{ width: "100%", maxWidth: 400, background: "var(--surface)", border: "1px solid var(--border)", borderRadius: 18, padding: "2rem 1.75rem" }}>
         <div style={{ display: "flex", alignItems: "center", gap: 10, marginBottom: "1.25rem" }}>
           <div style={{ width: 28, height: 28, borderRadius: "50%", border: "3px solid var(--accent)", boxSizing: "border-box" }} />
-          <div style={{ fontFamily: "'Space Grotesk', sans-serif", fontWeight: 700, fontSize: "1.05rem", color: "var(--text)" }}>{siteConfig.name}</div>
-          <div style={{ marginLeft: "auto", fontFamily: "'IBM Plex Mono', monospace", fontSize: ".75rem", letterSpacing: ".1em", color: "var(--accent-text)", background: "var(--accent)", padding: "2px 6px", borderRadius: 5, fontWeight: 600 }}>ADMIN</div>
+          <div style={{ fontFamily: "var(--font-display)", fontWeight: 700, fontSize: "1.05rem", color: "var(--text)" }}>{siteConfig.name}</div>
+          <div style={{ marginLeft: "auto", fontFamily: "var(--font-mono)", fontSize: ".75rem", letterSpacing: ".1em", color: "var(--accent-text)", background: "var(--accent)", padding: "2px 6px", borderRadius: 5, fontWeight: 600 }}>ADMIN</div>
         </div>
 
-        <h1 style={{ margin: 0, fontFamily: "'Space Grotesk', sans-serif", fontSize: "1.4rem", fontWeight: 700, letterSpacing: "-.02em", color: "var(--text)" }}>
+        <h1 style={{ margin: 0, fontFamily: "var(--font-display)", fontSize: "1.4rem", fontWeight: 700, letterSpacing: "-.02em", color: "var(--text)" }}>
           {primeiroAcesso ? "Criar a conta do Dono" : "Entrar no painel"}
         </h1>
         <p style={{ margin: "6px 0 1.25rem", fontSize: ".84rem", color: "var(--text-dim)" }}>
@@ -127,7 +127,7 @@ function LoginScreen({ primeiroAcesso, onLogin }: { primeiroAcesso: boolean; onL
           {etapaCodigo && (
             <div>
               <label style={rotulo} htmlFor="cd">Código de 6 dígitos</label>
-              <input id="cd" style={{ ...S.input, fontFamily: "'IBM Plex Mono', monospace", fontSize: "1.2rem", letterSpacing: ".3em", textAlign: "center" }} inputMode="numeric" autoComplete="one-time-code" maxLength={7} value={codigo} onChange={(e) => setCodigo(e.target.value)} required autoFocus />
+              <input id="cd" style={{ ...S.input, fontFamily: "var(--font-mono)", fontSize: "1.2rem", letterSpacing: ".3em", textAlign: "center" }} inputMode="numeric" autoComplete="one-time-code" maxLength={7} value={codigo} onChange={(e) => setCodigo(e.target.value)} required autoFocus />
               <div style={{ fontSize: ".74rem", color: "var(--text-dim)", marginTop: 6 }}>O código muda a cada 30 segundos, no app Google Authenticator (ou parecido).</div>
             </div>
           )}

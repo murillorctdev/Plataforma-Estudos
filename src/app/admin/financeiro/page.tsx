@@ -64,7 +64,7 @@ export default function FinanceiroPage() {
   return (
     <AdminPageShell activeId="financeiro" title="Financeiro" backHref="/admin">
       <div style={{ display: "flex", flexWrap: "wrap", gap: "1rem", justifyContent: "space-between", alignItems: "center", marginBottom: "1.5rem" }}>
-        <h2 style={{ fontFamily: "'Space Grotesk',sans-serif", fontWeight: 700 }}>Assinaturas e cobranças</h2>
+        <h2 style={{ fontFamily: "var(--font-display)", fontWeight: 700 }}>Assinaturas e cobranças</h2>
         <button style={S.btn("ghost")} onClick={load} disabled={loading}>Atualizar dados</button>
       </div>
 
@@ -85,14 +85,14 @@ export default function FinanceiroPage() {
           <div style={{ ...S.card, display: "flex", alignItems: "center", justifyContent: "space-between", padding: "1.5rem 2rem", background: "color-mix(in srgb, var(--accent) 8%, var(--surface))" }}>
             <div>
               <div style={{ fontSize: "0.85rem", color: "var(--text-dim)", marginBottom: "0.25rem", fontWeight: 600 }}>Receita mensal recorrente</div>
-              <div style={{ fontSize: "2.5rem", fontWeight: 700, color: "var(--green)", fontFamily: "'Space Grotesk', sans-serif" }}>
+              <div style={{ fontSize: "2.5rem", fontWeight: 700, color: "var(--green)", fontFamily: "var(--font-display)" }}>
                 {new Intl.NumberFormat('pt-BR', { style: 'currency', currency: 'BRL' }).format(data.mrr)}
               </div>
             </div>
           </div>
 
           <div style={S.card}>
-            <h3 style={{ fontFamily: "'Space Grotesk',sans-serif", fontWeight: 700, fontSize: "1rem" }}>Cobranças recentes</h3>
+            <h3 style={{ fontFamily: "var(--font-display)", fontWeight: 700, fontSize: "1rem" }}>Cobranças recentes</h3>
             <p style={{ color: "var(--text-dim)", fontSize: ".85rem" }}>Filtros sobre as últimas 100 cobranças consultadas, por data de vencimento. A receita recorrente considera as assinaturas ativas e não muda com estes filtros.</p>
             <div className="finance-filters">
               <label>Método<select aria-label="Método" style={S.select} value={method} onChange={e => setMethod(e.target.value)}><option value="">Todos</option>{["Pix", "Cartão", "Boleto", "Outro"].map(m => <option key={m}>{m}</option>)}</select></label>

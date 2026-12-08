@@ -118,7 +118,7 @@ function ModuleCardItem({ module, conteudos, isPremium, contentId, volumeModule 
                 display: "flex",
                 alignItems: "center",
                 justifyContent: "center",
-                fontFamily: "'Space Grotesk', sans-serif",
+                fontFamily: "var(--font-display)",
                 fontWeight: 600,
                 fontSize: "17px",
                 color: "var(--accent)",
@@ -147,7 +147,7 @@ function ModuleCardItem({ module, conteudos, isPremium, contentId, volumeModule 
               )}
               <span
                 style={{
-                  fontFamily: "'IBM Plex Mono', monospace",
+                  fontFamily: "var(--font-mono)",
                   fontSize: "12px",
                   color: "var(--text-dim)",
                   fontWeight: 500,
@@ -202,7 +202,7 @@ function ModuleCardItem({ module, conteudos, isPremium, contentId, volumeModule 
             <span style={{ color: "var(--text-dim)", fontWeight: 500 }}>Progresso</span>
             <span
               style={{
-                fontFamily: "'IBM Plex Mono', monospace",
+                fontFamily: "var(--font-mono)",
                 fontWeight: 600,
                 color: pct > 0 ? "var(--accent)" : "var(--text-dim)",
               }}
@@ -369,7 +369,7 @@ export default function CoursesPage({ onNavigate, onOpenAuth, onOpenUpgrade }: P
               <div>
                 <div
                   style={{
-                    fontFamily: "'IBM Plex Mono', monospace",
+                    fontFamily: "var(--font-mono)",
                     fontWeight: 700,
                     fontSize: "1.05rem",
                     color: "var(--text)",
@@ -413,7 +413,7 @@ export default function CoursesPage({ onNavigate, onOpenAuth, onOpenUpgrade }: P
               <div>
                 <div
                   style={{
-                    fontFamily: "'IBM Plex Mono', monospace",
+                    fontFamily: "var(--font-mono)",
                     fontWeight: 700,
                     fontSize: "1.05rem",
                     color: "var(--text)",
@@ -457,7 +457,7 @@ export default function CoursesPage({ onNavigate, onOpenAuth, onOpenUpgrade }: P
               <div>
                 <div
                   style={{
-                    fontFamily: "'IBM Plex Mono', monospace",
+                    fontFamily: "var(--font-mono)",
                     fontWeight: 700,
                     fontSize: "1.05rem",
                     color: "var(--text)",

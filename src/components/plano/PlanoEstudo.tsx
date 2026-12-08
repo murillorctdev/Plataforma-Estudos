@@ -267,7 +267,7 @@ function MinhaSemana({ dados, onAtualizar }: { dados: RespostaPlano; onAtualizar
               <circle cx="28" cy="28" r={R} fill="none" stroke="var(--border)" strokeWidth="5" />
               <circle cx="28" cy="28" r={R} fill="none" stroke="var(--accent)" strokeWidth="5" strokeLinecap="round"
                 strokeDasharray={C} strokeDashoffset={C * (1 - pct)} transform="rotate(-90 28 28)" />
-              <text x="28" y="32" textAnchor="middle" fontFamily="IBM Plex Mono, monospace" fontSize="12" fontWeight="600" fill="var(--text)">{Math.round(pct * 100)}%</text>
+              <text x="28" y="32" textAnchor="middle" fontFamily="var(--font-mono)" fontSize="12" fontWeight="600" fill="var(--text)">{Math.round(pct * 100)}%</text>
             </svg>
             <div><b>{feitos} de {todos.length}</b><small>{duracao(minFeitos)} de {duracao(minTotal)} na semana</small></div>
           </div>

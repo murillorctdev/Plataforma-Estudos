@@ -36,7 +36,7 @@ export default function ConfiguracoesRoute() {
           <div style={{ color: "var(--text-dim)" }}><IconLock size={40} stroke={1.5} aria-hidden="true" /></div>
           <div
             style={{
-              fontFamily: "'Syne',sans-serif",
+              fontFamily: "var(--font-display)",
               fontSize: "1.3rem",
               fontWeight: 700,
             }}

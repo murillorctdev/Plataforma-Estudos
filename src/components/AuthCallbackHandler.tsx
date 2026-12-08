@@ -90,7 +90,7 @@ export default function AuthCallbackHandler() {
         color: "#fff",
         padding: "0.85rem 1.8rem",
         borderRadius: "12px",
-        fontFamily: "'Syne', sans-serif",
+        fontFamily: "var(--font-display)",
         fontWeight: 700,
         fontSize: "1rem",
         boxShadow: "0 8px 30px rgba(29,185,84,0.35)",

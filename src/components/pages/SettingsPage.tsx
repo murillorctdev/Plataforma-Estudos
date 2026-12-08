@@ -314,13 +314,13 @@ export default function SettingsPage({ onNavigate, onOpenUpgrade }: Props) {
     fontWeight: '700',
     fontSize: '1.25rem',
     marginBottom: '4px',
-    fontFamily: "'Syne', sans-serif",
+    fontFamily: "var(--font-display)",
   } : {
     color: 'var(--text)',
     fontWeight: '700',
     fontSize: '1.25rem',
     marginBottom: '4px',
-    fontFamily: "'Syne', sans-serif",
+    fontFamily: "var(--font-display)",
   };
 
   const subStyle = !isDark ? {

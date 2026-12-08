@@ -112,7 +112,7 @@ export default function PlansPage(_props: Props) {
             <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="var(--green)" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d="M12 3l8 3v6c0 4.5-3.2 8-8 9-4.8-1-8-4.5-8-9V6z" /><path d="M9 12l2 2 4-4" /></svg>
           </div>
           <div style={{ flex: '1 1 320px' }}>
-            <div style={{ fontFamily: "'Space Grotesk',sans-serif", fontWeight: 600, fontSize: '1.1rem', color: 'var(--text)' }}>7 dias para testar, com o dinheiro de volta</div>
+            <div style={{ fontFamily: "var(--font-display)", fontWeight: 600, fontSize: '1.1rem', color: 'var(--text)' }}>7 dias para testar, com o dinheiro de volta</div>
             <div style={{ fontSize: '.9rem', color: 'var(--text2)', lineHeight: 1.6, marginTop: 4 }}>
               Se em até 7 dias você achar que não é para você, cancela em Configurações e recebe o valor de volta.
             </div>
@@ -121,11 +121,11 @@ export default function PlansPage(_props: Props) {
 
         {/* Comparação gratuito x Premium */}
         <div style={{ maxWidth: 880, margin: '3rem auto 0' }}>
-          <h3 style={{ margin: '0 0 1rem', fontFamily: "'Space Grotesk',sans-serif", fontWeight: 700, fontSize: '1.3rem', letterSpacing: '-.01em', color: 'var(--text)' }}>
+          <h3 style={{ margin: '0 0 1rem', fontFamily: "var(--font-display)", fontWeight: 700, fontSize: '1.3rem', letterSpacing: '-.01em', color: 'var(--text)' }}>
             O que muda do gratuito para o Premium
           </h3>
           <div role="table" aria-label="Comparação entre o plano gratuito e o Premium" style={{ background: 'var(--surface)', border: '1px solid var(--border)', borderRadius: 16, overflow: 'hidden' }}>
-            <div role="row" style={{ display: 'grid', gridTemplateColumns: 'minmax(0,1.7fr) minmax(0,1fr) minmax(0,1fr)', padding: '.75rem 1.2rem', background: 'var(--bg2)', fontFamily: "'IBM Plex Mono',monospace", fontSize: '.75rem', color: 'var(--text2)' }}>
+            <div role="row" style={{ display: 'grid', gridTemplateColumns: 'minmax(0,1.7fr) minmax(0,1fr) minmax(0,1fr)', padding: '.75rem 1.2rem', background: 'var(--bg2)', fontFamily: "var(--font-mono)", fontSize: '.75rem', color: 'var(--text2)' }}>
               <span role="columnheader">Recurso</span>
               <span role="columnheader" style={{ textAlign: 'center' }}>Gratuito</span>
               <span role="columnheader" style={{ textAlign: 'center', color: 'var(--accent)' }}>Premium</span>
@@ -142,7 +142,7 @@ export default function PlansPage(_props: Props) {
 
         {/* FAQ */}
         <div style={{ maxWidth: 640, margin: '4rem auto 0', textAlign: 'left' }}>
-          <div style={{ fontFamily: "'Space Grotesk',sans-serif", fontWeight: 700, fontSize: '1.2rem', marginBottom: '1.5rem', textAlign: 'center', color: 'var(--text)' }}>
+          <div style={{ fontFamily: "var(--font-display)", fontWeight: 700, fontSize: '1.2rem', marginBottom: '1.5rem', textAlign: 'center', color: 'var(--text)' }}>
             Perguntas frequentes
           </div>
           {[

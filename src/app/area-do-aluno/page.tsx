@@ -40,7 +40,7 @@ export default function AreaDoAlunoRoute() {
           }}
         >
           <div style={{ color: "var(--accent)" }}><IconSchool size={40} stroke={1.5} aria-hidden="true" /></div>
-          <h1 style={{ fontFamily: "'Space Grotesk', sans-serif", fontSize: "1.6rem", fontWeight: 700, margin: 0 }}>
+          <h1 style={{ fontFamily: "var(--font-display)", fontSize: "1.6rem", fontWeight: 700, margin: 0 }}>
             Área do Aluno
           </h1>
           <p style={{ color: "var(--text-dim)", maxWidth: "420px", fontSize: "0.92rem", margin: 0 }}>
@@ -80,7 +80,7 @@ export default function AreaDoAlunoRoute() {
             <div style={{ display: "inline-flex", alignItems: "center", gap: "6px", fontSize: "0.8rem", color: "var(--accent)", fontWeight: 600, marginBottom: "0.4rem" }}>
               <IconAward size={16} /> Central de Estudos
             </div>
-            <h1 style={{ fontFamily: "'Space Grotesk', sans-serif", fontSize: "1.8rem", fontWeight: 600, margin: "0 0 0.5rem", color: "var(--text)" }}>
+            <h1 style={{ fontFamily: "var(--font-display)", fontSize: "1.8rem", fontWeight: 600, margin: "0 0 0.5rem", color: "var(--text)" }}>
               Olá, {firstName}! Pronto para evoluir hoje?
             </h1>
             <p style={{ color: "var(--text-dim)", fontSize: "0.92rem", margin: 0 }}>
@@ -141,7 +141,7 @@ export default function AreaDoAlunoRoute() {
               <div style={{ width: "42px", height: "42px", borderRadius: "10px", background: "rgba(168, 121, 26, 0.12)", color: "var(--accent)", display: "flex", alignItems: "center", justifyContent: "center", marginBottom: "1rem" }}>
                 <IconBook2 size={22} />
               </div>
-              <h3 style={{ fontFamily: "'Space Grotesk', sans-serif", fontSize: "1.1rem", fontWeight: 700, margin: "0 0 0.4rem", color: "var(--text)" }}>
+              <h3 style={{ fontFamily: "var(--font-display)", fontSize: "1.1rem", fontWeight: 700, margin: "0 0 0.4rem", color: "var(--text)" }}>
                 Meus Cursos
               </h3>
               <p style={{ color: "var(--text-dim)", fontSize: "0.85rem", margin: "0 0 1rem", lineHeight: 1.4 }}>
@@ -172,7 +172,7 @@ export default function AreaDoAlunoRoute() {
               <div style={{ width: "42px", height: "42px", borderRadius: "10px", background: "rgba(59, 130, 246, 0.12)", color: "#3b82f6", display: "flex", alignItems: "center", justifyContent: "center", marginBottom: "1rem" }}>
                 <IconNotebook size={22} />
               </div>
-              <h3 style={{ fontFamily: "'Space Grotesk', sans-serif", fontSize: "1.1rem", fontWeight: 700, margin: "0 0 0.4rem", color: "var(--text)" }}>
+              <h3 style={{ fontFamily: "var(--font-display)", fontSize: "1.1rem", fontWeight: 700, margin: "0 0 0.4rem", color: "var(--text)" }}>
                 Caderno de Questões
               </h3>
               <p style={{ color: "var(--text-dim)", fontSize: "0.85rem", margin: "0 0 1rem", lineHeight: 1.4 }}>
@@ -203,7 +203,7 @@ export default function AreaDoAlunoRoute() {
               <div style={{ width: "42px", height: "42px", borderRadius: "10px", background: "rgba(16, 185, 129, 0.12)", color: "#10b981", display: "flex", alignItems: "center", justifyContent: "center", marginBottom: "1rem" }}>
                 <IconChartBar size={22} />
               </div>
-              <h3 style={{ fontFamily: "'Space Grotesk', sans-serif", fontSize: "1.1rem", fontWeight: 700, margin: "0 0 0.4rem", color: "var(--text)" }}>
+              <h3 style={{ fontFamily: "var(--font-display)", fontSize: "1.1rem", fontWeight: 700, margin: "0 0 0.4rem", color: "var(--text)" }}>
                 Meu Desempenho
               </h3>
               <p style={{ color: "var(--text-dim)", fontSize: "0.85rem", margin: "0 0 1rem", lineHeight: 1.4 }}>
@@ -234,7 +234,7 @@ export default function AreaDoAlunoRoute() {
               <div style={{ width: "42px", height: "42px", borderRadius: "10px", background: "rgba(245, 158, 11, 0.12)", color: "#f59e0b", display: "flex", alignItems: "center", justifyContent: "center", marginBottom: "1rem" }}>
                 <IconFlame size={22} />
               </div>
-              <h3 style={{ fontFamily: "'Space Grotesk', sans-serif", fontSize: "1.1rem", fontWeight: 700, margin: "0 0 0.4rem", color: "var(--text)" }}>
+              <h3 style={{ fontFamily: "var(--font-display)", fontSize: "1.1rem", fontWeight: 700, margin: "0 0 0.4rem", color: "var(--text)" }}>
                 Sequência: {streak} dias
               </h3>
               <p style={{ color: "var(--text-dim)", fontSize: "0.85rem", margin: "0 0 1rem", lineHeight: 1.4 }}>

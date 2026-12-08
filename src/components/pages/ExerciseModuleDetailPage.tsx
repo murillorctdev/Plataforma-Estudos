@@ -274,7 +274,7 @@ export default function ExerciseModuleDetailPage({
                 display: "flex",
                 alignItems: "center",
                 justifyContent: "center",
-                fontFamily: "'Space Grotesk', sans-serif",
+                fontFamily: "var(--font-display)",
                 fontWeight: 600,
                 fontSize: "20px",
                 color: "var(--accent)",
@@ -322,7 +322,7 @@ export default function ExerciseModuleDetailPage({
                 </span>
                 <span
                   style={{
-                    fontFamily: "'IBM Plex Mono', monospace",
+                    fontFamily: "var(--font-mono)",
                     fontWeight: 600,
                     color: pct > 0 ? "var(--accent)" : "var(--text-dim)",
                   }}
@@ -431,7 +431,7 @@ export default function ExerciseModuleDetailPage({
                 <div style={{ display: "flex", alignItems: "center", gap: "0.5rem" }}>
                   <h3
                     style={{
-                      fontFamily: "'Space Grotesk', sans-serif",
+                      fontFamily: "var(--font-display)",
                       fontSize: "1.2rem",
                       fontWeight: 700,
                     }}

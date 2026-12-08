@@ -227,7 +227,7 @@ export default function CourseCard({
 
           <span
             style={{
-              fontFamily: "'IBM Plex Mono', monospace",
+              fontFamily: "var(--font-mono)",
               fontSize: "11px",
               fontWeight: 600,
               color: pct > 0 ? "var(--accent)" : "var(--text-dim)",

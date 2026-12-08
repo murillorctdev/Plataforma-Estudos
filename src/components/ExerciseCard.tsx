@@ -104,7 +104,7 @@ export default function ExerciseCard({
 
         {/* Total de questões */}
         <div style={{ fontSize: "12px", color: "var(--text-dim)", fontWeight: "500" }}>
-          <span style={{ fontFamily: "'IBM Plex Mono', monospace" }}>{ex.totalQuestoes}</span>{" "}
+          <span style={{ fontFamily: "var(--font-mono)" }}>{ex.totalQuestoes}</span>{" "}
           {ex.totalQuestoes === 1 ? "questão" : "questões"}
         </div>
       </div>
@@ -181,7 +181,7 @@ export default function ExerciseCard({
           {/* Percentual */}
           <span
             style={{
-              fontFamily: "'IBM Plex Mono', monospace",
+              fontFamily: "var(--font-mono)",
               fontSize: "11px",
               fontWeight: "600",
               color: ex.percentual > 0 ? "var(--accent)" : "var(--text-dim)",

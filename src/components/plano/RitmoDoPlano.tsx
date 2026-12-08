@@ -13,7 +13,7 @@ interface Props {
   onReplanejado: (texto: string, desfazer: { keys: string[]; para: string }[]) => void;
 }
 
-const mono = { fontFamily: "'IBM Plex Mono', monospace" } as const;
+const mono = { fontFamily: "var(--font-mono)" } as const;
 
 export default function RitmoDoPlano({ plano, hoje, token, onAtualizar, onReplanejado }: Props) {
   const [aberto, setAberto] = useState(false);
@@ -55,7 +55,7 @@ export default function RitmoDoPlano({ plano, hoje, token, onAtualizar, onReplan
     <>
       <section className="pl-ritmo" aria-label="Seu ritmo até a prova">
         <div style={{ display: "flex", alignItems: "center", gap: 10, flexWrap: "wrap" }}>
-          <h2 style={{ margin: 0, flex: 1, fontFamily: "'Space Grotesk', sans-serif", fontWeight: 600, fontSize: "1.02rem", color: "var(--text)" }}>Seu ritmo até a prova</h2>
+          <h2 style={{ margin: 0, flex: 1, fontFamily: "var(--font-display)", fontWeight: 600, fontSize: "1.02rem", color: "var(--text)" }}>Seu ritmo até a prova</h2>
           <span style={{ fontSize: ".74rem", fontWeight: 600, color: status.cor, background: status.fundo, padding: "4px 10px", borderRadius: 20 }}>{status.texto}</span>
         </div>
 
@@ -86,7 +86,7 @@ export default function RitmoDoPlano({ plano, hoje, token, onAtualizar, onReplan
       {aberto && redistribuicao && (
         <div role="dialog" aria-modal="true" aria-label="Replanejar atrasos" className="pl-ritmo-fundo" onClick={() => !aplicando && setAberto(false)}>
           <div className="pl-ritmo-modal" onClick={(e) => e.stopPropagation()}>
-            <h3 style={{ margin: 0, fontFamily: "'Space Grotesk', sans-serif", fontSize: "1.15rem", color: "var(--text)" }}>Replanejar meus atrasos</h3>
+            <h3 style={{ margin: 0, fontFamily: "var(--font-display)", fontSize: "1.15rem", color: "var(--text)" }}>Replanejar meus atrasos</h3>
             <p style={{ margin: "8px 0 14px", fontSize: ".88rem", color: "var(--text-dim)", lineHeight: 1.6 }}>
               {ritmo.pendentes.length} {ritmo.pendentes.length === 1 ? "item passa" : "itens passam"} para os próximos dias de estudo. A data da prova e o que você já fez não mudam.
             </p>

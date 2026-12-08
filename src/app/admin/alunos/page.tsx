@@ -86,7 +86,7 @@ export default function AlunosPage() {
           gap: ".75rem",
         }}
       >
-        <h2 style={{ fontFamily: "'Syne',sans-serif", fontWeight: 600 }}>
+        <h2 style={{ fontFamily: "var(--font-display)", fontWeight: 600 }}>
           Usuários{" "}
           <span style={{ fontSize: ".8rem", color: "var(--text-dim)", fontFamily: "inherit" }}>
             ({total})

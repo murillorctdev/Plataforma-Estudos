@@ -229,7 +229,7 @@ export default function DashboardPage({ onNavigate, onSelectConteudo, onSelectAu
                       </span>
                       <span
                         style={{
-                          fontFamily: "'IBM Plex Mono', monospace",
+                          fontFamily: "var(--font-mono)",
                           fontSize: ".72rem",
                           color: p.percentual > 0 ? "var(--accent)" : "var(--text-dim)",
                           fontWeight: 600,

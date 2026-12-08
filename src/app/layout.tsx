@@ -8,6 +8,27 @@ import 'katex/dist/katex.min.css';
 import { ThemeProvider } from '@/components/ThemeContext';
 import { AuthProvider } from '@/components/AuthContext';
 import { UIProvider } from '@/contexts/UIContext';
+import { Bricolage_Grotesque, Instrument_Sans, JetBrains_Mono } from 'next/font/google';
+
+// Fontes variáveis: um arquivo cobre todos os pesos (este Turbopack recusa intervalos como '600 800').
+// Títulos 600–800
+const fontDisplay = Bricolage_Grotesque({
+  subsets: ['latin', 'latin-ext'],
+  display: 'swap',
+  variable: '--font-display',
+});
+// Texto corrido 400–600
+const fontBody = Instrument_Sans({
+  subsets: ['latin', 'latin-ext'],
+  display: 'swap',
+  variable: '--font-body',
+});
+// Números (tabular-nums aplicado no CSS)
+const fontMono = JetBrains_Mono({
+  subsets: ['latin', 'latin-ext'],
+  display: 'swap',
+  variable: '--font-mono',
+});
 
 export const metadata: Metadata = {
   // Marca de autoria discreta (prova de cópia).
@@ -53,7 +74,7 @@ const themeInitScript = `
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
-    <html lang="pt-BR" data-lmr="lmr-pe-4c81d2" suppressHydrationWarning data-scroll-behavior="smooth" style={{
+    <html lang="pt-BR" data-lmr="lmr-pe-4c81d2" suppressHydrationWarning data-scroll-behavior="smooth" className={`${fontDisplay.variable} ${fontBody.variable} ${fontMono.variable}`} style={{
       '--brand-primary': siteConfig.colors.primary,
       '--brand-hover': siteConfig.colors.primaryHover,
       '--brand-on-primary': siteConfig.colors.onPrimary,

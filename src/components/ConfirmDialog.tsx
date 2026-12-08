@@ -65,7 +65,7 @@ function Dialogo({ pedido, onFechar }: { pedido: Pedido; onFechar: (ok: boolean)
         onClick={(e) => e.stopPropagation()}
         style={{ width: "100%", maxWidth: 400, background: "var(--surface)", border: "1px solid var(--border)", borderRadius: 14, padding: "1.4rem", boxShadow: "0 20px 50px rgba(0,0,0,.35)" }}
       >
-        <h2 id="confirmacao-titulo" style={{ margin: 0, fontSize: "1.05rem", fontWeight: 700, color: "var(--text)", fontFamily: "'Space Grotesk', sans-serif" }}>
+        <h2 id="confirmacao-titulo" style={{ margin: 0, fontSize: "1.05rem", fontWeight: 700, color: "var(--text)", fontFamily: "var(--font-display)" }}>
           {pedido.titulo}
         </h2>
         {pedido.mensagem && <p style={{ margin: ".6rem 0 0", fontSize: ".88rem", lineHeight: 1.55, color: "var(--text-dim)" }}>{pedido.mensagem}</p>}

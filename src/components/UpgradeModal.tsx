@@ -76,7 +76,7 @@ export default function UpgradeModal({ isOpen, onClose, onSelectPlan }: Props) {
               fontSize: "1.75rem",
               fontWeight: 700,
               margin: "0 0 8px 0",
-              fontFamily: "'Space Grotesk', sans-serif",
+              fontFamily: "var(--font-display)",
               color: "var(--text)",
               letterSpacing: "-0.4px",
             }}
@@ -115,7 +115,7 @@ export default function UpgradeModal({ isOpen, onClose, onSelectPlan }: Props) {
                   margin: "0 0 6px 0",
                   fontSize: "1.2rem",
                   fontWeight: 600,
-                  fontFamily: "'Space Grotesk', sans-serif",
+                  fontFamily: "var(--font-display)",
                   color: "var(--text)",
                 }}
               >
@@ -127,7 +127,7 @@ export default function UpgradeModal({ isOpen, onClose, onSelectPlan }: Props) {
 
               <div style={{ display: "flex", alignItems: "baseline", marginBottom: "24px" }}>
                 <span style={{ fontSize: "1.1rem", fontWeight: 600, color: "var(--text-dim)", marginRight: "4px" }}>R$</span>
-                <span style={{ fontFamily: "'IBM Plex Mono', monospace", fontSize: "2rem", fontWeight: 700, color: "var(--text)" }}>39</span>
+                <span style={{ fontFamily: "var(--font-mono)", fontSize: "2rem", fontWeight: 700, color: "var(--text)" }}>39</span>
                 <span style={{ fontSize: "0.85rem", color: "var(--text-dim)", marginLeft: "4px" }}>/mês</span>
               </div>
 
@@ -220,7 +220,7 @@ export default function UpgradeModal({ isOpen, onClose, onSelectPlan }: Props) {
                 color: "var(--accent-text)",
                 fontSize: "0.75rem",
                 fontWeight: 600,
-                fontFamily: "'Space Grotesk', sans-serif",
+                fontFamily: "var(--font-display)",
                 padding: "3px 12px",
                 borderRadius: "6px",
                 whiteSpace: "nowrap",
@@ -235,7 +235,7 @@ export default function UpgradeModal({ isOpen, onClose, onSelectPlan }: Props) {
                   margin: "0 0 6px 0",
                   fontSize: "1.2rem",
                   fontWeight: 600,
-                  fontFamily: "'Space Grotesk', sans-serif",
+                  fontFamily: "var(--font-display)",
                   color: "var(--text)",
                 }}
               >
@@ -250,7 +250,7 @@ export default function UpgradeModal({ isOpen, onClose, onSelectPlan }: Props) {
               </div>
               <div style={{ display: "flex", alignItems: "baseline", marginBottom: "6px" }}>
                 <span style={{ fontSize: "1.1rem", fontWeight: 600, color: "var(--text-dim)", marginRight: "4px" }}>R$</span>
-                <span style={{ fontFamily: "'IBM Plex Mono', monospace", fontSize: "2rem", fontWeight: 700, color: "var(--text)" }}>29</span>
+                <span style={{ fontFamily: "var(--font-mono)", fontSize: "2rem", fontWeight: 700, color: "var(--text)" }}>29</span>
                 <span style={{ fontSize: "0.85rem", color: "var(--text-dim)", marginLeft: "4px" }}>/mês</span>
               </div>
               <div style={{ fontSize: "0.78rem", color: "var(--text-dim)", marginBottom: "20px" }}>

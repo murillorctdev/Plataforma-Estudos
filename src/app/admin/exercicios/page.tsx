@@ -211,7 +211,7 @@ export default function ExerciciosPage() {
   return (
     <AdminPageShell activeId="exercicios" title="Gestão de Exercícios" backHref="/admin">
       <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center", marginBottom: "1.5rem" }}>
-        <h2 style={{ fontFamily: "'Syne',sans-serif", fontWeight: 600 }}>Exercícios</h2>
+        <h2 style={{ fontFamily: "var(--font-display)", fontWeight: 600 }}>Exercícios</h2>
         <button style={S.btn("green")} onClick={() => { resetForm(); setShowForm(true); }}>
           + Novo Exercício
         </button>
@@ -219,7 +219,7 @@ export default function ExerciciosPage() {
 
       {showForm ? (
         <div style={{ ...S.card, marginBottom: "2rem" }}>
-          <h3 style={{ marginBottom: "1.25rem", fontFamily: "'Syne',sans-serif", fontWeight: 700 }}>
+          <h3 style={{ marginBottom: "1.25rem", fontFamily: "var(--font-display)", fontWeight: 700 }}>
             {editando ? "Editar Exercício" : "Novo Exercício"}
           </h3>
 

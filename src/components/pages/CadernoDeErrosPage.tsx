@@ -35,7 +35,7 @@ interface Detalhe {
   explicacao: string | null;
 }
 
-const mono = { fontFamily: "'IBM Plex Mono', monospace" } as const;
+const mono = { fontFamily: "var(--font-mono)" } as const;
 
 function quandoTexto(iso: string): string {
   const dias = Math.floor((Date.now() - new Date(iso).getTime()) / 86400000);
@@ -90,7 +90,7 @@ function CadernoDeErros() {
   if (isInitialized && !isLoggedIn) {
     return (
       <div className="page"><section style={{ maxWidth: 760, margin: "0 auto", textAlign: "center", padding: "4rem 1rem" }}>
-        <h1 style={{ fontFamily: "'Space Grotesk', sans-serif", fontSize: "1.6rem" }}>Entre para ver seu caderno de erros</h1>
+        <h1 style={{ fontFamily: "var(--font-display)", fontSize: "1.6rem" }}>Entre para ver seu caderno de erros</h1>
         <p style={{ color: "var(--text-dim)" }}>O caderno guarda as questões que você errou para você refazer.</p>
         <Link className="btn btn-primary" href="/login">Entrar</Link>
       </section></div>
@@ -106,7 +106,7 @@ function CadernoDeErros() {
         <div style={{ display: "flex", gap: 16, alignItems: "flex-end", flexWrap: "wrap" }}>
           <div style={{ flex: "1 1 380px" }}>
             <div style={{ ...mono, fontSize: ".75rem", color: "var(--accent)" }}>Exercícios · Caderno de erros</div>
-            <h1 style={{ margin: "4px 0 6px", fontFamily: "'Space Grotesk', sans-serif", fontSize: "2rem", fontWeight: 700, letterSpacing: "-.02em", color: "var(--text)" }}>Questões que você errou</h1>
+            <h1 style={{ margin: "4px 0 6px", fontFamily: "var(--font-display)", fontSize: "2rem", fontWeight: 700, letterSpacing: "-.02em", color: "var(--text)" }}>Questões que você errou</h1>
             <p style={{ margin: 0, fontSize: ".92rem", color: "var(--text-dim)", maxWidth: "58ch", lineHeight: 1.6 }}>
               Refazer o que errou é o jeito mais rápido de subir a nota. Acertou duas vezes seguidas, a questão sai do caderno sozinha.
             </p>
@@ -134,7 +134,7 @@ function CadernoDeErros() {
               ].map((c) => (
                 <div key={c.r} style={{ background: "var(--surface)", border: "1px solid var(--border)", borderRadius: 14, padding: "16px 18px", display: "flex", flexDirection: "column", gap: 6 }}>
                   <span style={{ ...mono, fontSize: ".75rem", color: "var(--text-dim)" }}>{c.r}</span>
-                  <span style={{ fontFamily: "'Space Grotesk', sans-serif", fontSize: c.v.length > 8 ? "1.3rem" : "1.8rem", fontWeight: 700, letterSpacing: "-.02em", color: "var(--text)" }}>{c.v}</span>
+                  <span style={{ fontFamily: "var(--font-display)", fontSize: c.v.length > 8 ? "1.3rem" : "1.8rem", fontWeight: 700, letterSpacing: "-.02em", color: "var(--text)" }}>{c.v}</span>
                   <span style={{ fontSize: ".76rem", color: "var(--text-dim)" }}>{c.n}</span>
                 </div>
               ))}
@@ -142,7 +142,7 @@ function CadernoDeErros() {
 
             {vazio ? (
               <div style={{ background: "var(--surface)", border: "1px solid var(--border)", borderRadius: 14, padding: "2.5rem 1.5rem", textAlign: "center" }}>
-                <h2 style={{ margin: 0, fontFamily: "'Space Grotesk', sans-serif", color: "var(--text)" }}>Seu caderno está vazio</h2>
+                <h2 style={{ margin: 0, fontFamily: "var(--font-display)", color: "var(--text)" }}>Seu caderno está vazio</h2>
                 <p style={{ color: "var(--text-dim)", margin: "8px 0 18px" }}>
                   {dados.resumo.recuperadas > 0 ? "Você recuperou todas as questões que errou. Continue praticando." : "Quando você errar uma questão, ela aparece aqui para refazer depois."}
                 </p>

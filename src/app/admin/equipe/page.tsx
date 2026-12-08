@@ -11,8 +11,8 @@ interface Pessoa {
   totpAtivo: boolean; pendente: boolean; conviteValido: boolean; ultimoLogin: string | null;
 }
 
-const mono: React.CSSProperties = { fontFamily: "'IBM Plex Mono', monospace" };
-const h2: React.CSSProperties = { margin: 0, fontFamily: "'Space Grotesk', sans-serif", fontSize: "1.02rem", fontWeight: 600, color: "var(--text)" };
+const mono: React.CSSProperties = { fontFamily: "var(--font-mono)" };
+const h2: React.CSSProperties = { margin: 0, fontFamily: "var(--font-display)", fontSize: "1.02rem", fontWeight: 600, color: "var(--text)" };
 const rotulo: React.CSSProperties = { display: "block", fontSize: ".78rem", color: "var(--text-dim)", marginBottom: ".4rem", fontWeight: 600 };
 
 const NIVEL: Record<Nivel, { texto: string; cor: string; fundo: string }> = {

@@ -86,7 +86,7 @@ function ModuleExerciseCardItem({ module, exercises, isPremium }: ModuleExercise
                 display: "flex",
                 alignItems: "center",
                 justifyContent: "center",
-                fontFamily: "'Space Grotesk', sans-serif",
+                fontFamily: "var(--font-display)",
                 fontWeight: 600,
                 fontSize: "17px",
                 color: "var(--accent)",
@@ -115,7 +115,7 @@ function ModuleExerciseCardItem({ module, exercises, isPremium }: ModuleExercise
               )}
               <span
                 style={{
-                  fontFamily: "'IBM Plex Mono', monospace",
+                  fontFamily: "var(--font-mono)",
                   fontSize: "12px",
                   color: "var(--text-dim)",
                   fontWeight: 500,
@@ -130,7 +130,7 @@ function ModuleExerciseCardItem({ module, exercises, isPremium }: ModuleExercise
           {/* Nome do Módulo */}
           <h3
             style={{
-              fontFamily: "'Space Grotesk', sans-serif",
+              fontFamily: "var(--font-display)",
               fontWeight: 600,
               fontSize: "1.22rem",
               color: "var(--text)",
@@ -169,7 +169,7 @@ function ModuleExerciseCardItem({ module, exercises, isPremium }: ModuleExercise
             <span style={{ color: "var(--text-dim)", fontWeight: 500 }}>Progresso</span>
             <span
               style={{
-                fontFamily: "'IBM Plex Mono', monospace",
+                fontFamily: "var(--font-mono)",
                 fontWeight: 600,
                 color: pct > 0 ? "var(--accent)" : "var(--text-dim)",
               }}
@@ -321,7 +321,7 @@ function SimuladoCardItem({ simulado, isPremium, onOpenUpgrade, onNavigate }: Si
 
             <span
               style={{
-                fontFamily: "'IBM Plex Mono', monospace",
+                fontFamily: "var(--font-mono)",
                 fontSize: "12px",
                 color: "var(--text-dim)",
                 fontWeight: 500,
@@ -335,7 +335,7 @@ function SimuladoCardItem({ simulado, isPremium, onOpenUpgrade, onNavigate }: Si
         {/* Título do Simulado */}
         <h3
           style={{
-            fontFamily: "'Space Grotesk', sans-serif",
+            fontFamily: "var(--font-display)",
             fontWeight: 600,
             fontSize: "1.22rem",
             color: "var(--text)",
@@ -374,7 +374,7 @@ function SimuladoCardItem({ simulado, isPremium, onOpenUpgrade, onNavigate }: Si
           <span style={{ color: "var(--text-dim)", fontWeight: 500 }}>Status</span>
           <span
             style={{
-              fontFamily: "'IBM Plex Mono', monospace",
+              fontFamily: "var(--font-mono)",
               fontWeight: 600,
               fontSize: "12px",
               color: isCompleted
@@ -631,7 +631,7 @@ export default function ExercisesPage({ onNavigate, onOpenAuth, onOpenUpgrade }:
               <div>
                 <div
                   style={{
-                    fontFamily: "'IBM Plex Mono', monospace",
+                    fontFamily: "var(--font-mono)",
                     fontSize: "1.3rem",
                     fontWeight: 700,
                     color: "var(--text)",
@@ -647,7 +647,7 @@ export default function ExercisesPage({ onNavigate, onOpenAuth, onOpenUpgrade }:
               <div>
                 <div
                   style={{
-                    fontFamily: "'IBM Plex Mono', monospace",
+                    fontFamily: "var(--font-mono)",
                     fontSize: "1.3rem",
                     fontWeight: 700,
                     color: "var(--text)",
@@ -663,7 +663,7 @@ export default function ExercisesPage({ onNavigate, onOpenAuth, onOpenUpgrade }:
               <div>
                 <div
                   style={{
-                    fontFamily: "'IBM Plex Mono', monospace",
+                    fontFamily: "var(--font-mono)",
                     fontSize: "1.3rem",
                     fontWeight: 700,
                     color: "var(--text)",

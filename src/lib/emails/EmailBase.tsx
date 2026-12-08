@@ -3,7 +3,7 @@ import { siteConfig } from '@/config/site';
 import React from 'react';
 
 export const SANS = "-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif";
-export const MONO = "'IBM Plex Mono', 'Courier New', monospace";
+export const MONO = "'JetBrains Mono', 'Courier New', monospace";
 
 export const baseUrl = () => process.env.NEXT_PUBLIC_URL || 'http://localhost:3001';
 

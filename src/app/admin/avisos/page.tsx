@@ -74,7 +74,7 @@ function PreviewModal({
         <div style={{ display: "flex", alignItems: "center", justifyContent: "space-between", marginBottom: "1.5rem" }}>
           <div style={{ display: "flex", alignItems: "center", gap: 10 }}>
             <IconEye size={20} color="var(--accent)" />
-            <h2 style={{ margin: 0, fontSize: "1.05rem", fontWeight: 700, color: "var(--text)", fontFamily: "'Syne', sans-serif" }}>
+            <h2 style={{ margin: 0, fontSize: "1.05rem", fontWeight: 700, color: "var(--text)", fontFamily: "var(--font-display)" }}>
               Preview do Aviso
             </h2>
           </div>
@@ -290,7 +290,7 @@ export default function AvisosPage() {
         <div style={{ ...S.card, display: "flex", flexDirection: "column", gap: "1.1rem" }}>
           <div style={{ display: "flex", alignItems: "center", gap: 10, marginBottom: ".25rem" }}>
             <IconBell size={20} color="var(--accent)" />
-            <h2 style={{ margin: 0, fontSize: "1rem", fontWeight: 700, color: "var(--text)", fontFamily: "'Syne', sans-serif" }}>
+            <h2 style={{ margin: 0, fontSize: "1rem", fontWeight: 700, color: "var(--text)", fontFamily: "var(--font-display)" }}>
               Novo Aviso
             </h2>
           </div>
@@ -388,7 +388,7 @@ export default function AvisosPage() {
         <div style={{ ...S.card }}>
           <div style={{ display: "flex", alignItems: "center", gap: 10, marginBottom: "1.25rem" }}>
             <IconHistory size={20} color="var(--accent)" />
-            <h2 style={{ margin: 0, fontSize: "1rem", fontWeight: 700, color: "var(--text)", fontFamily: "'Syne', sans-serif" }}>
+            <h2 style={{ margin: 0, fontSize: "1rem", fontWeight: 700, color: "var(--text)", fontFamily: "var(--font-display)" }}>
               Histórico de Avisos
             </h2>
             <span

@@ -22,7 +22,7 @@ interface LembretePlanoEmailProps {
   pendentes: number;
 }
 
-const MONO = "'IBM Plex Mono', 'Courier New', monospace";
+const MONO = "'JetBrains Mono', 'Courier New', monospace";
 const SANS = "-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif";
 
 export function LembretePlanoEmail({ nome, dataTexto, itens, totalMinutos, diasParaProva, nomeProva, diaDoPlano, streak, pendentes }: LembretePlanoEmailProps) {

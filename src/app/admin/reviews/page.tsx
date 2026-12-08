@@ -51,7 +51,7 @@ export default function ReviewsPage() {
   return (
     <AdminPageShell activeId="feedbacks" title="Reviews e Satisfação" backHref="/admin">
       <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center", marginBottom: "1.5rem", flexWrap: "wrap", gap: "1rem" }}>
-        <h2 style={{ fontFamily: "'Syne',sans-serif", fontWeight: 600 }}>Feedback dos Alunos</h2>
+        <h2 style={{ fontFamily: "var(--font-display)", fontWeight: 600 }}>Feedback dos Alunos</h2>
         <div style={{ display: "flex", gap: "0.5rem" }}>
           <select style={S.select} value={sentiment} onChange={e => setSentiment(e.target.value)}>
             <option value="">Todos os sentimentos</option>
@@ -110,7 +110,7 @@ export default function ReviewsPage() {
 
       {/* Chart: Tendência 30 dias com MM7 */}
       <div style={{ ...S.card, marginBottom: "2rem" }}>
-        <h3 style={{ fontFamily: "'Syne',sans-serif", fontWeight: 700, fontSize: "0.9rem", marginBottom: "1.5rem" }}>
+        <h3 style={{ fontFamily: "var(--font-display)", fontWeight: 700, fontSize: "0.9rem", marginBottom: "1.5rem" }}>
           Tendência de Satisfação (30 dias)
         </h3>
         <ResponsiveContainer width="100%" height={250}>
