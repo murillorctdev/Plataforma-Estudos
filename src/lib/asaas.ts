@@ -76,6 +76,22 @@ export async function ensureAsaasCustomer(
 ): Promise<string> {
   const cpfCnpj = extra.cpfCnpj ? onlyDigits(extra.cpfCnpj) : undefined;
 
+  // O id salvo pode ser de outra conta Asaas (troca de chave/ambiente) ou de um cliente removido:
+  // nesse caso a conta atual não o conhece e criamos um cliente novo.
+  if (user.asaasCustomerId) {
+    try {
+      const existing = await asaasFetch(`/customers/${encodeURIComponent(user.asaasCustomerId)}`);
+      if (existing?.deleted) user.asaasCustomerId = undefined;
+    } catch (e) {
+      if (e instanceof AsaasError && (e.status === 404 || e.status === 400)) {
+        console.warn('[ensureAsaasCustomer] Cliente salvo não existe nesta conta Asaas; criando outro.');
+        user.asaasCustomerId = undefined;
+      } else {
+        throw e;
+      }
+    }
+  }
+
   if (!user.asaasCustomerId) {
     const customer = await asaasFetch('/customers', {
       method: 'POST',
